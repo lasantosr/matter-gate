@@ -1723,3 +1723,353 @@ pub mod events {
 
     crate::impl_matter_event!(DownloadError, super::OtaSoftwareUpdateRequestorCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x002A),
+    revision: 1,
+    name: "OtaSoftwareUpdateRequestor",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "DefaultOtaProviders",
+            field_name: "default_ota_providers",
+            access: AccessFlags(7),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Administer),
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "ProviderLocation",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "provider_node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "endpoint",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EndpointNumber,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "UpdatePossible",
+            field_name: "update_possible",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bool,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "UpdateState",
+            field_name: "update_state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Idle" }, EnumVariantDescriptor { value: 2, name: "Querying" }, EnumVariantDescriptor { value: 3, name: "DelayedOnQuery" }, EnumVariantDescriptor { value: 4, name: "Downloading" }, EnumVariantDescriptor { value: 5, name: "Applying" }, EnumVariantDescriptor { value: 6, name: "DelayedOnApply" }, EnumVariantDescriptor { value: 7, name: "RollingBack" }, EnumVariantDescriptor { value: 8, name: "DelayedOnUserConsent" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "UpdateStateProgress",
+            field_name: "update_state_progress",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 0, max: 100 },
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "AnnounceOtaProvider",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "provider_node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "vendor_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::VendorId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "announcement_reason",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "SimpleAnnouncement" }, EnumVariantDescriptor { value: 1, name: "UpdateAvailable" }, EnumVariantDescriptor { value: 2, name: "UrgentUpdateAvailable" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "metadata_for_node",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 512,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "endpoint",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::EndpointNumber,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "StateTransition",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "previous_state",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Idle" }, EnumVariantDescriptor { value: 2, name: "Querying" }, EnumVariantDescriptor { value: 3, name: "DelayedOnQuery" }, EnumVariantDescriptor { value: 4, name: "Downloading" }, EnumVariantDescriptor { value: 5, name: "Applying" }, EnumVariantDescriptor { value: 6, name: "DelayedOnApply" }, EnumVariantDescriptor { value: 7, name: "RollingBack" }, EnumVariantDescriptor { value: 8, name: "DelayedOnUserConsent" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "new_state",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Idle" }, EnumVariantDescriptor { value: 2, name: "Querying" }, EnumVariantDescriptor { value: 3, name: "DelayedOnQuery" }, EnumVariantDescriptor { value: 4, name: "Downloading" }, EnumVariantDescriptor { value: 5, name: "Applying" }, EnumVariantDescriptor { value: 6, name: "DelayedOnApply" }, EnumVariantDescriptor { value: 7, name: "RollingBack" }, EnumVariantDescriptor { value: 8, name: "DelayedOnUserConsent" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "reason",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Success" }, EnumVariantDescriptor { value: 2, name: "Failure" }, EnumVariantDescriptor { value: 3, name: "TimeOut" }, EnumVariantDescriptor { value: 4, name: "DelayByProvider" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "target_software_version",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U32,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "VersionApplied",
+            priority: EventPriority::Critical,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "software_version",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U32,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "product_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x02),
+            name: "DownloadError",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "software_version",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U32,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "bytes_downloaded",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "progress_percent",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 100 },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "platform_code",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::I64,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl OtaSoftwareUpdateRequestorCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

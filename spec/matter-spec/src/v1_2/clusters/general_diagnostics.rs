@@ -2501,3 +2501,585 @@ pub mod events {
 
     crate::impl_matter_event!(BootReason, super::GeneralDiagnosticsCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0033),
+    revision: 1,
+    name: "GeneralDiagnostics",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "NetworkInterfaces",
+            field_name: "network_interfaces",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 254,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "NetworkInterface",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "is_operational",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bool,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "off_premise_services_reachable_i_pv4",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bool,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "off_premise_services_reachable_i_pv6",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bool,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "hardware_address",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 8,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "i_pv4_addresses",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::OctetString,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "i_pv6_addresses",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::OctetString,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "r#type",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "WiFi" }, EnumVariantDescriptor { value: 2, name: "Ethernet" }, EnumVariantDescriptor { value: 3, name: "Cellular" }, EnumVariantDescriptor { value: 4, name: "Thread" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "RebootCount",
+            field_name: "reboot_count",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "UpTime",
+            field_name: "up_time",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "TotalOperationalHours",
+            field_name: "total_operational_hours",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "BootReason",
+            field_name: "boot_reason",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "PowerOnReboot" }, EnumVariantDescriptor { value: 2, name: "BrownOutReset" }, EnumVariantDescriptor { value: 3, name: "SoftwareWatchdogReset" }, EnumVariantDescriptor { value: 4, name: "HardwareWatchdogReset" }, EnumVariantDescriptor { value: 5, name: "SoftwareUpdateCompleted" }, EnumVariantDescriptor { value: 6, name: "SoftwareReset" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "ActiveHardwareFaults",
+            field_name: "active_hardware_faults",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "Radio" }, EnumVariantDescriptor { value: 2, name: "Sensor" }, EnumVariantDescriptor { value: 3, name: "ResettableOverTemp" }, EnumVariantDescriptor { value: 4, name: "NonResettableOverTemp" }, EnumVariantDescriptor { value: 5, name: "PowerSource" }, EnumVariantDescriptor { value: 6, name: "VisualDisplayFault" }, EnumVariantDescriptor { value: 7, name: "AudioOutputFault" }, EnumVariantDescriptor { value: 8, name: "UserInterfaceFault" }, EnumVariantDescriptor { value: 9, name: "NonVolatileMemoryError" }, EnumVariantDescriptor { value: 10, name: "TamperDetected" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "ActiveRadioFaults",
+            field_name: "active_radio_faults",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "WiFiFault" }, EnumVariantDescriptor { value: 2, name: "CellularFault" }, EnumVariantDescriptor { value: 3, name: "ThreadFault" }, EnumVariantDescriptor { value: 4, name: "NfcFault" }, EnumVariantDescriptor { value: 5, name: "BleFault" }, EnumVariantDescriptor { value: 6, name: "EthernetFault" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0007),
+            name: "ActiveNetworkFaults",
+            field_name: "active_network_faults",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "HardwareFailure" }, EnumVariantDescriptor { value: 2, name: "NetworkJammed" }, EnumVariantDescriptor { value: 3, name: "ConnectionFailed" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0008),
+            name: "TestEventTriggersEnabled",
+            field_name: "test_event_triggers_enabled",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bool,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0009),
+            name: "AverageWearCount",
+            field_name: "average_wear_count",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "TestEventTrigger",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "enable_key",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 16,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "event_trigger",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "HardwareFaultChange",
+            priority: EventPriority::Critical,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "current",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Enum {
+                                    bits: 8,
+                                    variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "Radio" }, EnumVariantDescriptor { value: 2, name: "Sensor" }, EnumVariantDescriptor { value: 3, name: "ResettableOverTemp" }, EnumVariantDescriptor { value: 4, name: "NonResettableOverTemp" }, EnumVariantDescriptor { value: 5, name: "PowerSource" }, EnumVariantDescriptor { value: 6, name: "VisualDisplayFault" }, EnumVariantDescriptor { value: 7, name: "AudioOutputFault" }, EnumVariantDescriptor { value: 8, name: "UserInterfaceFault" }, EnumVariantDescriptor { value: 9, name: "NonVolatileMemoryError" }, EnumVariantDescriptor { value: 10, name: "TamperDetected" }],
+                                },
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "previous",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Enum {
+                                    bits: 8,
+                                    variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "Radio" }, EnumVariantDescriptor { value: 2, name: "Sensor" }, EnumVariantDescriptor { value: 3, name: "ResettableOverTemp" }, EnumVariantDescriptor { value: 4, name: "NonResettableOverTemp" }, EnumVariantDescriptor { value: 5, name: "PowerSource" }, EnumVariantDescriptor { value: 6, name: "VisualDisplayFault" }, EnumVariantDescriptor { value: 7, name: "AudioOutputFault" }, EnumVariantDescriptor { value: 8, name: "UserInterfaceFault" }, EnumVariantDescriptor { value: 9, name: "NonVolatileMemoryError" }, EnumVariantDescriptor { value: 10, name: "TamperDetected" }],
+                                },
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "RadioFaultChange",
+            priority: EventPriority::Critical,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "current",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Enum {
+                                    bits: 8,
+                                    variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "WiFiFault" }, EnumVariantDescriptor { value: 2, name: "CellularFault" }, EnumVariantDescriptor { value: 3, name: "ThreadFault" }, EnumVariantDescriptor { value: 4, name: "NfcFault" }, EnumVariantDescriptor { value: 5, name: "BleFault" }, EnumVariantDescriptor { value: 6, name: "EthernetFault" }],
+                                },
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "previous",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Enum {
+                                    bits: 8,
+                                    variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "WiFiFault" }, EnumVariantDescriptor { value: 2, name: "CellularFault" }, EnumVariantDescriptor { value: 3, name: "ThreadFault" }, EnumVariantDescriptor { value: 4, name: "NfcFault" }, EnumVariantDescriptor { value: 5, name: "BleFault" }, EnumVariantDescriptor { value: 6, name: "EthernetFault" }],
+                                },
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x02),
+            name: "NetworkFaultChange",
+            priority: EventPriority::Critical,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "current",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Enum {
+                                    bits: 8,
+                                    variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "HardwareFailure" }, EnumVariantDescriptor { value: 2, name: "NetworkJammed" }, EnumVariantDescriptor { value: 3, name: "ConnectionFailed" }],
+                                },
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "previous",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Enum {
+                                    bits: 8,
+                                    variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "HardwareFailure" }, EnumVariantDescriptor { value: 2, name: "NetworkJammed" }, EnumVariantDescriptor { value: 3, name: "ConnectionFailed" }],
+                                },
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x03),
+            name: "BootReason",
+            priority: EventPriority::Critical,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "boot_reason",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "PowerOnReboot" }, EnumVariantDescriptor { value: 2, name: "BrownOutReset" }, EnumVariantDescriptor { value: 3, name: "SoftwareWatchdogReset" }, EnumVariantDescriptor { value: 4, name: "HardwareWatchdogReset" }, EnumVariantDescriptor { value: 5, name: "SoftwareUpdateCompleted" }, EnumVariantDescriptor { value: 6, name: "SoftwareReset" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl GeneralDiagnosticsCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

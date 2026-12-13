@@ -1433,3 +1433,375 @@ pub mod commands {
 
     crate::impl_matter_command!(RemoveEndpoint, super::TlsClientManagementCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0802),
+    revision: 1,
+    name: "TlsClientManagement",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "MaxProvisioned",
+            field_name: "max_provisioned",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 5, max: 254 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "ProvisionedEndpoints",
+            field_name: "provisioned_endpoints",
+            access: AccessFlags(13),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TlsEndpointStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "endpoint_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 0, max: 65534 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "hostname",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 4,
+                                        max: 253,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "port",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "caid",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 0, max: 65534 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "ccdid",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "reference_count",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "ProvisionEndpoint",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(2),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "hostname",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 4,
+                            max: 253,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "port",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "caid",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 65534 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "ccdid",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "ProvisionEndpointResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(2),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 65534 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "FindEndpoint",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(2),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x03)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 65534 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "FindEndpointResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(2),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "endpoint",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TlsEndpointStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "endpoint_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 0, max: 65534 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "hostname",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 4,
+                                        max: 253,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "port",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "caid",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 0, max: 65534 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "ccdid",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "reference_count",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x04),
+            name: "RemoveEndpoint",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(2),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 65534 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl TlsClientManagementCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

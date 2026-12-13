@@ -1347,3 +1347,308 @@ pub mod commands {
 
     crate::impl_matter_command!(StopEffect, super::DynamicLightingCluster, (), true);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0305),
+    revision: 1,
+    name: "DynamicLighting",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "AvailableEffects",
+            field_name: "available_effects",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 1,
+                    max: 128,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "EffectStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "effect_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "source",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Internal" }, EnumVariantDescriptor { value: 1, name: "SoundBased" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "label",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 1,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "max_speed",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "default_speed",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "supports_color_palette",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bool,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "CurrentEffectId",
+            field_name: "current_effect_id",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "CurrentSpeed",
+            field_name: "current_speed",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Operate),
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "StartEffect",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "effect_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "speed",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "color_mode",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Level" }, EnumVariantDescriptor { value: 1, name: "Xy" }, EnumVariantDescriptor { value: 2, name: "XyAndLevel" }, EnumVariantDescriptor { value: 3, name: "Hs" }, EnumVariantDescriptor { value: 4, name: "HsAndLevel" }, EnumVariantDescriptor { value: 5, name: "Ehue" }, EnumVariantDescriptor { value: 6, name: "EhueAndLevel" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "color_palette",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 1,
+                            max: 16,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Struct(&StructDescriptor {
+                                    name: "EffectColorStruct",
+                                    fields: &[FieldDescriptor {
+                                        id: FieldId::new(0x00),
+                                        name: "level",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U8,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x01),
+                                        name: "x",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::Unsigned { min: 0, max: 65279 },
+                                            nullable: true,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x02),
+                                        name: "y",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::Unsigned { min: 0, max: 65279 },
+                                            nullable: true,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x03),
+                                        name: "hue",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U8,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x04),
+                                        name: "enhanced_hue",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x05),
+                                        name: "saturation",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U8,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },],
+                                }),
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "StopEffect",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl DynamicLightingCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

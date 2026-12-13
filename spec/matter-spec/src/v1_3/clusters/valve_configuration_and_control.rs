@@ -2438,3 +2438,322 @@ pub mod events {
 
     crate::impl_matter_event!(ValveFault, super::ValveConfigurationAndControlCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0081),
+    revision: 1,
+    name: "ValveConfigurationAndControl",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "OpenDuration",
+            field_name: "open_duration",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::ElapsedSeconds,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "DefaultOpenDuration",
+            field_name: "default_open_duration",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Operate),
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::ElapsedSeconds,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "AutoCloseTime",
+            field_name: "auto_close_time",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::EpochMicroseconds,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "RemainingDuration",
+            field_name: "remaining_duration",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::ElapsedSeconds,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "CurrentState",
+            field_name: "current_state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Closed" }, EnumVariantDescriptor { value: 1, name: "Open" }, EnumVariantDescriptor { value: 2, name: "Transitioning" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "TargetState",
+            field_name: "target_state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Closed" }, EnumVariantDescriptor { value: 1, name: "Open" }, EnumVariantDescriptor { value: 2, name: "Transitioning" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "CurrentLevel",
+            field_name: "current_level",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 0, max: 100 },
+                nullable: true,
+                semantic_type: SemanticType::Percent,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0007),
+            name: "TargetLevel",
+            field_name: "target_level",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 0, max: 100 },
+                nullable: true,
+                semantic_type: SemanticType::Percent,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0008),
+            name: "DefaultOpenLevel",
+            field_name: "default_open_level",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Operate),
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 1, max: 100 },
+                nullable: false,
+                semantic_type: SemanticType::Percent,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0009),
+            name: "ValveFault",
+            field_name: "valve_fault",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 16,
+                    valid_mask: 0x3F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "GeneralFault" }, BitmapBitDescriptor { mask: 0x02, name: "Blocked" }, BitmapBitDescriptor { mask: 0x04, name: "Leaking" }, BitmapBitDescriptor { mask: 0x08, name: "NotConnected" }, BitmapBitDescriptor { mask: 0x10, name: "ShortCircuit" }, BitmapBitDescriptor { mask: 0x20, name: "CurrentExceeded" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x000A),
+            name: "LevelStep",
+            field_name: "level_step",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 1, max: 50 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "Open",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "open_duration",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U32,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::ElapsedSeconds,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "target_level",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::Percent,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "Close",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "ValveStateChanged",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "valve_state",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Closed" }, EnumVariantDescriptor { value: 1, name: "Open" }, EnumVariantDescriptor { value: 2, name: "Transitioning" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "valve_level",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::Percent,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "ValveFault",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "valve_fault",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 16,
+                            valid_mask: 0x3F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "GeneralFault" }, BitmapBitDescriptor { mask: 0x02, name: "Blocked" }, BitmapBitDescriptor { mask: 0x04, name: "Leaking" }, BitmapBitDescriptor { mask: 0x08, name: "NotConnected" }, BitmapBitDescriptor { mask: 0x10, name: "ShortCircuit" }, BitmapBitDescriptor { mask: 0x20, name: "CurrentExceeded" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl ValveConfigurationAndControlCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

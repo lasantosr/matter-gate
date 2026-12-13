@@ -2243,3 +2243,410 @@ pub mod events {
 
     crate::impl_matter_event!(SecureStateChanged, super::ClosureControlCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0104),
+    revision: 1,
+    name: "ClosureControl",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "CountdownTime",
+            field_name: "countdown_time",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::Unsigned { min: 0, max: 259200 },
+                nullable: true,
+                semantic_type: SemanticType::ElapsedSeconds,
+            },
+            conformance: &[
+                ConformanceOp::PushFeature(0x01),
+                ConformanceOp::PushFeature(0x04),
+                ConformanceOp::Not,
+                ConformanceOp::And,
+                ConformanceOp::Optional,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "MainState",
+            field_name: "main_state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Stopped" }, EnumVariantDescriptor { value: 1, name: "Moving" }, EnumVariantDescriptor { value: 2, name: "WaitingForMotion" }, EnumVariantDescriptor { value: 3, name: "Error" }, EnumVariantDescriptor { value: 4, name: "Calibrating" }, EnumVariantDescriptor { value: 5, name: "Protected" }, EnumVariantDescriptor { value: 6, name: "Disengaged" }, EnumVariantDescriptor { value: 7, name: "SetupRequired" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "CurrentErrorList",
+            field_name: "current_error_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 10,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "PhysicallyBlocked" }, EnumVariantDescriptor { value: 1, name: "BlockedBySensor" }, EnumVariantDescriptor { value: 2, name: "TemperatureLimited" }, EnumVariantDescriptor { value: 3, name: "MaintenanceRequired" }, EnumVariantDescriptor { value: 4, name: "InternalInterference" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "OverallCurrentState",
+            field_name: "overall_current_state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "OverallCurrentStateStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "position",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "FullyClosed" }, EnumVariantDescriptor { value: 1, name: "FullyOpened" }, EnumVariantDescriptor { value: 2, name: "PartiallyOpened" }, EnumVariantDescriptor { value: 3, name: "OpenedForPedestrian" }, EnumVariantDescriptor { value: 4, name: "OpenedForVentilation" }, EnumVariantDescriptor { value: 5, name: "OpenedAtSignature" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "latch",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bool,
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "speed",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "secure_state",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bool,
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "OverallTargetState",
+            field_name: "overall_target_state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "OverallTargetStateStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "position",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "MoveToFullyClosed" }, EnumVariantDescriptor { value: 1, name: "MoveToFullyOpen" }, EnumVariantDescriptor { value: 2, name: "MoveToPedestrianPosition" }, EnumVariantDescriptor { value: 3, name: "MoveToVentilationPosition" }, EnumVariantDescriptor { value: 4, name: "MoveToSignaturePosition" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "latch",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bool,
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "speed",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "LatchControlModes",
+            field_name: "latch_control_modes",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 8,
+                    valid_mask: 0x03,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "RemoteLatching" }, BitmapBitDescriptor { mask: 0x02, name: "RemoteUnlatching" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x02), ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "Stop",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[],
+            conformance: &[
+                ConformanceOp::PushFeature(0x04),
+                ConformanceOp::Not,
+                ConformanceOp::Mandatory,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "MoveTo",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(80),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "MoveToFullyClosed" }, EnumVariantDescriptor { value: 1, name: "MoveToFullyOpen" }, EnumVariantDescriptor { value: 2, name: "MoveToPedestrianPosition" }, EnumVariantDescriptor { value: 3, name: "MoveToVentilationPosition" }, EnumVariantDescriptor { value: 4, name: "MoveToSignaturePosition" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "latch",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "speed",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "Calibrate",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(80),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: None,
+            fields: &[],
+            conformance: &[ConformanceOp::PushFeature(0x40), ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "OperationalError",
+            priority: EventPriority::Critical,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "error_state",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 1,
+                            max: 10,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Enum {
+                                    bits: 8,
+                                    variants: &[EnumVariantDescriptor { value: 0, name: "PhysicallyBlocked" }, EnumVariantDescriptor { value: 1, name: "BlockedBySensor" }, EnumVariantDescriptor { value: 2, name: "TemperatureLimited" }, EnumVariantDescriptor { value: 3, name: "MaintenanceRequired" }, EnumVariantDescriptor { value: 4, name: "InternalInterference" }],
+                                },
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "MovementCompleted",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[],
+            conformance: &[
+                ConformanceOp::PushFeature(0x04),
+                ConformanceOp::Not,
+                ConformanceOp::Mandatory,
+            ],
+        },
+        EventDescriptor {
+            id: EventId::new(0x02),
+            name: "EngageStateChanged",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "engage_value",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x100), ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x03),
+            name: "SecureStateChanged",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "secure_value",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl ClosureControlCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

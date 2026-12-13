@@ -3519,3 +3519,874 @@ pub mod events {
 
     crate::impl_matter_event!(RangingSessionStatus, super::ProximityRangingCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0433),
+    revision: 1,
+    name: "ProximityRanging",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "RangingCapabilities",
+            field_name: "ranging_capabilities",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 1,
+                    max: 16,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "RangingCapabilitiesStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "technology",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "BluetoothChannelSounding" }, EnumVariantDescriptor { value: 1, name: "WiFiRoundTripTimeRanging" }, EnumVariantDescriptor { value: 2, name: "WiFiNextGenerationRanging" }, EnumVariantDescriptor { value: 3, name: "BleBeaconRssiRanging" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "frequency_band",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bitmap {
+                                        bits: 16,
+                                        valid_mask: 0x7F,
+                                        fields: &[BitmapBitDescriptor { mask: 0x01, name: "V2g4" }, BitmapBitDescriptor { mask: 0x02, name: "V3g65" }, BitmapBitDescriptor { mask: 0x04, name: "V5g" }, BitmapBitDescriptor { mask: 0x08, name: "V6g" }, BitmapBitDescriptor { mask: 0x10, name: "V60g" }, BitmapBitDescriptor { mask: 0x20, name: "S1g" }, BitmapBitDescriptor { mask: 0x40, name: "V45g" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "periodic_ranging_support",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bool,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "WiFiDevIk",
+            field_name: "wi_fi_dev_ik",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::OctetString,
+                bounds: ValueBounds::BytesLen {
+                    min: 16,
+                    max: 16,
+                },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "BleDeviceId",
+            field_name: "ble_device_id",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x04), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "BltDevIk",
+            field_name: "blt_dev_ik",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::OctetString,
+                bounds: ValueBounds::BytesLen {
+                    min: 16,
+                    max: 16,
+                },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x02), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "BltcsSecurityLevel",
+            field_name: "bltcs_security_level",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "BltcsSecurityLevelUnknown" }, EnumVariantDescriptor { value: 1, name: "BltcsSecurityLevelOne" }, EnumVariantDescriptor { value: 2, name: "BltcsSecurityLevelTwo" }, EnumVariantDescriptor { value: 3, name: "BltcsSecurityLevelThree" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::PushFeature(0x02),
+                ConformanceOp::Mandatory,
+                ConformanceOp::Optional,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "BltcsModeCapability",
+            field_name: "bltcs_mode_capability",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "PbrOnly" }, EnumVariantDescriptor { value: 1, name: "RttOnly" }, EnumVariantDescriptor { value: 2, name: "Both" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x02), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "SessionIdList",
+            field_name: "session_id_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 255,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "StartRangingRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "technology",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "BluetoothChannelSounding" }, EnumVariantDescriptor { value: 1, name: "WiFiRoundTripTimeRanging" }, EnumVariantDescriptor { value: 2, name: "WiFiNextGenerationRanging" }, EnumVariantDescriptor { value: 3, name: "BleBeaconRssiRanging" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "wi_fi_ranging_device_role_config",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "WiFiRangingDeviceRoleConfigStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "role",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "WiFiSubscriberRole" }, EnumVariantDescriptor { value: 1, name: "WiFiPublisherRole" }, EnumVariantDescriptor { value: 2, name: "BleScanningRole" }, EnumVariantDescriptor { value: 3, name: "BleBeaconRole" }, EnumVariantDescriptor { value: 4, name: "BltInitiatorRole" }, EnumVariantDescriptor { value: 5, name: "BltReflectorRole" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "peer_wi_fi_dev_ik",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "pmk",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 32,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "ble_ranging_device_role_config",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "BleRangingDeviceRoleConfigStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "role",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "WiFiSubscriberRole" }, EnumVariantDescriptor { value: 1, name: "WiFiPublisherRole" }, EnumVariantDescriptor { value: 2, name: "BleScanningRole" }, EnumVariantDescriptor { value: 3, name: "BleBeaconRole" }, EnumVariantDescriptor { value: 4, name: "BltInitiatorRole" }, EnumVariantDescriptor { value: 5, name: "BltReflectorRole" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "peer_ble_device_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "blt_channel_sounding_device_role_config",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "BltChannelSoundingDeviceRoleConfigStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "role",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "WiFiSubscriberRole" }, EnumVariantDescriptor { value: 1, name: "WiFiPublisherRole" }, EnumVariantDescriptor { value: 2, name: "BleScanningRole" }, EnumVariantDescriptor { value: 3, name: "BleBeaconRole" }, EnumVariantDescriptor { value: 4, name: "BltInitiatorRole" }, EnumVariantDescriptor { value: 5, name: "BltReflectorRole" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "peer_blt_dev_ik",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "bltcs_mode",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "PbrOnly" }, EnumVariantDescriptor { value: 1, name: "RttOnly" }, EnumVariantDescriptor { value: 2, name: "Both" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "bltcs_security_level",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "BltcsSecurityLevelUnknown" }, EnumVariantDescriptor { value: 1, name: "BltcsSecurityLevelOne" }, EnumVariantDescriptor { value: 2, name: "BltcsSecurityLevelTwo" }, EnumVariantDescriptor { value: 3, name: "BltcsSecurityLevelThree" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "ltk",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "frequency_band",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 16,
+                            valid_mask: 0x7F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "V2g4" }, BitmapBitDescriptor { mask: 0x02, name: "V3g65" }, BitmapBitDescriptor { mask: 0x04, name: "V5g" }, BitmapBitDescriptor { mask: 0x08, name: "V6g" }, BitmapBitDescriptor { mask: 0x10, name: "V60g" }, BitmapBitDescriptor { mask: 0x20, name: "S1g" }, BitmapBitDescriptor { mask: 0x40, name: "V45g" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x05),
+                    name: "bandwidth",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x3FF,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "V1mHz" }, BitmapBitDescriptor { mask: 0x02, name: "V2mHz" }, BitmapBitDescriptor { mask: 0x04, name: "V4mHz" }, BitmapBitDescriptor { mask: 0x08, name: "V8mHz" }, BitmapBitDescriptor { mask: 0x10, name: "V16mHz" }, BitmapBitDescriptor { mask: 0x20, name: "V20mHz" }, BitmapBitDescriptor { mask: 0x40, name: "V40mHz" }, BitmapBitDescriptor { mask: 0x80, name: "V80mHz" }, BitmapBitDescriptor { mask: 0x100, name: "V160mHz" }, BitmapBitDescriptor { mask: 0x200, name: "V320mHz" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x06),
+                    name: "security_mode",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "SecureRanging" }, EnumVariantDescriptor { value: 1, name: "OpenRanging" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x07),
+                    name: "trigger",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "RangingTriggerConditionStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "start_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::ElapsedSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "end_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::ElapsedSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "ranging_instance_interval",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 4294967295 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::ElapsedSeconds,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x08),
+                    name: "reporting_condition",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "ReportingConditionStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "min_distance_condition",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "max_distance_condition",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "error_margin_condition",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "StartRangingResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "result_code",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Accepted" }, EnumVariantDescriptor { value: 1, name: "RejectedInfeasibleRanging" }, EnumVariantDescriptor { value: 2, name: "RejectedInfeasibleRangingTriggers" }, EnumVariantDescriptor { value: 3, name: "BusySessionCapacityReached" }, EnumVariantDescriptor { value: 4, name: "BusyTryAgainLater" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "session_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "StopRangingRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "session_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "RangingResult",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "session_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "ranging_result_data",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "RangingMeasurementDataStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "wi_fi_dev_ik",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "ble_device_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "blt_dev_ik",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "time_of_measurement",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "time_of_measurement_offset",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::ElapsedSeconds,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "distance",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "error_margin",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "rdr",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "RdrStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "azimuth",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 2047 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "elevation",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::I16,
+                                                bounds: ValueBounds::Signed { min: -512, max: 511 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "azimuth_accuracy",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 127 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "elevation_accuracy",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 127 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x04),
+                                            name: "reference",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "DeviceCoordinates" }, EnumVariantDescriptor { value: 1, name: "EarthCoordinates" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x08),
+                                name: "detected_attack_level",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 16,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "AttackExtremelyUnlikely" }, EnumVariantDescriptor { value: 1, name: "AttackVeryUnlikely" }, EnumVariantDescriptor { value: 2, name: "AttackUnlikely" }, EnumVariantDescriptor { value: 3, name: "AttackIsPossible" }, EnumVariantDescriptor { value: 4, name: "AttackIsLikely" }, EnumVariantDescriptor { value: 5, name: "AttackVeryLikely" }, EnumVariantDescriptor { value: 6, name: "AttackExtremelyLikely" }, EnumVariantDescriptor { value: 255, name: "Unknown" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x09),
+                                name: "rssi",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I8,
+                                    bounds: ValueBounds::Signed { min: -127, max: 27 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x0A),
+                                name: "tx_power",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I8,
+                                    bounds: ValueBounds::Signed { min: -20, max: 27 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "RangingSessionStatus",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "session_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "SessionEndTimeReached" }, EnumVariantDescriptor { value: 1, name: "PeerNotFound" }, EnumVariantDescriptor { value: 2, name: "HardwareError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl ProximityRangingCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

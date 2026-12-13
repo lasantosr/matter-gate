@@ -22,12 +22,11 @@ pub(crate) use conformance::eval_conformance;
 #[cfg(any(test, all(feature = "dispatch", feature = "schemars")))]
 pub(crate) use descriptors::ConformanceResult;
 pub use descriptors::{
-    AttributeDescriptor, ClusterDescriptor, CommandDescriptor, DeviceTypeDescriptor, EventDescriptor,
+    AttributeDescriptor, BitmapBitDescriptor, ClusterDescriptor, CommandDescriptor, DeviceTypeDescriptor,
+    EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength, SemanticType, StructDescriptor, ValueBounds,
+    ValueConstraint, ValueType,
 };
-pub(crate) use descriptors::{
-    ChoiceGroup, ConformanceOp, DeviceClusterReq, DeviceTypeIncludeItem, FieldDescriptor, ListLength, StructDescriptor,
-    ValueBounds, ValueConstraint, ValueType,
-};
+pub(crate) use descriptors::{ChoiceGroup, ConformanceOp, DeviceClusterReq, DeviceTypeIncludeItem};
 pub use spec_registry::{RegistryValidator, SpecRegistry};
 #[cfg(test)]
 pub(crate) use value::validate_value;

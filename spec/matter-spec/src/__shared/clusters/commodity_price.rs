@@ -1928,3 +1928,921 @@ pub mod events {
 
     crate::impl_matter_event!(PriceChange, super::CommodityPriceCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0095),
+    revision: 4,
+    name: "CommodityPrice",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "TariffUnit",
+            field_name: "tariff_unit",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "KWh" }, EnumVariantDescriptor { value: 1, name: "KVAh" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "Currency",
+            field_name: "currency",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "CurrencyStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "currency",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U16,
+                            bounds: ValueBounds::Unsigned { min: 0, max: 999 },
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "decimal_points",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U8,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "CurrentPrice",
+            field_name: "current_price",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "CommodityPriceStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "period_start",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U32,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::EpochSeconds,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "period_end",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U32,
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::EpochSeconds,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "price",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "price_level",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I16,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x04),
+                        name: "description",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::String,
+                            bounds: ValueBounds::StringLen {
+                                min: 0,
+                                max: 32,
+                            },
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x05),
+                        name: "components",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::List(&ListLength {
+                                min: 0,
+                                max: 10,
+                                item_constraint: &ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "CommodityPriceComponentStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "price",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::I64,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "source",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Standard" }, EnumVariantDescriptor { value: 1, name: "Critical" }, EnumVariantDescriptor { value: 2, name: "Virtual" }, EnumVariantDescriptor { value: 3, name: "Incentive" }, EnumVariantDescriptor { value: 4, name: "IncentiveSignal" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "description",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::StringLen {
+                                                    min: 0,
+                                                    max: 32,
+                                                },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "tariff_component_id",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                            }),
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "PriceForecast",
+            field_name: "price_forecast",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "CommodityPriceStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "period_start",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "period_end",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "price",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "price_level",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "description",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "components",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: 10,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "CommodityPriceComponentStruct",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "price",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::I64,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "source",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Enum {
+                                                            bits: 8,
+                                                            variants: &[EnumVariantDescriptor { value: 0, name: "Standard" }, EnumVariantDescriptor { value: 1, name: "Critical" }, EnumVariantDescriptor { value: 2, name: "Virtual" }, EnumVariantDescriptor { value: 3, name: "Incentive" }, EnumVariantDescriptor { value: 4, name: "IncentiveSignal" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "description",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::String,
+                                                        bounds: ValueBounds::StringLen {
+                                                            min: 0,
+                                                            max: 32,
+                                                        },
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x03),
+                                                    name: "tariff_component_id",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U32,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "GetDetailedPriceRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "details",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 16,
+                            valid_mask: 0x03,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "Description" }, BitmapBitDescriptor { mask: 0x02, name: "Components" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Optional],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "GetDetailedPriceResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "current_price",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "CommodityPriceStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "period_start",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "period_end",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "price",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "price_level",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "description",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "components",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: 10,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "CommodityPriceComponentStruct",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "price",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::I64,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "source",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Enum {
+                                                            bits: 8,
+                                                            variants: &[EnumVariantDescriptor { value: 0, name: "Standard" }, EnumVariantDescriptor { value: 1, name: "Critical" }, EnumVariantDescriptor { value: 2, name: "Virtual" }, EnumVariantDescriptor { value: 3, name: "Incentive" }, EnumVariantDescriptor { value: 4, name: "IncentiveSignal" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "description",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::String,
+                                                        bounds: ValueBounds::StringLen {
+                                                            min: 0,
+                                                            max: 32,
+                                                        },
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x03),
+                                                    name: "tariff_component_id",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U32,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushBool(false), ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "GetDetailedForecastRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(2),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x03)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "details",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 16,
+                            valid_mask: 0x03,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "Description" }, BitmapBitDescriptor { mask: 0x02, name: "Components" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Optional],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "GetDetailedForecastResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(2),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "price_forecast",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Struct(&StructDescriptor {
+                                    name: "CommodityPriceStruct",
+                                    fields: &[FieldDescriptor {
+                                        id: FieldId::new(0x00),
+                                        name: "period_start",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U32,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::EpochSeconds,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x01),
+                                        name: "period_end",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U32,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::EpochSeconds,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x02),
+                                        name: "price",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::I64,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Optional],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x03),
+                                        name: "price_level",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::I16,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Optional],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x04),
+                                        name: "description",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::String,
+                                            bounds: ValueBounds::StringLen {
+                                                min: 0,
+                                                max: 32,
+                                            },
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Optional],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x05),
+                                        name: "components",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::List(&ListLength {
+                                                min: 0,
+                                                max: 10,
+                                                item_constraint: &ValueConstraint {
+                                                    value_type: ValueType::Struct(&StructDescriptor {
+                                                        name: "CommodityPriceComponentStruct",
+                                                        fields: &[FieldDescriptor {
+                                                            id: FieldId::new(0x00),
+                                                            name: "price",
+                                                            constraint: ValueConstraint {
+                                                                value_type: ValueType::I64,
+                                                                bounds: ValueBounds::None,
+                                                                nullable: false,
+                                                                semantic_type: SemanticType::None,
+                                                            },
+                                                            conformance: &[ConformanceOp::Mandatory],
+                                                        },
+                                                        FieldDescriptor {
+                                                            id: FieldId::new(0x01),
+                                                            name: "source",
+                                                            constraint: ValueConstraint {
+                                                                value_type: ValueType::Enum {
+                                                                    bits: 8,
+                                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Standard" }, EnumVariantDescriptor { value: 1, name: "Critical" }, EnumVariantDescriptor { value: 2, name: "Virtual" }, EnumVariantDescriptor { value: 3, name: "Incentive" }, EnumVariantDescriptor { value: 4, name: "IncentiveSignal" }],
+                                                                },
+                                                                bounds: ValueBounds::None,
+                                                                nullable: false,
+                                                                semantic_type: SemanticType::None,
+                                                            },
+                                                            conformance: &[ConformanceOp::Mandatory],
+                                                        },
+                                                        FieldDescriptor {
+                                                            id: FieldId::new(0x02),
+                                                            name: "description",
+                                                            constraint: ValueConstraint {
+                                                                value_type: ValueType::String,
+                                                                bounds: ValueBounds::StringLen {
+                                                                    min: 0,
+                                                                    max: 32,
+                                                                },
+                                                                nullable: false,
+                                                                semantic_type: SemanticType::None,
+                                                            },
+                                                            conformance: &[ConformanceOp::Optional],
+                                                        },
+                                                        FieldDescriptor {
+                                                            id: FieldId::new(0x03),
+                                                            name: "tariff_component_id",
+                                                            constraint: ValueConstraint {
+                                                                value_type: ValueType::U32,
+                                                                bounds: ValueBounds::None,
+                                                                nullable: false,
+                                                                semantic_type: SemanticType::None,
+                                                            },
+                                                            conformance: &[ConformanceOp::Optional],
+                                                        },],
+                                                    }),
+                                                    bounds: ValueBounds::None,
+                                                    nullable: false,
+                                                    semantic_type: SemanticType::None,
+                                                },
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Optional],
+                                    },],
+                                }),
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushBool(false), ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "PriceChange",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "current_price",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "CommodityPriceStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "period_start",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "period_end",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "price",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "price_level",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "description",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "components",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: 10,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "CommodityPriceComponentStruct",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "price",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::I64,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "source",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Enum {
+                                                            bits: 8,
+                                                            variants: &[EnumVariantDescriptor { value: 0, name: "Standard" }, EnumVariantDescriptor { value: 1, name: "Critical" }, EnumVariantDescriptor { value: 2, name: "Virtual" }, EnumVariantDescriptor { value: 3, name: "Incentive" }, EnumVariantDescriptor { value: 4, name: "IncentiveSignal" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "description",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::String,
+                                                        bounds: ValueBounds::StringLen {
+                                                            min: 0,
+                                                            max: 32,
+                                                        },
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x03),
+                                                    name: "tariff_component_id",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U32,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl CommodityPriceCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

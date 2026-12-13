@@ -2431,3 +2431,648 @@ pub mod events {
 
     crate::impl_matter_event!(GroupcastTesting, super::GroupcastCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0065),
+    revision: 1,
+    name: "Groupcast",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "Membership",
+            field_name: "membership",
+            access: AccessFlags(5),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "MembershipStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "group_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::GroupId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "endpoints",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: 255,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::EndpointNumber,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "key_set_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "has_auxiliary_acl",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bool,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "mcast_addr_policy",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "IanaAddr" }, EnumVariantDescriptor { value: 1, name: "PerGroup" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "MaxMembershipCount",
+            field_name: "max_membership_count",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::Unsigned { min: 10, max: 65535 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "MaxMcastAddrCount",
+            field_name: "max_mcast_addr_count",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "UsedMcastAddrCount",
+            field_name: "used_mcast_addr_count",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "FabricUnderTest",
+            field_name: "fabric_under_test",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::FabricIndex,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "JoinGroup",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "endpoints",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::U16,
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::EndpointNumber,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "key_set_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "key",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 16,
+                            max: 16,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "use_auxiliary_acl",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x05),
+                    name: "replace_endpoints",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x06),
+                    name: "mcast_addr_policy",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "IanaAddr" }, EnumVariantDescriptor { value: 1, name: "PerGroup" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "LeaveGroup",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: Some(CommandId::new(0x02)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "endpoints",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 1,
+                            max: 20,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::U16,
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::EndpointNumber,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "LeaveGroupResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(4),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "endpoints",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: 20,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::U16,
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::EndpointNumber,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "UpdateGroupKey",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "key_set_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "key",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 16,
+                            max: 16,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x04),
+            name: "ConfigureAuxiliaryAcl",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "use_auxiliary_acl",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::PushFeature(0x01),
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x05),
+            name: "GroupcastTesting",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "test_operation",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "DisableTesting" }, EnumVariantDescriptor { value: 1, name: "EnableListenerTesting" }, EnumVariantDescriptor { value: 2, name: "EnableSenderTesting" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "duration_seconds",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 10, max: 1200 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "GroupcastTesting",
+            priority: EventPriority::Info,
+            access: AccessFlags(9),
+            read_privilege: AccessPrivilege::Administer,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "source_ip_address",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "destination_ip_address",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::EndpointNumber,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "cluster_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U32,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::ClusterId,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x05),
+                    name: "element_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U32,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x06),
+                    name: "access_allowed",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x07),
+                    name: "groupcast_test_result",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "GeneralError" }, EnumVariantDescriptor { value: 2, name: "MessageReplay" }, EnumVariantDescriptor { value: 3, name: "FailedAuth" }, EnumVariantDescriptor { value: 4, name: "NoAvailableKey" }, EnumVariantDescriptor { value: 5, name: "SendFailure" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl GroupcastCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

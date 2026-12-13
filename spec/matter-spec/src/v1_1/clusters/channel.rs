@@ -1584,3 +1584,367 @@ pub mod commands {
 
     crate::impl_matter_command!(ChangeChannelResponse, super::ChannelCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0504),
+    revision: 1,
+    name: "Channel",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "ChannelList",
+            field_name: "channel_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 254,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "ChannelInfoStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "major_number",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "minor_number",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "call_sign",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "affiliate_call_sign",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "Lineup",
+            field_name: "lineup",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "LineupInfoStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "operator_name",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::String,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "lineup_name",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::String,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "postal_code",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::String,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "lineup_info_type",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "Mso" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "CurrentChannel",
+            field_name: "current_channel",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "ChannelInfoStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "major_number",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U16,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "minor_number",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U16,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "name",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::String,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "call_sign",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::String,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x04),
+                        name: "affiliate_call_sign",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::String,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "ChangeChannel",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "r#match",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "ChangeChannelByNumber",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "major_number",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "minor_number",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "SkipChannel",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "count",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "ChangeChannelResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "MultipleMatches" }, EnumVariantDescriptor { value: 2, name: "NoMatches" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "data",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl ChannelCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

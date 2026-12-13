@@ -189,12 +189,14 @@ mod tests {
             rust_type: "types::Temperature",
             attr_variant: "I16",
             is_copy: true,
+            semantic_type: Some("TemperatureC100"),
         };
         assert_eq!(bound_primitive_type(&temperature, "types::Temperature"), "i16");
         let other = ResolvedType::SemanticType {
             rust_type: "types::IpAddress",
             attr_variant: "Bytes",
             is_copy: false,
+            semantic_type: Some("IpAddress"),
         };
         assert_eq!(bound_primitive_type(&other, "fallback"), "fallback");
     }

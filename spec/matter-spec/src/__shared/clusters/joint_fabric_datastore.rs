@@ -6188,3 +6188,2599 @@ pub mod commands {
 
     crate::impl_matter_command!(RemoveAclFromNode, super::JointFabricDatastoreCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0752),
+    revision: 1,
+    name: "JointFabricDatastore",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "AnchorRootCa",
+            field_name: "anchor_root_ca",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::OctetString,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "AnchorNodeId",
+            field_name: "anchor_node_id",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::NodeId,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "AnchorVendorId",
+            field_name: "anchor_vendor_id",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::VendorId,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "FriendlyName",
+            field_name: "friendly_name",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::String,
+                bounds: ValueBounds::StringLen {
+                    min: 0,
+                    max: 32,
+                },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "GroupKeySetList",
+            field_name: "group_key_set_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreGroupKeySetStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "group_key_set_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "group_key_security_policy",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "TrustFirst" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "epoch_key0",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "epoch_start_time0",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "epoch_key1",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "epoch_start_time1",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "epoch_key2",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "epoch_start_time2",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x08),
+                                name: "group_key_multicast_policy",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "PerGroupId" }, EnumVariantDescriptor { value: 1, name: "AllNodes" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "GroupList",
+            field_name: "group_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreGroupInformationEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "group_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "friendly_name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "group_key_set_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 65534 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "group_cat",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "group_cat_version",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 65534 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "group_permission",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 1, name: "View" }, EnumVariantDescriptor { value: 2, name: "ProxyView" }, EnumVariantDescriptor { value: 3, name: "Operate" }, EnumVariantDescriptor { value: 4, name: "Manage" }, EnumVariantDescriptor { value: 5, name: "Administer" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "NodeList",
+            field_name: "node_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreNodeInformationEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "friendly_name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "commissioning_status_entry",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "DatastoreStatusEntryStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "state",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Pending" }, EnumVariantDescriptor { value: 1, name: "Committed" }, EnumVariantDescriptor { value: 2, name: "DeletePending" }, EnumVariantDescriptor { value: 3, name: "CommitFailed" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "update_timestamp",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EpochSeconds,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "failure_code",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0007),
+            name: "AdminList",
+            field_name: "admin_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreAdministratorInformationEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "friendly_name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "vendor_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::VendorId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "icac",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 400,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0008),
+            name: "Status",
+            field_name: "status",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "DatastoreStatusEntryStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "state",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "Pending" }, EnumVariantDescriptor { value: 1, name: "Committed" }, EnumVariantDescriptor { value: 2, name: "DeletePending" }, EnumVariantDescriptor { value: 3, name: "CommitFailed" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "update_timestamp",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U32,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::EpochSeconds,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "failure_code",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U8,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0009),
+            name: "EndpointGroupIdList",
+            field_name: "endpoint_group_id_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreEndpointGroupIdEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "endpoint_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EndpointNumber,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "group_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::GroupId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "status_entry",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "DatastoreStatusEntryStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "state",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Pending" }, EnumVariantDescriptor { value: 1, name: "Committed" }, EnumVariantDescriptor { value: 2, name: "DeletePending" }, EnumVariantDescriptor { value: 3, name: "CommitFailed" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "update_timestamp",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EpochSeconds,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "failure_code",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x000A),
+            name: "EndpointBindingList",
+            field_name: "endpoint_binding_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreEndpointBindingEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "endpoint_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EndpointNumber,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "list_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "binding",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "DatastoreBindingTargetStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "node",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U64,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::NodeId,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "group",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::GroupId,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "endpoint",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EndpointNumber,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x04),
+                                            name: "cluster",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::ClusterId,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "status_entry",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "DatastoreStatusEntryStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "state",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Pending" }, EnumVariantDescriptor { value: 1, name: "Committed" }, EnumVariantDescriptor { value: 2, name: "DeletePending" }, EnumVariantDescriptor { value: 3, name: "CommitFailed" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "update_timestamp",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EpochSeconds,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "failure_code",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x000B),
+            name: "NodeKeySetList",
+            field_name: "node_key_set_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreNodeKeySetEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "group_key_set_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "status_entry",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "DatastoreStatusEntryStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "state",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Pending" }, EnumVariantDescriptor { value: 1, name: "Committed" }, EnumVariantDescriptor { value: 2, name: "DeletePending" }, EnumVariantDescriptor { value: 3, name: "CommitFailed" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "update_timestamp",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EpochSeconds,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "failure_code",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x000C),
+            name: "NodeAclList",
+            field_name: "node_acl_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreAclEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "list_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "acl_entry",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "DatastoreAccessControlEntryStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "privilege",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 1, name: "View" }, EnumVariantDescriptor { value: 2, name: "ProxyView" }, EnumVariantDescriptor { value: 3, name: "Operate" }, EnumVariantDescriptor { value: 4, name: "Manage" }, EnumVariantDescriptor { value: 5, name: "Administer" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "auth_mode",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 1, name: "Pase" }, EnumVariantDescriptor { value: 2, name: "Case" }, EnumVariantDescriptor { value: 3, name: "Group" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "subjects",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::List(&ListLength {
+                                                    min: 0,
+                                                    max: usize::MAX,
+                                                    item_constraint: &ValueConstraint {
+                                                        value_type: ValueType::U64,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x04),
+                                            name: "targets",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::List(&ListLength {
+                                                    min: 0,
+                                                    max: usize::MAX,
+                                                    item_constraint: &ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "DatastoreAccessControlTargetStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "cluster",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U32,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::ClusterId,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x01),
+                                                                name: "endpoint",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::EndpointNumber,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x02),
+                                                                name: "device_type",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U32,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::DeviceTypeId,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "status_entry",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "DatastoreStatusEntryStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "state",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Pending" }, EnumVariantDescriptor { value: 1, name: "Committed" }, EnumVariantDescriptor { value: 2, name: "DeletePending" }, EnumVariantDescriptor { value: 3, name: "CommitFailed" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "update_timestamp",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EpochSeconds,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "failure_code",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x000D),
+            name: "NodeEndpointList",
+            field_name: "node_endpoint_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreEndpointEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "endpoint_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EndpointNumber,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "friendly_name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "status_entry",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "DatastoreStatusEntryStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "state",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Pending" }, EnumVariantDescriptor { value: 1, name: "Committed" }, EnumVariantDescriptor { value: 2, name: "DeletePending" }, EnumVariantDescriptor { value: 3, name: "CommitFailed" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "update_timestamp",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EpochSeconds,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "failure_code",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "AddKeySet",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_key_set",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreGroupKeySetStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "group_key_set_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "group_key_security_policy",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "TrustFirst" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "epoch_key0",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "epoch_start_time0",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "epoch_key1",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "epoch_start_time1",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "epoch_key2",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "epoch_start_time2",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x08),
+                                name: "group_key_multicast_policy",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "PerGroupId" }, EnumVariantDescriptor { value: 1, name: "AllNodes" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "UpdateKeySet",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_key_set",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreGroupKeySetStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "group_key_set_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "group_key_security_policy",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "TrustFirst" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "epoch_key0",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "epoch_start_time0",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "epoch_key1",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "epoch_start_time1",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "epoch_key2",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 16,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "epoch_start_time2",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x08),
+                                name: "group_key_multicast_policy",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "PerGroupId" }, EnumVariantDescriptor { value: 1, name: "AllNodes" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "RemoveKeySet",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_key_set_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "AddGroup",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "friendly_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "group_key_set_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65534 },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "group_cat",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "group_cat_version",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65534 },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x05),
+                    name: "group_permission",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 1, name: "View" }, EnumVariantDescriptor { value: 2, name: "ProxyView" }, EnumVariantDescriptor { value: 3, name: "Operate" }, EnumVariantDescriptor { value: 4, name: "Manage" }, EnumVariantDescriptor { value: 5, name: "Administer" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x04),
+            name: "UpdateGroup",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "friendly_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "group_key_set_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65534 },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "group_cat",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "group_cat_version",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65534 },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x05),
+                    name: "group_permission",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 1, name: "View" }, EnumVariantDescriptor { value: 2, name: "ProxyView" }, EnumVariantDescriptor { value: 3, name: "Operate" }, EnumVariantDescriptor { value: 4, name: "Manage" }, EnumVariantDescriptor { value: 5, name: "Administer" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x05),
+            name: "RemoveGroup",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x06),
+            name: "AddAdmin",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "friendly_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "vendor_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::VendorId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "icac",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 400,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x07),
+            name: "UpdateAdmin",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "friendly_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "icac",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 400,
+                        },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x08),
+            name: "RemoveAdmin",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x09),
+            name: "AddPendingNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "friendly_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x0A),
+            name: "RefreshNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x0B),
+            name: "UpdateNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "friendly_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x0C),
+            name: "RemoveNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x0D),
+            name: "UpdateEndpointForNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::EndpointNumber,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "friendly_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x0E),
+            name: "AddGroupIdToEndpointForNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::EndpointNumber,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x0F),
+            name: "RemoveGroupIdFromEndpointForNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::EndpointNumber,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "group_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::GroupId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x10),
+            name: "AddBindingToEndpointForNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::EndpointNumber,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "binding",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreBindingTargetStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "node",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "group",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::GroupId,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "endpoint",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EndpointNumber,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "cluster",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::ClusterId,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x11),
+            name: "RemoveBindingFromEndpointForNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "list_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "endpoint_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::EndpointNumber,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x12),
+            name: "AddAclToNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "acl_entry",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DatastoreAccessControlEntryStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "privilege",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 1, name: "View" }, EnumVariantDescriptor { value: 2, name: "ProxyView" }, EnumVariantDescriptor { value: 3, name: "Operate" }, EnumVariantDescriptor { value: 4, name: "Manage" }, EnumVariantDescriptor { value: 5, name: "Administer" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "auth_mode",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 1, name: "Pase" }, EnumVariantDescriptor { value: 2, name: "Case" }, EnumVariantDescriptor { value: 3, name: "Group" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "subjects",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::U64,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "targets",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "DatastoreAccessControlTargetStruct",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "cluster",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U32,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: true,
+                                                        semantic_type: SemanticType::ClusterId,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "endpoint",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U16,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: true,
+                                                        semantic_type: SemanticType::EndpointNumber,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "device_type",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U32,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: true,
+                                                        semantic_type: SemanticType::DeviceTypeId,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x13),
+            name: "RemoveAclFromNode",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "list_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "node_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::NodeId,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl JointFabricDatastoreCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

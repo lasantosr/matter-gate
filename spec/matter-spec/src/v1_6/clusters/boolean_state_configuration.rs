@@ -1854,3 +1854,328 @@ pub mod events {
 
     crate::impl_matter_event!(SensorFault, super::BooleanStateConfigurationCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0080),
+    revision: 2,
+    name: "BooleanStateConfiguration",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "CurrentSensitivityLevel",
+            field_name: "current_sensitivity_level",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Operate),
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 0, max: 9 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x08), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "SupportedSensitivityLevels",
+            field_name: "supported_sensitivity_levels",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 2, max: 10 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x08), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "DefaultSensitivityLevel",
+            field_name: "default_sensitivity_level",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 0, max: 9 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x08), ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "AlarmsActive",
+            field_name: "alarms_active",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 8,
+                    valid_mask: 0x03,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "Visual" }, BitmapBitDescriptor { mask: 0x02, name: "Audible" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::PushFeature(0x01),
+                ConformanceOp::PushFeature(0x02),
+                ConformanceOp::Or,
+                ConformanceOp::Mandatory,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "AlarmsSuppressed",
+            field_name: "alarms_suppressed",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 8,
+                    valid_mask: 0x03,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "Visual" }, BitmapBitDescriptor { mask: 0x02, name: "Audible" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x04), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "AlarmsEnabled",
+            field_name: "alarms_enabled",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 8,
+                    valid_mask: 0x03,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "Visual" }, BitmapBitDescriptor { mask: 0x02, name: "Audible" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::PushFeature(0x01),
+                ConformanceOp::PushFeature(0x02),
+                ConformanceOp::Or,
+                ConformanceOp::Optional,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "AlarmsSupported",
+            field_name: "alarms_supported",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 8,
+                    valid_mask: 0x03,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "Visual" }, BitmapBitDescriptor { mask: 0x02, name: "Audible" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[
+                ConformanceOp::PushFeature(0x01),
+                ConformanceOp::PushFeature(0x02),
+                ConformanceOp::Or,
+                ConformanceOp::Mandatory,
+            ],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0007),
+            name: "SensorFault",
+            field_name: "sensor_fault",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 16,
+                    valid_mask: 0x01,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "GeneralFault" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "SuppressAlarm",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "alarms_to_suppress",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 8,
+                            valid_mask: 0x03,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "Visual" }, BitmapBitDescriptor { mask: 0x02, name: "Audible" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x04), ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "EnableDisableAlarm",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "alarms_to_enable_disable",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 8,
+                            valid_mask: 0x03,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "Visual" }, BitmapBitDescriptor { mask: 0x02, name: "Audible" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::PushFeature(0x01),
+                ConformanceOp::PushFeature(0x02),
+                ConformanceOp::Or,
+                ConformanceOp::Mandatory,
+            ],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "AlarmsStateChanged",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "alarms_active",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 8,
+                            valid_mask: 0x03,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "Visual" }, BitmapBitDescriptor { mask: 0x02, name: "Audible" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "alarms_suppressed",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 8,
+                            valid_mask: 0x03,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "Visual" }, BitmapBitDescriptor { mask: 0x02, name: "Audible" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::PushFeature(0x01),
+                ConformanceOp::PushFeature(0x02),
+                ConformanceOp::Or,
+                ConformanceOp::Mandatory,
+            ],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "SensorFault",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "sensor_fault",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 16,
+                            valid_mask: 0x01,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "GeneralFault" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::PushFeature(0x10),
+                ConformanceOp::Mandatory,
+                ConformanceOp::Optional,
+                ConformanceOp::Otherwise,
+            ],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl BooleanStateConfigurationCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

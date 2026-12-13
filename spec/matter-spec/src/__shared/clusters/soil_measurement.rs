@@ -554,3 +554,220 @@ pub mod attributes {
         display
     );
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0430),
+    revision: 1,
+    name: "SoilMeasurement",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "SoilMoistureMeasurementLimits",
+            field_name: "soil_moisture_measurement_limits",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "MeasurementAccuracyStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "measurement_type",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 16,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "Voltage" }, EnumVariantDescriptor { value: 2, name: "ActiveCurrent" }, EnumVariantDescriptor { value: 3, name: "ReactiveCurrent" }, EnumVariantDescriptor { value: 4, name: "ApparentCurrent" }, EnumVariantDescriptor { value: 5, name: "ActivePower" }, EnumVariantDescriptor { value: 6, name: "ReactivePower" }, EnumVariantDescriptor { value: 7, name: "ApparentPower" }, EnumVariantDescriptor { value: 8, name: "RmsVoltage" }, EnumVariantDescriptor { value: 9, name: "RmsCurrent" }, EnumVariantDescriptor { value: 10, name: "RmsPower" }, EnumVariantDescriptor { value: 11, name: "Frequency" }, EnumVariantDescriptor { value: 12, name: "PowerFactor" }, EnumVariantDescriptor { value: 13, name: "NeutralCurrent" }, EnumVariantDescriptor { value: 14, name: "ElectricalEnergy" }, EnumVariantDescriptor { value: 15, name: "ReactiveEnergy" }, EnumVariantDescriptor { value: 16, name: "ApparentEnergy" }, EnumVariantDescriptor { value: 17, name: "SoilMoisture" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "measured",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bool,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "min_measured_value",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: -4611686018427387904, max: 4611686018427387904 },
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "max_measured_value",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: -4611686018427387904, max: 4611686018427387904 },
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x04),
+                        name: "accuracy_ranges",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::List(&ListLength {
+                                min: 1,
+                                max: usize::MAX,
+                                item_constraint: &ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "MeasurementAccuracyRangeStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "range_min",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::I64,
+                                                bounds: ValueBounds::Signed { min: -4611686018427387904, max: 4611686018427387904 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "range_max",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::I64,
+                                                bounds: ValueBounds::Signed { min: -4611686018427387904, max: 4611686018427387904 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "percent_max",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 10000 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::Percent100ths,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "percent_min",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 10000 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::Percent100ths,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x04),
+                                            name: "percent_typical",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 10000 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::Percent100ths,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x05),
+                                            name: "fixed_max",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U64,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 4611686018427387903 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x06),
+                                            name: "fixed_min",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U64,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 4611686018427387903 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x07),
+                                            name: "fixed_typical",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U64,
+                                                bounds: ValueBounds::Unsigned { min: 0, max: 4611686018427387903 },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                            }),
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "SoilMoistureMeasuredValue",
+            field_name: "soil_moisture_measured_value",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::Percent,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl SoilMeasurementCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

@@ -3717,3 +3717,864 @@ pub mod commands {
         false
     );
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0031),
+    revision: 1,
+    name: "NetworkCommissioning",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "MaxNetworks",
+            field_name: "max_networks",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "Networks",
+            field_name: "networks",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "NetworkInfoStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "network_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "connected",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bool,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "ScanMaxTimeSeconds",
+            field_name: "scan_max_time_seconds",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "ConnectMaxTimeSeconds",
+            field_name: "connect_max_time_seconds",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "InterfaceEnabled",
+            field_name: "interface_enabled",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Administer),
+            constraint: ValueConstraint {
+                value_type: ValueType::Bool,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "LastNetworkingStatus",
+            field_name: "last_networking_status",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "OutOfRange" }, EnumVariantDescriptor { value: 2, name: "BoundsExceeded" }, EnumVariantDescriptor { value: 3, name: "NetworkIdNotFound" }, EnumVariantDescriptor { value: 4, name: "DuplicateNetworkId" }, EnumVariantDescriptor { value: 5, name: "NetworkNotFound" }, EnumVariantDescriptor { value: 6, name: "RegulatoryError" }, EnumVariantDescriptor { value: 7, name: "AuthFailure" }, EnumVariantDescriptor { value: 8, name: "UnsupportedSecurity" }, EnumVariantDescriptor { value: 9, name: "OtherConnectionFailure" }, EnumVariantDescriptor { value: 10, name: "Ipv6Failed" }, EnumVariantDescriptor { value: 11, name: "IpBindFailed" }, EnumVariantDescriptor { value: 12, name: "UnknownError" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "LastNetworkId",
+            field_name: "last_network_id",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::OctetString,
+                bounds: ValueBounds::BytesLen {
+                    min: 0,
+                    max: 32,
+                },
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0007),
+            name: "LastConnectErrorValue",
+            field_name: "last_connect_error_value",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Administer),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::I32,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0008),
+            name: "SupportedWifiBands",
+            field_name: "supported_wifi_bands",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "V2g4" }, EnumVariantDescriptor { value: 1, name: "V3g65" }, EnumVariantDescriptor { value: 2, name: "V5g" }, EnumVariantDescriptor { value: 3, name: "V6g" }, EnumVariantDescriptor { value: 4, name: "V60g" }, EnumVariantDescriptor { value: 5, name: "V1g" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0009),
+            name: "SupportedThreadFeatures",
+            field_name: "supported_thread_features",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 16,
+                    valid_mask: 0x1F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "IsBorderRouterCapable" }, BitmapBitDescriptor { mask: 0x02, name: "IsRouterCapable" }, BitmapBitDescriptor { mask: 0x04, name: "IsSleepyEndDeviceCapable" }, BitmapBitDescriptor { mask: 0x08, name: "IsFullThreadDevice" }, BitmapBitDescriptor { mask: 0x10, name: "IsSynchronizedSleepyEndDeviceCapable" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x000A),
+            name: "ThreadVersion",
+            field_name: "thread_version",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "ScanNetworks",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "ssid",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "breadcrumb",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "ScanNetworksResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "networking_status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "OutOfRange" }, EnumVariantDescriptor { value: 2, name: "BoundsExceeded" }, EnumVariantDescriptor { value: 3, name: "NetworkIdNotFound" }, EnumVariantDescriptor { value: 4, name: "DuplicateNetworkId" }, EnumVariantDescriptor { value: 5, name: "NetworkNotFound" }, EnumVariantDescriptor { value: 6, name: "RegulatoryError" }, EnumVariantDescriptor { value: 7, name: "AuthFailure" }, EnumVariantDescriptor { value: 8, name: "UnsupportedSecurity" }, EnumVariantDescriptor { value: 9, name: "OtherConnectionFailure" }, EnumVariantDescriptor { value: 10, name: "Ipv6Failed" }, EnumVariantDescriptor { value: 11, name: "IpBindFailed" }, EnumVariantDescriptor { value: 12, name: "UnknownError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "debug_text",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "wi_fi_scan_results",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Struct(&StructDescriptor {
+                                    name: "WiFiInterfaceScanResultStruct",
+                                    fields: &[FieldDescriptor {
+                                        id: FieldId::new(0x00),
+                                        name: "security",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::Bitmap {
+                                                bits: 8,
+                                                valid_mask: 0x1F,
+                                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "Unencrypted" }, BitmapBitDescriptor { mask: 0x02, name: "Wep" }, BitmapBitDescriptor { mask: 0x04, name: "WpaPersonal" }, BitmapBitDescriptor { mask: 0x08, name: "Wpa2Personal" }, BitmapBitDescriptor { mask: 0x10, name: "Wpa3Personal" }],
+                                            },
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x01),
+                                        name: "ssid",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::OctetString,
+                                            bounds: ValueBounds::BytesLen {
+                                                min: 0,
+                                                max: 32,
+                                            },
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x02),
+                                        name: "bssid",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::OctetString,
+                                            bounds: ValueBounds::BytesLen {
+                                                min: 0,
+                                                max: 6,
+                                            },
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x03),
+                                        name: "channel",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x04),
+                                        name: "wi_fi_band",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::Enum {
+                                                bits: 8,
+                                                variants: &[EnumVariantDescriptor { value: 0, name: "V2g4" }, EnumVariantDescriptor { value: 1, name: "V3g65" }, EnumVariantDescriptor { value: 2, name: "V5g" }, EnumVariantDescriptor { value: 3, name: "V6g" }, EnumVariantDescriptor { value: 4, name: "V60g" }, EnumVariantDescriptor { value: 5, name: "V1g" }],
+                                            },
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x05),
+                                        name: "rssi",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::I8,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },],
+                                }),
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "thread_scan_results",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Struct(&StructDescriptor {
+                                    name: "ThreadInterfaceScanResultStruct",
+                                    fields: &[FieldDescriptor {
+                                        id: FieldId::new(0x00),
+                                        name: "pan_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x01),
+                                        name: "extended_pan_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U64,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x02),
+                                        name: "network_name",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::String,
+                                            bounds: ValueBounds::StringLen {
+                                                min: 0,
+                                                max: 16,
+                                            },
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x03),
+                                        name: "channel",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x04),
+                                        name: "version",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U8,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x05),
+                                        name: "extended_address",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::OctetString,
+                                            bounds: ValueBounds::BytesLen {
+                                                min: 0,
+                                                max: 8,
+                                            },
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x06),
+                                        name: "rssi",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::I8,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x07),
+                                        name: "lqi",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U8,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },],
+                                }),
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "AddOrUpdateWiFiNetwork",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: Some(CommandId::new(0x05)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "ssid",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "credentials",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 64,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "breadcrumb",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "AddOrUpdateThreadNetwork",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: Some(CommandId::new(0x05)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "operational_dataset",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 254,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "breadcrumb",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x04),
+            name: "RemoveNetwork",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: Some(CommandId::new(0x05)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "network_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "breadcrumb",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x05),
+            name: "NetworkConfigResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "networking_status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "OutOfRange" }, EnumVariantDescriptor { value: 2, name: "BoundsExceeded" }, EnumVariantDescriptor { value: 3, name: "NetworkIdNotFound" }, EnumVariantDescriptor { value: 4, name: "DuplicateNetworkId" }, EnumVariantDescriptor { value: 5, name: "NetworkNotFound" }, EnumVariantDescriptor { value: 6, name: "RegulatoryError" }, EnumVariantDescriptor { value: 7, name: "AuthFailure" }, EnumVariantDescriptor { value: 8, name: "UnsupportedSecurity" }, EnumVariantDescriptor { value: 9, name: "OtherConnectionFailure" }, EnumVariantDescriptor { value: 10, name: "Ipv6Failed" }, EnumVariantDescriptor { value: 11, name: "IpBindFailed" }, EnumVariantDescriptor { value: 12, name: "UnknownError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "debug_text",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 512,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "network_index",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x06),
+            name: "ConnectNetwork",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: Some(CommandId::new(0x07)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "network_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "breadcrumb",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x07),
+            name: "ConnectNetworkResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "networking_status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "OutOfRange" }, EnumVariantDescriptor { value: 2, name: "BoundsExceeded" }, EnumVariantDescriptor { value: 3, name: "NetworkIdNotFound" }, EnumVariantDescriptor { value: 4, name: "DuplicateNetworkId" }, EnumVariantDescriptor { value: 5, name: "NetworkNotFound" }, EnumVariantDescriptor { value: 6, name: "RegulatoryError" }, EnumVariantDescriptor { value: 7, name: "AuthFailure" }, EnumVariantDescriptor { value: 8, name: "UnsupportedSecurity" }, EnumVariantDescriptor { value: 9, name: "OtherConnectionFailure" }, EnumVariantDescriptor { value: 10, name: "Ipv6Failed" }, EnumVariantDescriptor { value: 11, name: "IpBindFailed" }, EnumVariantDescriptor { value: 12, name: "UnknownError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "debug_text",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "error_value",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::I32,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x08),
+            name: "ReorderNetwork",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Administer),
+            response_id: Some(CommandId::new(0x05)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "network_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 32,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "network_index",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "breadcrumb",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl NetworkCommissioningCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

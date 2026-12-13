@@ -74,6 +74,12 @@ impl AttributeDescriptor {
     pub const fn is_nullable(&self) -> bool {
         self.constraint.nullable
     }
+
+    /// Returns the value constraint for this attribute.
+    #[must_use]
+    pub const fn constraint(&self) -> &ValueConstraint {
+        &self.constraint
+    }
 }
 
 /// Static descriptor for a cluster command.
@@ -142,6 +148,12 @@ impl CommandDescriptor {
     pub const fn response_id(&self) -> Option<CommandId> {
         self.response_id
     }
+
+    /// Returns the payload field descriptors for this command.
+    #[must_use]
+    pub const fn fields(&self) -> &'static [FieldDescriptor] {
+        self.fields
+    }
 }
 
 /// Static descriptor for a cluster event.
@@ -192,6 +204,12 @@ impl EventDescriptor {
     #[must_use]
     pub const fn read_privilege(&self) -> AccessPrivilege {
         self.read_privilege
+    }
+
+    /// Returns the payload field descriptors for this event.
+    #[must_use]
+    pub const fn fields(&self) -> &'static [FieldDescriptor] {
+        self.fields
     }
 }
 
@@ -301,9 +319,155 @@ impl DeviceTypeDescriptor {
     }
 }
 
+/// Static descriptor for a named Matter enum variant.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct EnumVariantDescriptor {
+    /// Numeric discriminant value.
+    pub(crate) value: u64,
+    /// Canonical variant name.
+    pub(crate) name: &'static str,
+}
+
+impl EnumVariantDescriptor {
+    /// Returns the numeric discriminant value.
+    #[must_use]
+    pub const fn value(&self) -> u64 {
+        self.value
+    }
+
+    /// Returns the canonical variant name.
+    #[must_use]
+    pub const fn name(&self) -> &'static str {
+        self.name
+    }
+}
+
+/// Static descriptor for a named Matter bitmap bit flag.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct BitmapBitDescriptor {
+    /// Bitmask for this flag.
+    pub(crate) mask: u64,
+    /// Canonical bit flag name.
+    pub(crate) name: &'static str,
+}
+
+impl BitmapBitDescriptor {
+    /// Returns the bitmask for this flag.
+    #[must_use]
+    pub const fn mask(&self) -> u64 {
+        self.mask
+    }
+
+    /// Returns the canonical bit flag name.
+    #[must_use]
+    pub const fn name(&self) -> &'static str {
+        self.name
+    }
+}
+
+/// Semantic physical-unit, time, address, or identifier type derived from CSA schema types.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum SemanticType {
+    /// Plain scalar or non-semantic type.
+    #[default]
+    None,
+    /// Temperature in hundredths of a degree Celsius (`0.01 °C`).
+    TemperatureC100,
+    /// Whole-percent value (`0..=100 %`).
+    Percent,
+    /// Hundredths of a percent (`0.01 %`).
+    Percent100ths,
+    /// Active power in milliwatts (`mW`).
+    PowerMilliwatts,
+    /// Apparent power in millivolt-amperes (`mVA`).
+    PowerMillivoltAmps,
+    /// Reactive power in millivolt-amperes reactive (`mvar`).
+    PowerMillivoltAmpsReactive,
+    /// Active energy in milliwatt-hours (`mWh`).
+    EnergyMilliwattHours,
+    /// Apparent energy in millivolt-amp-hours (`mVAh`).
+    EnergyMillivoltAmpHours,
+    /// Reactive energy in millivolt-amp-reactive-hours (`mvarh`).
+    EnergyMillivoltAmpReactiveHours,
+    /// Voltage in millivolts (`mV`).
+    VoltageMillivolts,
+    /// Electric current in milliamperes (`mA`).
+    CurrentMilliamps,
+    /// Matter epoch time in seconds (`epoch-s`).
+    EpochSeconds,
+    /// Matter epoch time in microseconds (`epoch-us`).
+    EpochMicroseconds,
+    /// Elapsed duration in seconds (`elapsed-s`).
+    ElapsedSeconds,
+    /// POSIX timestamp in milliseconds (`posix-ms`).
+    PosixMilliseconds,
+    /// System time in milliseconds (`systime-ms`).
+    SystemTimeMilliseconds,
+    /// System time in microseconds (`systime-us`).
+    SystemTimeMicroseconds,
+    /// Time of day (`tod`).
+    TimeOfDay,
+    /// Calendar date (`date`).
+    MatterDate,
+    /// IP address (`ipadr`).
+    IpAddress,
+    /// IPv4 address (`ipv4adr`).
+    Ipv4Address,
+    /// IPv6 address (`ipv6adr`).
+    Ipv6Address,
+    /// IPv6 prefix (`ipv6pre`).
+    Ipv6Prefix,
+    /// Hardware MAC/EUI address (`hwadr`).
+    HardwareAddress,
+    /// Matter Vendor ID (`vendor_id`).
+    VendorId,
+    /// Matter Cluster ID (`cluster_id`).
+    ClusterId,
+    /// Matter Attribute ID (`attrib_id`).
+    AttributeId,
+    /// Matter Command ID (`command_id`).
+    CommandId,
+    /// Matter Event ID (`event_id`).
+    EventId,
+    /// Matter Device Type ID (`devtype_id`).
+    DeviceTypeId,
+    /// Matter Endpoint Number (`endpoint_no`).
+    EndpointNumber,
+    /// Matter Group ID (`group_id`).
+    GroupId,
+    /// Matter Node ID (`node_id`).
+    NodeId,
+    /// Matter Fabric ID (`fabric_id`).
+    FabricId,
+    /// Matter Fabric Index (`fabric_idx`).
+    FabricIndex,
+}
+
+impl SemanticType {
+    /// Returns `(unit_label, scale_divisor)` for scaled physical quantities, or `None` for non-scaled types.
+    #[must_use]
+    pub const fn unit_scale(self) -> Option<(&'static str, f64)> {
+        match self {
+            Self::TemperatureC100 => Some(("°C", 100.0)),
+            Self::Percent => Some(("%", 1.0)),
+            Self::Percent100ths => Some(("%", 100.0)),
+            Self::PowerMilliwatts => Some(("W", 1000.0)),
+            Self::PowerMillivoltAmps => Some(("VA", 1000.0)),
+            Self::PowerMillivoltAmpsReactive => Some(("var", 1000.0)),
+            Self::EnergyMilliwattHours => Some(("Wh", 1000.0)),
+            Self::EnergyMillivoltAmpHours => Some(("VAh", 1000.0)),
+            Self::EnergyMillivoltAmpReactiveHours => Some(("varh", 1000.0)),
+            Self::VoltageMillivolts => Some(("V", 1000.0)),
+            Self::CurrentMilliamps => Some(("A", 1000.0)),
+            Self::ElapsedSeconds => Some(("s", 1.0)),
+            _ => None,
+        }
+    }
+}
+
 /// Scalar and length bounds for wire values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum ValueBounds {
+pub enum ValueBounds {
     /// No additional bounds beyond the wire type.
     None,
     /// Inclusive unsigned integer range.
@@ -338,18 +502,38 @@ pub(crate) enum ValueBounds {
 
 /// Length and element constraint for `AttributeValue::List`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct ListLength {
+pub struct ListLength {
     /// Minimum number of elements (inclusive).
-    pub min: usize,
+    pub(crate) min: usize,
     /// Maximum number of elements (inclusive).
-    pub max: usize,
+    pub(crate) max: usize,
     /// Constraint applied to each element in the list.
-    pub item_constraint: &'static ValueConstraint,
+    pub(crate) item_constraint: &'static ValueConstraint,
+}
+
+impl ListLength {
+    /// Returns the minimum number of list elements (inclusive).
+    #[must_use]
+    pub const fn min(&self) -> usize {
+        self.min
+    }
+
+    /// Returns the maximum number of list elements (inclusive).
+    #[must_use]
+    pub const fn max(&self) -> usize {
+        self.max
+    }
+
+    /// Returns the constraint applied to each element in the list.
+    #[must_use]
+    pub const fn item_constraint(&self) -> &'static ValueConstraint {
+        self.item_constraint
+    }
 }
 
 /// Expected wire value type.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum ValueType {
+pub enum ValueType {
     /// Any wire value (used in unit tests).
     #[cfg(test)]
     Any,
@@ -387,8 +571,8 @@ pub(crate) enum ValueType {
     Enum {
         /// Bit width of the enum (`8` or `16`).
         bits: u8,
-        /// Sorted or small slice of valid enum discriminants.
-        valid_values: &'static [u64],
+        /// Sorted slice of named enum variant descriptors.
+        variants: &'static [EnumVariantDescriptor],
     },
     /// Unsigned integer bitmap with valid bit mask.
     Bitmap {
@@ -396,18 +580,116 @@ pub(crate) enum ValueType {
         bits: u8,
         /// Bitmask of all defined bits.
         valid_mask: u64,
+        /// Sorted slice of named bitmap bit descriptors.
+        fields: &'static [BitmapBitDescriptor],
     },
 }
 
 /// Complete constraint for a wire [`AttributeValue`](crate::model::AttributeValue).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct ValueConstraint {
+pub struct ValueConstraint {
     /// Expected wire type.
-    pub value_type: ValueType,
+    pub(crate) value_type: ValueType,
     /// Optional scalar or length bounds.
-    pub bounds: ValueBounds,
+    pub(crate) bounds: ValueBounds,
     /// Whether `AttributeValue::Null` is permitted.
-    pub nullable: bool,
+    pub(crate) nullable: bool,
+    /// Semantic unit or identifier classification.
+    pub(crate) semantic_type: SemanticType,
+}
+
+impl ValueConstraint {
+    /// Returns the expected wire value type.
+    #[must_use]
+    pub const fn value_type(&self) -> ValueType {
+        self.value_type
+    }
+
+    /// Returns the scalar or length bounds.
+    #[must_use]
+    pub const fn bounds(&self) -> ValueBounds {
+        self.bounds
+    }
+
+    /// Returns `true` if `AttributeValue::Null` is permitted.
+    #[must_use]
+    pub const fn is_nullable(&self) -> bool {
+        self.nullable
+    }
+
+    /// Returns the semantic unit or identifier classification.
+    #[must_use]
+    pub const fn semantic_type(&self) -> SemanticType {
+        self.semantic_type
+    }
+}
+
+/// Static descriptor for a struct field.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct FieldDescriptor {
+    /// Field ID.
+    pub(crate) id: FieldId,
+    /// Field name.
+    pub(crate) name: &'static str,
+    /// Value constraint.
+    pub(crate) constraint: ValueConstraint,
+    /// Conformance RPN program.
+    pub(crate) conformance: &'static [ConformanceOp],
+}
+
+impl FieldDescriptor {
+    /// Returns the field ID.
+    #[must_use]
+    pub const fn id(&self) -> FieldId {
+        self.id
+    }
+
+    /// Returns the field name.
+    #[must_use]
+    pub const fn name(&self) -> &'static str {
+        self.name
+    }
+
+    /// Returns the field value constraint.
+    #[must_use]
+    pub const fn constraint(&self) -> &ValueConstraint {
+        &self.constraint
+    }
+
+    /// Returns `true` if `AttributeValue::Null` is permitted for this field.
+    #[must_use]
+    pub const fn is_nullable(&self) -> bool {
+        self.constraint.nullable
+    }
+
+    /// Returns `true` when this field is not unconditionally mandatory.
+    #[must_use]
+    pub fn is_optional(&self) -> bool {
+        super::conformance::eval_conformance(self.conformance, 0, None) != ConformanceResult::Mandatory
+    }
+}
+
+/// Static descriptor for a Matter struct.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StructDescriptor {
+    /// Struct name.
+    pub(crate) name: &'static str,
+    /// Fields in this struct.
+    pub(crate) fields: &'static [FieldDescriptor],
+}
+
+impl StructDescriptor {
+    /// Returns the struct name.
+    #[must_use]
+    pub const fn name(&self) -> &'static str {
+        self.name
+    }
+
+    /// Returns the field descriptors in this struct.
+    #[must_use]
+    pub const fn fields(&self) -> &'static [FieldDescriptor] {
+        self.fields
+    }
 }
 
 /// RPN operation for evaluating CSA conformance expressions.
@@ -488,28 +770,6 @@ pub(crate) struct ChoiceGroup {
     pub members: &'static [u32],
 }
 
-/// Static descriptor for a struct field.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct FieldDescriptor {
-    /// Field ID.
-    pub id: FieldId,
-    /// Field name.
-    pub name: &'static str,
-    /// Value constraint.
-    pub constraint: ValueConstraint,
-    /// Conformance RPN program.
-    pub conformance: &'static [ConformanceOp],
-}
-
-/// Static descriptor for a Matter struct.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) struct StructDescriptor {
-    /// Struct name.
-    pub name: &'static str,
-    /// Fields in this struct.
-    pub fields: &'static [FieldDescriptor],
-}
-
 /// Cluster requirement on a device type.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct DeviceClusterReq {
@@ -538,6 +798,7 @@ static U32_CONSTRAINT: ValueConstraint = ValueConstraint {
     value_type: ValueType::U32,
     bounds: ValueBounds::None,
     nullable: false,
+    semantic_type: SemanticType::None,
 };
 
 static U32_LIST_LENGTH: ListLength = ListLength {
@@ -561,6 +822,7 @@ pub(super) static GLOBAL_ATTRIBUTES: &[AttributeDescriptor] = &[
             value_type: ValueType::List(&U32_LIST_LENGTH),
             bounds: ValueBounds::None,
             nullable: false,
+            semantic_type: SemanticType::None,
         },
         conformance: &[ConformanceOp::Mandatory],
     },
@@ -576,6 +838,7 @@ pub(super) static GLOBAL_ATTRIBUTES: &[AttributeDescriptor] = &[
             value_type: ValueType::List(&U32_LIST_LENGTH),
             bounds: ValueBounds::None,
             nullable: false,
+            semantic_type: SemanticType::None,
         },
         conformance: &[ConformanceOp::Mandatory],
     },
@@ -591,6 +854,7 @@ pub(super) static GLOBAL_ATTRIBUTES: &[AttributeDescriptor] = &[
             value_type: ValueType::List(&U32_LIST_LENGTH),
             bounds: ValueBounds::None,
             nullable: false,
+            semantic_type: SemanticType::None,
         },
         conformance: &[ConformanceOp::Optional],
     },
@@ -606,6 +870,7 @@ pub(super) static GLOBAL_ATTRIBUTES: &[AttributeDescriptor] = &[
             value_type: ValueType::List(&U32_LIST_LENGTH),
             bounds: ValueBounds::None,
             nullable: false,
+            semantic_type: SemanticType::None,
         },
         conformance: &[ConformanceOp::Mandatory],
     },
@@ -621,6 +886,7 @@ pub(super) static GLOBAL_ATTRIBUTES: &[AttributeDescriptor] = &[
             value_type: ValueType::U32,
             bounds: ValueBounds::None,
             nullable: false,
+            semantic_type: SemanticType::None,
         },
         conformance: &[ConformanceOp::Mandatory],
     },
@@ -636,6 +902,7 @@ pub(super) static GLOBAL_ATTRIBUTES: &[AttributeDescriptor] = &[
             value_type: ValueType::U16,
             bounds: ValueBounds::Unsigned { min: 1, max: 0xFFFF },
             nullable: false,
+            semantic_type: SemanticType::None,
         },
         conformance: &[ConformanceOp::Mandatory],
     },

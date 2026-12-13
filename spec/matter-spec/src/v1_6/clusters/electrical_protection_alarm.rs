@@ -3655,3 +3655,782 @@ pub mod events {
 
     crate::impl_matter_event!(Notify, super::ElectricalProtectionAlarmCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x00A3),
+    revision: 1,
+    name: "ElectricalProtectionAlarm",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "Mask",
+            field_name: "mask",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x7F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortCircuitFault" }, BitmapBitDescriptor { mask: 0x02, name: "OverLoadFault" }, BitmapBitDescriptor { mask: 0x04, name: "OverVoltageFault" }, BitmapBitDescriptor { mask: 0x08, name: "VoltageSurgeFault" }, BitmapBitDescriptor { mask: 0x10, name: "ResidualCurrentFault" }, BitmapBitDescriptor { mask: 0x20, name: "ArcFault" }, BitmapBitDescriptor { mask: 0x40, name: "SelfTest" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "State",
+            field_name: "state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x7F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortCircuitFault" }, BitmapBitDescriptor { mask: 0x02, name: "OverLoadFault" }, BitmapBitDescriptor { mask: 0x04, name: "OverVoltageFault" }, BitmapBitDescriptor { mask: 0x08, name: "VoltageSurgeFault" }, BitmapBitDescriptor { mask: 0x10, name: "ResidualCurrentFault" }, BitmapBitDescriptor { mask: 0x20, name: "ArcFault" }, BitmapBitDescriptor { mask: 0x40, name: "SelfTest" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "Supported",
+            field_name: "supported",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x7F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortCircuitFault" }, BitmapBitDescriptor { mask: 0x02, name: "OverLoadFault" }, BitmapBitDescriptor { mask: 0x04, name: "OverVoltageFault" }, BitmapBitDescriptor { mask: 0x08, name: "VoltageSurgeFault" }, BitmapBitDescriptor { mask: 0x10, name: "ResidualCurrentFault" }, BitmapBitDescriptor { mask: 0x20, name: "ArcFault" }, BitmapBitDescriptor { mask: 0x40, name: "SelfTest" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0080),
+            name: "ArcCause",
+            field_name: "arc_cause",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 8,
+                    valid_mask: 0x07,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "Series" }, BitmapBitDescriptor { mask: 0x02, name: "ParallelToNeutral" }, BitmapBitDescriptor { mask: 0x04, name: "ParallelToGround" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x200_0000), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0081),
+            name: "OverLoadRating",
+            field_name: "over_load_rating",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "OverLoadRatingsStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "trip_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "trip_curve",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "TypeZ" }, EnumVariantDescriptor { value: 1, name: "TypeB" }, EnumVariantDescriptor { value: 2, name: "TypeC" }, EnumVariantDescriptor { value: 3, name: "TypeK" }, EnumVariantDescriptor { value: 4, name: "TypeD" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "trip_mechanism",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 8,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "Thermal" }, BitmapBitDescriptor { mask: 0x02, name: "Magnetic" }, BitmapBitDescriptor { mask: 0x04, name: "Electronic" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "ultimate_max_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x04),
+                        name: "service_max_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x20_0000), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0082),
+            name: "OverVoltageRating",
+            field_name: "over_voltage_rating",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "OverVoltageRatingsStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "trip_mechanism",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 8,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "Mov" }, BitmapBitDescriptor { mask: 0x02, name: "Sad" }, BitmapBitDescriptor { mask: 0x04, name: "Gdt" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "trip_voltage",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::VoltageMillivolts,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "max_continuous_operating_voltage",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::VoltageMillivolts,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "response_time",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U64,
+                            bounds: ValueBounds::Unsigned { min: 1, max: 18446744073709551615 },
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x40_0000), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0083),
+            name: "SurgeProtectionRating",
+            field_name: "surge_protection_rating",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "SurgeProtectionRatingsStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "trip_mechanism",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 8,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "Mov" }, BitmapBitDescriptor { mask: 0x02, name: "Sad" }, BitmapBitDescriptor { mask: 0x04, name: "Gdt" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "protection_class",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 16,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "ClassI" }, BitmapBitDescriptor { mask: 0x02, name: "ClassIi" }, BitmapBitDescriptor { mask: 0x04, name: "ClassIii" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "protection_type",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 16,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "Type1" }, BitmapBitDescriptor { mask: 0x02, name: "Type2" }, BitmapBitDescriptor { mask: 0x04, name: "Type3" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "max_continuous_operating_voltage",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::VoltageMillivolts,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x04),
+                        name: "max_voltage_protection",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::VoltageMillivolts,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x05),
+                        name: "max_temporary_voltage",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::VoltageMillivolts,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x06),
+                        name: "nominal_discharge_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x07),
+                        name: "maximum_disharge_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x08),
+                        name: "rated_short_circuit_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x09),
+                        name: "rated_short_time_withstand_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x0A),
+                        name: "energy_absorption_capability",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U64,
+                            bounds: ValueBounds::Unsigned { min: 1, max: 18446744073709551615 },
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x0B),
+                        name: "response_time",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U64,
+                            bounds: ValueBounds::Unsigned { min: 1, max: 18446744073709551615 },
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x80_0000), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0084),
+            name: "ShortCircuitRating",
+            field_name: "short_circuit_rating",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "ShortCircuitRatingsStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "trip_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: -4611686018427387904, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "trip_mechanism",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 8,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "Thermal" }, BitmapBitDescriptor { mask: 0x02, name: "Magnetic" }, BitmapBitDescriptor { mask: 0x04, name: "Electronic" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "trip_curve",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "TypeZ" }, EnumVariantDescriptor { value: 1, name: "TypeB" }, EnumVariantDescriptor { value: 2, name: "TypeC" }, EnumVariantDescriptor { value: 3, name: "TypeK" }, EnumVariantDescriptor { value: 4, name: "TypeD" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "ultimate_max_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: -4611686018427387904, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x04),
+                        name: "service_max_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: -4611686018427387904, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x05),
+                        name: "max_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: -4611686018427387904, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x10_0000), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0085),
+            name: "ResidualCurrentRating",
+            field_name: "residual_current_rating",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "ResidualCurrentFaultRatingsStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "current_sensitivity",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "trip_mechanism",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 8,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "Thermal" }, BitmapBitDescriptor { mask: 0x02, name: "Magnetic" }, BitmapBitDescriptor { mask: 0x04, name: "Electronic" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "voltage_dependent",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bool,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x03),
+                        name: "ground_fault_class",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "ClassA" }, EnumVariantDescriptor { value: 1, name: "ClassB" }, EnumVariantDescriptor { value: 2, name: "ClassC" }, EnumVariantDescriptor { value: 3, name: "ClassD" }, EnumVariantDescriptor { value: 4, name: "ClassE" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x04),
+                        name: "waveform",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "Ac" }, EnumVariantDescriptor { value: 1, name: "A" }, EnumVariantDescriptor { value: 2, name: "F" }, EnumVariantDescriptor { value: 3, name: "B" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x05),
+                        name: "tripping_characteristic",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 16,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortDelay" }, BitmapBitDescriptor { mask: 0x02, name: "Selective" }, BitmapBitDescriptor { mask: 0x04, name: "SuperImmune" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x06),
+                        name: "ultimate_max_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x07),
+                        name: "service_max_current",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x100_0000), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0086),
+            name: "ArcFaultRating",
+            field_name: "arc_fault_rating",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "ArcFaultRatingsStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "series_arc_current_sensitivity",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "parallel_arc_current_sensitivity",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I64,
+                            bounds: ValueBounds::Signed { min: 1, max: 4611686018427387903 },
+                            nullable: false,
+                            semantic_type: SemanticType::CurrentMilliamps,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "supported_arc_causes",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bitmap {
+                                bits: 8,
+                                valid_mask: 0x07,
+                                fields: &[BitmapBitDescriptor { mask: 0x01, name: "Series" }, BitmapBitDescriptor { mask: 0x02, name: "ParallelToNeutral" }, BitmapBitDescriptor { mask: 0x04, name: "ParallelToGround" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x200_0000), ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "ModifyEnabledAlarms",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "mask",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x7F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortCircuitFault" }, BitmapBitDescriptor { mask: 0x02, name: "OverLoadFault" }, BitmapBitDescriptor { mask: 0x04, name: "OverVoltageFault" }, BitmapBitDescriptor { mask: 0x08, name: "VoltageSurgeFault" }, BitmapBitDescriptor { mask: 0x10, name: "ResidualCurrentFault" }, BitmapBitDescriptor { mask: 0x20, name: "ArcFault" }, BitmapBitDescriptor { mask: 0x40, name: "SelfTest" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "Notify",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "active",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x7F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortCircuitFault" }, BitmapBitDescriptor { mask: 0x02, name: "OverLoadFault" }, BitmapBitDescriptor { mask: 0x04, name: "OverVoltageFault" }, BitmapBitDescriptor { mask: 0x08, name: "VoltageSurgeFault" }, BitmapBitDescriptor { mask: 0x10, name: "ResidualCurrentFault" }, BitmapBitDescriptor { mask: 0x20, name: "ArcFault" }, BitmapBitDescriptor { mask: 0x40, name: "SelfTest" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "inactive",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x7F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortCircuitFault" }, BitmapBitDescriptor { mask: 0x02, name: "OverLoadFault" }, BitmapBitDescriptor { mask: 0x04, name: "OverVoltageFault" }, BitmapBitDescriptor { mask: 0x08, name: "VoltageSurgeFault" }, BitmapBitDescriptor { mask: 0x10, name: "ResidualCurrentFault" }, BitmapBitDescriptor { mask: 0x20, name: "ArcFault" }, BitmapBitDescriptor { mask: 0x40, name: "SelfTest" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "state",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x7F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortCircuitFault" }, BitmapBitDescriptor { mask: 0x02, name: "OverLoadFault" }, BitmapBitDescriptor { mask: 0x04, name: "OverVoltageFault" }, BitmapBitDescriptor { mask: 0x08, name: "VoltageSurgeFault" }, BitmapBitDescriptor { mask: 0x10, name: "ResidualCurrentFault" }, BitmapBitDescriptor { mask: 0x20, name: "ArcFault" }, BitmapBitDescriptor { mask: 0x40, name: "SelfTest" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "mask",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x7F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "ShortCircuitFault" }, BitmapBitDescriptor { mask: 0x02, name: "OverLoadFault" }, BitmapBitDescriptor { mask: 0x04, name: "OverVoltageFault" }, BitmapBitDescriptor { mask: 0x08, name: "VoltageSurgeFault" }, BitmapBitDescriptor { mask: 0x10, name: "ResidualCurrentFault" }, BitmapBitDescriptor { mask: 0x20, name: "ArcFault" }, BitmapBitDescriptor { mask: 0x40, name: "SelfTest" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl ElectricalProtectionAlarmCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

@@ -3557,3 +3557,1570 @@ pub mod events {
         false
     );
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0096),
+    revision: 4,
+    name: "DemandResponseLoadControl",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "LoadControlPrograms",
+            field_name: "load_control_programs",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "LoadControlProgramStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "program_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "enrollment_group",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 255 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "random_start_minutes",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::Unsigned { min: 0, max: 60 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "random_duration_minutes",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::Unsigned { min: 0, max: 60 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "NumberOfLoadControlPrograms",
+            field_name: "number_of_load_control_programs",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 5, max: 255 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "Events",
+            field_name: "events",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "LoadControlEventStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "event_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "program_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "control",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bitmap {
+                                        bits: 16,
+                                        valid_mask: 0x01,
+                                        fields: &[BitmapBitDescriptor { mask: 0x01, name: "RandomStart" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "device_class",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bitmap {
+                                        bits: 32,
+                                        valid_mask: 0x1_FFFF,
+                                        fields: &[BitmapBitDescriptor { mask: 0x01, name: "Hvac" }, BitmapBitDescriptor { mask: 0x02, name: "StripHeater" }, BitmapBitDescriptor { mask: 0x04, name: "WaterHeater" }, BitmapBitDescriptor { mask: 0x08, name: "PoolPump" }, BitmapBitDescriptor { mask: 0x10, name: "SmartAppliance" }, BitmapBitDescriptor { mask: 0x20, name: "IrrigationPump" }, BitmapBitDescriptor { mask: 0x40, name: "CommercialLoad" }, BitmapBitDescriptor { mask: 0x80, name: "ResidentialLoad" }, BitmapBitDescriptor { mask: 0x100, name: "ExteriorLighting" }, BitmapBitDescriptor { mask: 0x200, name: "InteriorLighting" }, BitmapBitDescriptor { mask: 0x400, name: "Ev" }, BitmapBitDescriptor { mask: 0x800, name: "GenerationSystem" }, BitmapBitDescriptor { mask: 0x1000, name: "SmartInverter" }, BitmapBitDescriptor { mask: 0x2000, name: "Evse" }, BitmapBitDescriptor { mask: 0x4000, name: "Resu" }, BitmapBitDescriptor { mask: 0x8000, name: "Ems" }, BitmapBitDescriptor { mask: 0x1_0000, name: "Sem" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "enrollment_group",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "criticality",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Green" }, EnumVariantDescriptor { value: 2, name: "Level1" }, EnumVariantDescriptor { value: 3, name: "Level2" }, EnumVariantDescriptor { value: 4, name: "Level3" }, EnumVariantDescriptor { value: 5, name: "Level4" }, EnumVariantDescriptor { value: 6, name: "Level5" }, EnumVariantDescriptor { value: 7, name: "Emergency" }, EnumVariantDescriptor { value: 8, name: "PlannedOutage" }, EnumVariantDescriptor { value: 9, name: "ServiceDisconnect" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "start_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "transitions",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "LoadControlEventTransitionStruct",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "duration",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U16,
+                                                        bounds: ValueBounds::Unsigned { min: 0, max: 1440 },
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Bitmap {
+                                                            bits: 16,
+                                                            valid_mask: 0x03,
+                                                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "RandomDuration" }, BitmapBitDescriptor { mask: 0x02, name: "IgnoreOptOut" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "temperature_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "TemperatureControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "cooling_temp_offset",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x01),
+                                                                name: "heatingt_temp_offset",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x02),
+                                                                name: "cooling_temp_setpoint",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::TemperatureC100,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x03),
+                                                                name: "heating_temp_setpoint",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::TemperatureC100,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x03),
+                                                    name: "average_load_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "AverageLoadControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "load_adjustment",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I8,
+                                                                    bounds: ValueBounds::Signed { min: -100, max: 100 },
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x04),
+                                                    name: "duty_cycle_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "DutyCycleControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "duty_cycle",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::Percent,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x05),
+                                                    name: "power_savings_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "PowerSavingsControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "power_savings",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::Percent,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x06),
+                                                    name: "heating_source_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "HeatingSourceControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "heating_source",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::Enum {
+                                                                        bits: 8,
+                                                                        variants: &[EnumVariantDescriptor { value: 0, name: "Any" }, EnumVariantDescriptor { value: 1, name: "Electric" }, EnumVariantDescriptor { value: 2, name: "NonElectric" }],
+                                                                    },
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "ActiveEvents",
+            field_name: "active_events",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "LoadControlEventStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "event_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "program_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "control",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bitmap {
+                                        bits: 16,
+                                        valid_mask: 0x01,
+                                        fields: &[BitmapBitDescriptor { mask: 0x01, name: "RandomStart" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "device_class",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bitmap {
+                                        bits: 32,
+                                        valid_mask: 0x1_FFFF,
+                                        fields: &[BitmapBitDescriptor { mask: 0x01, name: "Hvac" }, BitmapBitDescriptor { mask: 0x02, name: "StripHeater" }, BitmapBitDescriptor { mask: 0x04, name: "WaterHeater" }, BitmapBitDescriptor { mask: 0x08, name: "PoolPump" }, BitmapBitDescriptor { mask: 0x10, name: "SmartAppliance" }, BitmapBitDescriptor { mask: 0x20, name: "IrrigationPump" }, BitmapBitDescriptor { mask: 0x40, name: "CommercialLoad" }, BitmapBitDescriptor { mask: 0x80, name: "ResidentialLoad" }, BitmapBitDescriptor { mask: 0x100, name: "ExteriorLighting" }, BitmapBitDescriptor { mask: 0x200, name: "InteriorLighting" }, BitmapBitDescriptor { mask: 0x400, name: "Ev" }, BitmapBitDescriptor { mask: 0x800, name: "GenerationSystem" }, BitmapBitDescriptor { mask: 0x1000, name: "SmartInverter" }, BitmapBitDescriptor { mask: 0x2000, name: "Evse" }, BitmapBitDescriptor { mask: 0x4000, name: "Resu" }, BitmapBitDescriptor { mask: 0x8000, name: "Ems" }, BitmapBitDescriptor { mask: 0x1_0000, name: "Sem" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "enrollment_group",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "criticality",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Green" }, EnumVariantDescriptor { value: 2, name: "Level1" }, EnumVariantDescriptor { value: 3, name: "Level2" }, EnumVariantDescriptor { value: 4, name: "Level3" }, EnumVariantDescriptor { value: 5, name: "Level4" }, EnumVariantDescriptor { value: 6, name: "Level5" }, EnumVariantDescriptor { value: 7, name: "Emergency" }, EnumVariantDescriptor { value: 8, name: "PlannedOutage" }, EnumVariantDescriptor { value: 9, name: "ServiceDisconnect" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "start_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "transitions",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "LoadControlEventTransitionStruct",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "duration",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U16,
+                                                        bounds: ValueBounds::Unsigned { min: 0, max: 1440 },
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Bitmap {
+                                                            bits: 16,
+                                                            valid_mask: 0x03,
+                                                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "RandomDuration" }, BitmapBitDescriptor { mask: 0x02, name: "IgnoreOptOut" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "temperature_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "TemperatureControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "cooling_temp_offset",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x01),
+                                                                name: "heatingt_temp_offset",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x02),
+                                                                name: "cooling_temp_setpoint",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::TemperatureC100,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x03),
+                                                                name: "heating_temp_setpoint",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::TemperatureC100,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x03),
+                                                    name: "average_load_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "AverageLoadControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "load_adjustment",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I8,
+                                                                    bounds: ValueBounds::Signed { min: -100, max: 100 },
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x04),
+                                                    name: "duty_cycle_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "DutyCycleControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "duty_cycle",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::Percent,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x05),
+                                                    name: "power_savings_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "PowerSavingsControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "power_savings",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::Percent,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x06),
+                                                    name: "heating_source_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "HeatingSourceControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "heating_source",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::Enum {
+                                                                        bits: 8,
+                                                                        variants: &[EnumVariantDescriptor { value: 0, name: "Any" }, EnumVariantDescriptor { value: 1, name: "Electric" }, EnumVariantDescriptor { value: 2, name: "NonElectric" }],
+                                                                    },
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "NumberOfEventsPerProgram",
+            field_name: "number_of_events_per_program",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 10, max: 255 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "NumberOfTransitions",
+            field_name: "number_of_transitions",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 3, max: 255 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "DefaultRandomStart",
+            field_name: "default_random_start",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Manage),
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 0, max: 60 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0007),
+            name: "DefaultRandomDuration",
+            field_name: "default_random_duration",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Manage),
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 0, max: 60 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "RegisterLoadControlProgramRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "load_control_program",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "LoadControlProgramStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "program_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 32,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "enrollment_group",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 255 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "random_start_minutes",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::Unsigned { min: 0, max: 60 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "random_duration_minutes",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::Unsigned { min: 0, max: 60 },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "UnregisterLoadControlProgramRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "load_control_program_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 16,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "AddLoadControlEventRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "event",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "LoadControlEventStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "event_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 16,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "program_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::OctetString,
+                                    bounds: ValueBounds::BytesLen {
+                                        min: 0,
+                                        max: 16,
+                                    },
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "control",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bitmap {
+                                        bits: 16,
+                                        valid_mask: 0x01,
+                                        fields: &[BitmapBitDescriptor { mask: 0x01, name: "RandomStart" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "device_class",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Bitmap {
+                                        bits: 32,
+                                        valid_mask: 0x1_FFFF,
+                                        fields: &[BitmapBitDescriptor { mask: 0x01, name: "Hvac" }, BitmapBitDescriptor { mask: 0x02, name: "StripHeater" }, BitmapBitDescriptor { mask: 0x04, name: "WaterHeater" }, BitmapBitDescriptor { mask: 0x08, name: "PoolPump" }, BitmapBitDescriptor { mask: 0x10, name: "SmartAppliance" }, BitmapBitDescriptor { mask: 0x20, name: "IrrigationPump" }, BitmapBitDescriptor { mask: 0x40, name: "CommercialLoad" }, BitmapBitDescriptor { mask: 0x80, name: "ResidentialLoad" }, BitmapBitDescriptor { mask: 0x100, name: "ExteriorLighting" }, BitmapBitDescriptor { mask: 0x200, name: "InteriorLighting" }, BitmapBitDescriptor { mask: 0x400, name: "Ev" }, BitmapBitDescriptor { mask: 0x800, name: "GenerationSystem" }, BitmapBitDescriptor { mask: 0x1000, name: "SmartInverter" }, BitmapBitDescriptor { mask: 0x2000, name: "Evse" }, BitmapBitDescriptor { mask: 0x4000, name: "Resu" }, BitmapBitDescriptor { mask: 0x8000, name: "Ems" }, BitmapBitDescriptor { mask: 0x1_0000, name: "Sem" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "enrollment_group",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "criticality",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Green" }, EnumVariantDescriptor { value: 2, name: "Level1" }, EnumVariantDescriptor { value: 3, name: "Level2" }, EnumVariantDescriptor { value: 4, name: "Level3" }, EnumVariantDescriptor { value: 5, name: "Level4" }, EnumVariantDescriptor { value: 6, name: "Level5" }, EnumVariantDescriptor { value: 7, name: "Emergency" }, EnumVariantDescriptor { value: 8, name: "PlannedOutage" }, EnumVariantDescriptor { value: 9, name: "ServiceDisconnect" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "start_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "transitions",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "LoadControlEventTransitionStruct",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "duration",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U16,
+                                                        bounds: ValueBounds::Unsigned { min: 0, max: 1440 },
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Bitmap {
+                                                            bits: 16,
+                                                            valid_mask: 0x03,
+                                                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "RandomDuration" }, BitmapBitDescriptor { mask: 0x02, name: "IgnoreOptOut" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "temperature_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "TemperatureControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "cooling_temp_offset",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x01),
+                                                                name: "heatingt_temp_offset",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x02),
+                                                                name: "cooling_temp_setpoint",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::TemperatureC100,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x03),
+                                                                name: "heating_temp_setpoint",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::TemperatureC100,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x03),
+                                                    name: "average_load_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "AverageLoadControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "load_adjustment",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::I8,
+                                                                    bounds: ValueBounds::Signed { min: -100, max: 100 },
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x04),
+                                                    name: "duty_cycle_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "DutyCycleControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "duty_cycle",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::Percent,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x05),
+                                                    name: "power_savings_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "PowerSavingsControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "power_savings",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::Percent,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x06),
+                                                    name: "heating_source_control",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "HeatingSourceControlStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "heating_source",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::Enum {
+                                                                        bits: 8,
+                                                                        variants: &[EnumVariantDescriptor { value: 0, name: "Any" }, EnumVariantDescriptor { value: 1, name: "Electric" }, EnumVariantDescriptor { value: 2, name: "NonElectric" }],
+                                                                    },
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "RemoveLoadControlEventRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "event_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 16,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "cancel_control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 16,
+                            valid_mask: 0x01,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "RandomEnd" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x04),
+            name: "ClearLoadControlEventsRequest",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "LoadControlEventStatusChange",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "event_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::OctetString,
+                        bounds: ValueBounds::BytesLen {
+                            min: 0,
+                            max: 16,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "transition_index",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Received" }, EnumVariantDescriptor { value: 2, name: "InProgress" }, EnumVariantDescriptor { value: 3, name: "Completed" }, EnumVariantDescriptor { value: 4, name: "OptedOut" }, EnumVariantDescriptor { value: 5, name: "OptedIn" }, EnumVariantDescriptor { value: 6, name: "Canceled" }, EnumVariantDescriptor { value: 7, name: "Superseded" }, EnumVariantDescriptor { value: 8, name: "PartialOptedOut" }, EnumVariantDescriptor { value: 9, name: "PartialOptedIn" }, EnumVariantDescriptor { value: 10, name: "NoParticipation" }, EnumVariantDescriptor { value: 11, name: "Unavailable" }, EnumVariantDescriptor { value: 12, name: "Failed" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "criticality",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Unknown" }, EnumVariantDescriptor { value: 1, name: "Green" }, EnumVariantDescriptor { value: 2, name: "Level1" }, EnumVariantDescriptor { value: 3, name: "Level2" }, EnumVariantDescriptor { value: 4, name: "Level3" }, EnumVariantDescriptor { value: 5, name: "Level4" }, EnumVariantDescriptor { value: 6, name: "Level5" }, EnumVariantDescriptor { value: 7, name: "Emergency" }, EnumVariantDescriptor { value: 8, name: "PlannedOutage" }, EnumVariantDescriptor { value: 9, name: "ServiceDisconnect" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 16,
+                            valid_mask: 0x01,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "RandomStart" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x05),
+                    name: "temperature_control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TemperatureControlStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "cooling_temp_offset",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "heatingt_temp_offset",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "cooling_temp_setpoint",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::TemperatureC100,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "heating_temp_setpoint",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::TemperatureC100,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x06),
+                    name: "average_load_control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "AverageLoadControlStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "load_adjustment",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I8,
+                                    bounds: ValueBounds::Signed { min: -100, max: 100 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x07),
+                    name: "duty_cycle_control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DutyCycleControlStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "duty_cycle",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::Percent,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x08),
+                    name: "power_savings_control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "PowerSavingsControlStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "power_savings",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U8,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::Percent,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x09),
+                    name: "heating_source_control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "HeatingSourceControlStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "heating_source",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Any" }, EnumVariantDescriptor { value: 1, name: "Electric" }, EnumVariantDescriptor { value: 2, name: "NonElectric" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl DemandResponseLoadControlCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

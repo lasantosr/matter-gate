@@ -2035,3 +2035,341 @@ pub mod commands {
 
     crate::impl_matter_command!(SetUtcTime, super::TimeSynchronizationCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0038),
+    revision: 1,
+    name: "TimeSynchronization",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "UtcTime",
+            field_name: "utc_time",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::EpochMicroseconds,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "Granularity",
+            field_name: "granularity",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "NoTimeGranularity" }, EnumVariantDescriptor { value: 1, name: "MinutesGranularity" }, EnumVariantDescriptor { value: 2, name: "SecondsGranularity" }, EnumVariantDescriptor { value: 3, name: "MillisecondsGranularity" }, EnumVariantDescriptor { value: 4, name: "MicrosecondsGranularity" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "TimeSource",
+            field_name: "time_source",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "None" }, EnumVariantDescriptor { value: 1, name: "Unknown" }, EnumVariantDescriptor { value: 2, name: "Admin" }, EnumVariantDescriptor { value: 3, name: "NodeTimeCluster" }, EnumVariantDescriptor { value: 4, name: "NonFabricSntp" }, EnumVariantDescriptor { value: 5, name: "NonFabricNtp" }, EnumVariantDescriptor { value: 6, name: "FabricSntp" }, EnumVariantDescriptor { value: 7, name: "FabricNtp" }, EnumVariantDescriptor { value: 8, name: "MixedNtp" }, EnumVariantDescriptor { value: 9, name: "NonFabricSntpNts" }, EnumVariantDescriptor { value: 10, name: "NonFabricNtpNts" }, EnumVariantDescriptor { value: 11, name: "FabricSntpNts" }, EnumVariantDescriptor { value: 12, name: "FabricNtpNts" }, EnumVariantDescriptor { value: 13, name: "MixedNtpNts" }, EnumVariantDescriptor { value: 14, name: "CloudSource" }, EnumVariantDescriptor { value: 15, name: "Ptp" }, EnumVariantDescriptor { value: 16, name: "Gnss" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "TrustedTimeNodeId",
+            field_name: "trusted_time_node_id",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Administer),
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::NodeId,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "DefaultNtp",
+            field_name: "default_ntp",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Administer),
+            constraint: ValueConstraint {
+                value_type: ValueType::String,
+                bounds: ValueBounds::StringLen {
+                    min: 0,
+                    max: 128,
+                },
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "TimeZone",
+            field_name: "time_zone",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Manage),
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TimeZoneType",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "offset",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "valid_at",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 64,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "DstOffset",
+            field_name: "dst_offset",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Manage),
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "DstOffsetType",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "offset",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "valid_starting",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "valid_until",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochMicroseconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0007),
+            name: "LocalTime",
+            field_name: "local_time",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::EpochMicroseconds,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0008),
+            name: "TimeZoneDatabase",
+            field_name: "time_zone_database",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bool,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0009),
+            name: "NtpServerPort",
+            field_name: "ntp_server_port",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "SetUtcTime",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "utc_time",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::EpochMicroseconds,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "granularity",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "NoTimeGranularity" }, EnumVariantDescriptor { value: 1, name: "MinutesGranularity" }, EnumVariantDescriptor { value: 2, name: "SecondsGranularity" }, EnumVariantDescriptor { value: 3, name: "MillisecondsGranularity" }, EnumVariantDescriptor { value: 4, name: "MicrosecondsGranularity" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "time_source",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "None" }, EnumVariantDescriptor { value: 1, name: "Unknown" }, EnumVariantDescriptor { value: 2, name: "Admin" }, EnumVariantDescriptor { value: 3, name: "NodeTimeCluster" }, EnumVariantDescriptor { value: 4, name: "NonFabricSntp" }, EnumVariantDescriptor { value: 5, name: "NonFabricNtp" }, EnumVariantDescriptor { value: 6, name: "FabricSntp" }, EnumVariantDescriptor { value: 7, name: "FabricNtp" }, EnumVariantDescriptor { value: 8, name: "MixedNtp" }, EnumVariantDescriptor { value: 9, name: "NonFabricSntpNts" }, EnumVariantDescriptor { value: 10, name: "NonFabricNtpNts" }, EnumVariantDescriptor { value: 11, name: "FabricSntpNts" }, EnumVariantDescriptor { value: 12, name: "FabricNtpNts" }, EnumVariantDescriptor { value: 13, name: "MixedNtpNts" }, EnumVariantDescriptor { value: 14, name: "CloudSource" }, EnumVariantDescriptor { value: 15, name: "Ptp" }, EnumVariantDescriptor { value: 16, name: "Gnss" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl TimeSynchronizationCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

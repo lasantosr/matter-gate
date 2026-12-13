@@ -2161,3 +2161,508 @@ pub mod commands {
 
     crate::impl_matter_command!(SkipAreaResponse, super::ServiceAreaCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0150),
+    revision: 2,
+    name: "ServiceArea",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "SupportedAreas",
+            field_name: "supported_areas",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 255,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "AreaStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "area_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "map_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "area_info",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "AreaInfoStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "location_info",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "LocationDescriptorStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "location_name",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::String,
+                                                            bounds: ValueBounds::StringLen {
+                                                                min: 0,
+                                                                max: 128,
+                                                            },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "floor_number",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::I16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: true,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "area_type",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Aisle" }, EnumVariantDescriptor { value: 1, name: "Attic" }, EnumVariantDescriptor { value: 2, name: "BackDoor" }, EnumVariantDescriptor { value: 3, name: "BackYard" }, EnumVariantDescriptor { value: 4, name: "Balcony" }, EnumVariantDescriptor { value: 5, name: "Ballroom" }, EnumVariantDescriptor { value: 6, name: "Bathroom" }, EnumVariantDescriptor { value: 7, name: "Bedroom" }, EnumVariantDescriptor { value: 8, name: "Border" }, EnumVariantDescriptor { value: 9, name: "Boxroom" }, EnumVariantDescriptor { value: 10, name: "BreakfastRoom" }, EnumVariantDescriptor { value: 11, name: "Carport" }, EnumVariantDescriptor { value: 12, name: "Cellar" }, EnumVariantDescriptor { value: 13, name: "Cloakroom" }, EnumVariantDescriptor { value: 14, name: "Closet" }, EnumVariantDescriptor { value: 15, name: "Conservatory" }, EnumVariantDescriptor { value: 16, name: "Corridor" }, EnumVariantDescriptor { value: 17, name: "CraftRoom" }, EnumVariantDescriptor { value: 18, name: "Cupboard" }, EnumVariantDescriptor { value: 19, name: "Deck" }, EnumVariantDescriptor { value: 20, name: "Den" }, EnumVariantDescriptor { value: 21, name: "Dining" }, EnumVariantDescriptor { value: 22, name: "DrawingRoom" }, EnumVariantDescriptor { value: 23, name: "DressingRoom" }, EnumVariantDescriptor { value: 24, name: "Driveway" }, EnumVariantDescriptor { value: 25, name: "Elevator" }, EnumVariantDescriptor { value: 26, name: "Ensuite" }, EnumVariantDescriptor { value: 27, name: "Entrance" }, EnumVariantDescriptor { value: 28, name: "Entryway" }, EnumVariantDescriptor { value: 29, name: "FamilyRoom" }, EnumVariantDescriptor { value: 30, name: "Foyer" }, EnumVariantDescriptor { value: 31, name: "FrontDoor" }, EnumVariantDescriptor { value: 32, name: "FrontYard" }, EnumVariantDescriptor { value: 33, name: "GameRoom" }, EnumVariantDescriptor { value: 34, name: "Garage" }, EnumVariantDescriptor { value: 35, name: "GarageDoor" }, EnumVariantDescriptor { value: 36, name: "Garden" }, EnumVariantDescriptor { value: 37, name: "GardenDoor" }, EnumVariantDescriptor { value: 38, name: "GuestBathroom" }, EnumVariantDescriptor { value: 39, name: "GuestBedroom" }, EnumVariantDescriptor { value: 41, name: "GuestRoom" }, EnumVariantDescriptor { value: 42, name: "Gym" }, EnumVariantDescriptor { value: 43, name: "Hallway" }, EnumVariantDescriptor { value: 44, name: "HearthRoom" }, EnumVariantDescriptor { value: 45, name: "KidsRoom" }, EnumVariantDescriptor { value: 46, name: "KidsBedroom" }, EnumVariantDescriptor { value: 47, name: "Kitchen" }, EnumVariantDescriptor { value: 49, name: "LaundryRoom" }, EnumVariantDescriptor { value: 50, name: "Lawn" }, EnumVariantDescriptor { value: 51, name: "Library" }, EnumVariantDescriptor { value: 52, name: "LivingRoom" }, EnumVariantDescriptor { value: 53, name: "Lounge" }, EnumVariantDescriptor { value: 54, name: "MediaTvRoom" }, EnumVariantDescriptor { value: 55, name: "MudRoom" }, EnumVariantDescriptor { value: 56, name: "MusicRoom" }, EnumVariantDescriptor { value: 57, name: "Nursery" }, EnumVariantDescriptor { value: 58, name: "Office" }, EnumVariantDescriptor { value: 59, name: "OutdoorKitchen" }, EnumVariantDescriptor { value: 60, name: "Outside" }, EnumVariantDescriptor { value: 61, name: "Pantry" }, EnumVariantDescriptor { value: 62, name: "ParkingLot" }, EnumVariantDescriptor { value: 63, name: "Parlor" }, EnumVariantDescriptor { value: 64, name: "Patio" }, EnumVariantDescriptor { value: 65, name: "PlayRoom" }, EnumVariantDescriptor { value: 66, name: "PoolRoom" }, EnumVariantDescriptor { value: 67, name: "Porch" }, EnumVariantDescriptor { value: 68, name: "PrimaryBathroom" }, EnumVariantDescriptor { value: 69, name: "PrimaryBedroom" }, EnumVariantDescriptor { value: 70, name: "Ramp" }, EnumVariantDescriptor { value: 71, name: "ReceptionRoom" }, EnumVariantDescriptor { value: 72, name: "RecreationRoom" }, EnumVariantDescriptor { value: 74, name: "Roof" }, EnumVariantDescriptor { value: 75, name: "Sauna" }, EnumVariantDescriptor { value: 76, name: "Scullery" }, EnumVariantDescriptor { value: 77, name: "SewingRoom" }, EnumVariantDescriptor { value: 78, name: "Shed" }, EnumVariantDescriptor { value: 79, name: "SideDoor" }, EnumVariantDescriptor { value: 80, name: "SideYard" }, EnumVariantDescriptor { value: 81, name: "SittingRoom" }, EnumVariantDescriptor { value: 82, name: "Snug" }, EnumVariantDescriptor { value: 83, name: "Spa" }, EnumVariantDescriptor { value: 84, name: "Staircase" }, EnumVariantDescriptor { value: 85, name: "SteamRoom" }, EnumVariantDescriptor { value: 86, name: "StorageRoom" }, EnumVariantDescriptor { value: 87, name: "Studio" }, EnumVariantDescriptor { value: 88, name: "Study" }, EnumVariantDescriptor { value: 89, name: "SunRoom" }, EnumVariantDescriptor { value: 90, name: "SwimmingPool" }, EnumVariantDescriptor { value: 91, name: "Terrace" }, EnumVariantDescriptor { value: 92, name: "UtilityRoom" }, EnumVariantDescriptor { value: 93, name: "Ward" }, EnumVariantDescriptor { value: 94, name: "Workshop" }, EnumVariantDescriptor { value: 95, name: "Toilet" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: true,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "landmark_info",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "LandmarkInfoStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "landmark_tag",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "AirConditioner" }, EnumVariantDescriptor { value: 1, name: "AirPurifier" }, EnumVariantDescriptor { value: 2, name: "BackDoor" }, EnumVariantDescriptor { value: 3, name: "BarStool" }, EnumVariantDescriptor { value: 4, name: "BathMat" }, EnumVariantDescriptor { value: 5, name: "Bathtub" }, EnumVariantDescriptor { value: 6, name: "Bed" }, EnumVariantDescriptor { value: 7, name: "Bookshelf" }, EnumVariantDescriptor { value: 8, name: "Chair" }, EnumVariantDescriptor { value: 9, name: "ChristmasTree" }, EnumVariantDescriptor { value: 10, name: "CoatRack" }, EnumVariantDescriptor { value: 11, name: "CoffeeTable" }, EnumVariantDescriptor { value: 12, name: "CookingRange" }, EnumVariantDescriptor { value: 13, name: "Couch" }, EnumVariantDescriptor { value: 14, name: "Countertop" }, EnumVariantDescriptor { value: 15, name: "Cradle" }, EnumVariantDescriptor { value: 16, name: "Crib" }, EnumVariantDescriptor { value: 17, name: "Desk" }, EnumVariantDescriptor { value: 18, name: "DiningTable" }, EnumVariantDescriptor { value: 19, name: "Dishwasher" }, EnumVariantDescriptor { value: 20, name: "Door" }, EnumVariantDescriptor { value: 21, name: "Dresser" }, EnumVariantDescriptor { value: 22, name: "LaundryDryer" }, EnumVariantDescriptor { value: 23, name: "Fan" }, EnumVariantDescriptor { value: 24, name: "Fireplace" }, EnumVariantDescriptor { value: 25, name: "Freezer" }, EnumVariantDescriptor { value: 26, name: "FrontDoor" }, EnumVariantDescriptor { value: 27, name: "HighChair" }, EnumVariantDescriptor { value: 28, name: "KitchenIsland" }, EnumVariantDescriptor { value: 29, name: "Lamp" }, EnumVariantDescriptor { value: 30, name: "LitterBox" }, EnumVariantDescriptor { value: 31, name: "Mirror" }, EnumVariantDescriptor { value: 32, name: "Nightstand" }, EnumVariantDescriptor { value: 33, name: "Oven" }, EnumVariantDescriptor { value: 34, name: "PetBed" }, EnumVariantDescriptor { value: 35, name: "PetBowl" }, EnumVariantDescriptor { value: 36, name: "PetCrate" }, EnumVariantDescriptor { value: 37, name: "Refrigerator" }, EnumVariantDescriptor { value: 38, name: "ScratchingPost" }, EnumVariantDescriptor { value: 39, name: "ShoeRack" }, EnumVariantDescriptor { value: 40, name: "Shower" }, EnumVariantDescriptor { value: 41, name: "SideDoor" }, EnumVariantDescriptor { value: 42, name: "Sink" }, EnumVariantDescriptor { value: 43, name: "Sofa" }, EnumVariantDescriptor { value: 44, name: "Stove" }, EnumVariantDescriptor { value: 45, name: "Table" }, EnumVariantDescriptor { value: 46, name: "Toilet" }, EnumVariantDescriptor { value: 47, name: "TrashCan" }, EnumVariantDescriptor { value: 48, name: "LaundryWasher" }, EnumVariantDescriptor { value: 49, name: "Window" }, EnumVariantDescriptor { value: 50, name: "WineCooler" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "relative_position_tag",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Under" }, EnumVariantDescriptor { value: 1, name: "NextTo" }, EnumVariantDescriptor { value: 2, name: "Around" }, EnumVariantDescriptor { value: 3, name: "On" }, EnumVariantDescriptor { value: 4, name: "Above" }, EnumVariantDescriptor { value: 5, name: "FrontOf" }, EnumVariantDescriptor { value: 6, name: "Behind" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: true,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "SupportedMaps",
+            field_name: "supported_maps",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 255,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "MapStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "map_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 64,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x04), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "SelectedAreas",
+            field_name: "selected_areas",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::U32,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "CurrentArea",
+            field_name: "current_area",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "EstimatedEndTime",
+            field_name: "estimated_end_time",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::EpochSeconds,
+            },
+            conformance: &[ConformanceOp::PushAttrPresent(0x0003), ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "Progress",
+            field_name: "progress",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 255,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "ProgressStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "area_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "status",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Pending" }, EnumVariantDescriptor { value: 1, name: "Operating" }, EnumVariantDescriptor { value: 2, name: "Skipped" }, EnumVariantDescriptor { value: 3, name: "Completed" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "total_operational_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::ElapsedSeconds,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "estimated_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::ElapsedSeconds,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x02), ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "SelectAreas",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "new_areas",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::U32,
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "SelectAreasResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "UnsupportedArea" }, EnumVariantDescriptor { value: 2, name: "InvalidInMode" }, EnumVariantDescriptor { value: 3, name: "InvalidSet" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "status_text",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 256,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "SkipArea",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x03)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "skipped_area",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U32,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::PushAttrPresent(0x0003),
+                ConformanceOp::PushAttrPresent(0x0005),
+                ConformanceOp::Or,
+                ConformanceOp::Optional,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "SkipAreaResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "InvalidAreaList" }, EnumVariantDescriptor { value: 2, name: "InvalidInMode" }, EnumVariantDescriptor { value: 3, name: "InvalidSkippedArea" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "status_text",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 256,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushBool(false), ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl ServiceAreaCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

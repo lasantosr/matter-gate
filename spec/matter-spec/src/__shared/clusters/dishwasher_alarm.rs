@@ -1186,3 +1186,235 @@ pub mod events {
 
     crate::impl_matter_event!(Notify, super::DishwasherAlarmCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x005D),
+    revision: 1,
+    name: "DishwasherAlarm",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "Mask",
+            field_name: "mask",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x3F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "Latch",
+            field_name: "latch",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x3F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "State",
+            field_name: "state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x3F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "Supported",
+            field_name: "supported",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x3F,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "Reset",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "alarms",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x3F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "ModifyEnabledAlarms",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "mask",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x3F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "Notify",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "active",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x3F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "inactive",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x3F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "state",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x3F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "mask",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x3F,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "InflowError" }, BitmapBitDescriptor { mask: 0x02, name: "DrainError" }, BitmapBitDescriptor { mask: 0x04, name: "DoorError" }, BitmapBitDescriptor { mask: 0x08, name: "TempTooLow" }, BitmapBitDescriptor { mask: 0x10, name: "TempTooHigh" }, BitmapBitDescriptor { mask: 0x20, name: "WaterLevelError" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl DishwasherAlarmCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

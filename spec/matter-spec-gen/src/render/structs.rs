@@ -195,13 +195,7 @@ pub(super) fn field_validation_tokens(
     };
     let val_expr = val_expr.as_str();
 
-    let is_id_type = matches!(
-        resolved,
-        ResolvedType::IdType {
-            rust_type: _rust_type,
-            attr_variant: _attr_variant,
-        }
-    );
+    let is_id_type = matches!(resolved, ResolvedType::IdType { .. });
 
     let emit_range = (!is_id_type)
         .then(|| {
@@ -300,13 +294,7 @@ pub(super) fn try_from_field_decoding_tokens(
             } else {
                 "*v"
             };
-            let is_id_type = matches!(
-                resolved,
-                ResolvedType::IdType {
-                    rust_type: _rust_type,
-                    attr_variant: _attr_variant,
-                }
-            );
+            let is_id_type = matches!(resolved, ResolvedType::IdType { .. });
             let is_str_or_bytes = matches!(
                 resolved,
                 ResolvedType::Primitive {
@@ -541,15 +529,8 @@ fn array_element_path(resolved: &ResolvedType, type_path: &str, in_submodule: bo
             attr_variant: _,
             is_copy: _,
         }
-        | ResolvedType::IdType {
-            rust_type: _,
-            attr_variant: _,
-        }
-        | ResolvedType::SemanticType {
-            rust_type: _,
-            attr_variant: _,
-            is_copy: _,
-        }
+        | ResolvedType::IdType { .. }
+        | ResolvedType::SemanticType { .. }
         | ResolvedType::Enum {
             name: _,
             is_16bit: _,

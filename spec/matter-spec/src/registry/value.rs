@@ -99,15 +99,15 @@ pub(super) fn validate_value_with_ctx(
         ValueType::Struct(struct_desc) => {
             validate_struct_payload(value, struct_desc.fields, false, feature_map, cluster, int_mode)
         }
-        ValueType::Enum { bits, valid_values } => {
+        ValueType::Enum { bits, variants } => {
             let raw = validate_unsigned_bits(value, bits, int_mode)?;
-            if valid_values.contains(&raw) {
+            if variants.iter().any(|v| v.value == raw) {
                 Ok(())
             } else {
                 Err((None, MatterStatus::ConstraintError))
             }
         }
-        ValueType::Bitmap { bits, valid_mask } => {
+        ValueType::Bitmap { bits, valid_mask, .. } => {
             let raw = validate_unsigned_bits(value, bits, int_mode)?;
             if (raw & !valid_mask) == 0 {
                 Ok(())

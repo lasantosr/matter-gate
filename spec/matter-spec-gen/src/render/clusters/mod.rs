@@ -18,6 +18,7 @@ use super::{
     enums::{emit_enums, emit_semantic_booleans},
     events::emit_events,
     record::{MemberFlags, MemberPartition, ResolvedMember},
+    registry::render_cluster_registry_impl,
     structs::emit_structs,
 };
 use crate::{
@@ -166,6 +167,15 @@ pub(crate) fn generate_cluster_tokens(
     emit_attributes(&mut out, cluster, &cluster_struct, &ctx)?;
     emit_commands(&mut out, cluster, &cluster_struct, &ctx)?;
     emit_events(&mut out, cluster, &cluster_struct, &ctx)?;
+    out.append(render_cluster_registry_impl(
+        cluster,
+        &cluster_struct,
+        global_defs,
+        all_enums,
+        all_bitmaps,
+        all_structs,
+    )?);
+    out.push_blank();
 
     Ok(out)
 }

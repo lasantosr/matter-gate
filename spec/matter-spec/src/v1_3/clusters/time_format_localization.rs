@@ -678,3 +678,95 @@ pub mod attributes {
         list
     );
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x002C),
+    revision: 1,
+    name: "TimeFormatLocalization",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "HourFormat",
+            field_name: "hour_format",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Manage),
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "V12hr" }, EnumVariantDescriptor { value: 1, name: "V24hr" }, EnumVariantDescriptor { value: 255, name: "UseActiveLocale" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "ActiveCalendarType",
+            field_name: "active_calendar_type",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Manage),
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Buddhist" }, EnumVariantDescriptor { value: 1, name: "Chinese" }, EnumVariantDescriptor { value: 2, name: "Coptic" }, EnumVariantDescriptor { value: 3, name: "Ethiopian" }, EnumVariantDescriptor { value: 4, name: "Gregorian" }, EnumVariantDescriptor { value: 5, name: "Hebrew" }, EnumVariantDescriptor { value: 6, name: "Indian" }, EnumVariantDescriptor { value: 7, name: "Islamic" }, EnumVariantDescriptor { value: 8, name: "Japanese" }, EnumVariantDescriptor { value: 9, name: "Korean" }, EnumVariantDescriptor { value: 10, name: "Persian" }, EnumVariantDescriptor { value: 11, name: "Taiwanese" }, EnumVariantDescriptor { value: 255, name: "UseActiveLocale" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "SupportedCalendarTypes",
+            field_name: "supported_calendar_types",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Buddhist" }, EnumVariantDescriptor { value: 1, name: "Chinese" }, EnumVariantDescriptor { value: 2, name: "Coptic" }, EnumVariantDescriptor { value: 3, name: "Ethiopian" }, EnumVariantDescriptor { value: 4, name: "Gregorian" }, EnumVariantDescriptor { value: 5, name: "Hebrew" }, EnumVariantDescriptor { value: 6, name: "Indian" }, EnumVariantDescriptor { value: 7, name: "Islamic" }, EnumVariantDescriptor { value: 8, name: "Japanese" }, EnumVariantDescriptor { value: 9, name: "Korean" }, EnumVariantDescriptor { value: 10, name: "Persian" }, EnumVariantDescriptor { value: 11, name: "Taiwanese" }, EnumVariantDescriptor { value: 255, name: "UseActiveLocale" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl TimeFormatLocalizationCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

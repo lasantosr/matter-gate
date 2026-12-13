@@ -57,6 +57,7 @@ pub(crate) const BOOLEAN_SEMANTICS_TABLE: &[(&str, (&str, &str))] = &[
 pub(crate) const GENERIC_BOOLEAN_SEMANTICS: [(&str, bool); 2] = [("TRUE", true), ("FALSE", false)];
 
 type Result<T, E = Error> = StdResult<T, E>;
+type ChipTypeSpec = (&'static str, &'static str, Option<&'static str>);
 
 pub(crate) fn is_semantic_boolean_attr(attr_name: &str) -> Option<(&'static str, &'static str)> {
     for (key, (false_label, true_label)) in BOOLEAN_SEMANTICS_TABLE {
@@ -142,11 +143,13 @@ pub(crate) enum ResolvedType {
     IdType {
         rust_type: &'static str,
         attr_variant: &'static str,
+        semantic_type: Option<&'static str>,
     },
     SemanticType {
         rust_type: &'static str,
         attr_variant: &'static str,
         is_copy: bool,
+        semantic_type: Option<&'static str>,
     },
     Enum {
         name: String,
@@ -178,11 +181,13 @@ impl ResolvedType {
             Self::IdType {
                 rust_type,
                 attr_variant: _attr_variant,
+                semantic_type: _semantic_type,
             } => (*rust_type).to_owned(),
             Self::SemanticType {
                 rust_type,
                 attr_variant: _attr_variant,
                 is_copy: _is_copy,
+                semantic_type: _semantic_type,
             } => (*rust_type).to_owned(),
             Self::Enum {
                 name,
@@ -247,11 +252,13 @@ impl ResolvedType {
             Self::IdType {
                 rust_type: _rust_type,
                 attr_variant: _attr_variant,
+                semantic_type: _semantic_type,
             } => true,
             Self::SemanticType {
                 rust_type: _rust_type,
                 attr_variant: _attr_variant,
                 is_copy,
+                semantic_type: _semantic_type,
             } => *is_copy,
             Self::Enum {
                 name: _name,
@@ -281,11 +288,13 @@ impl ResolvedType {
             Self::IdType {
                 rust_type: _rust_type,
                 attr_variant: _attr_variant,
+                semantic_type: _semantic_type,
             } => true,
             Self::SemanticType {
                 rust_type: _rust_type,
                 attr_variant: _attr_variant,
                 is_copy: _is_copy,
+                semantic_type: _semantic_type,
             } => true,
             Self::Enum {
                 name: _name,
@@ -417,108 +426,122 @@ pub(crate) fn resolve_type(
     }
 }
 
-/// Curated mapping of cluster names to product families.
-/// Static map of all Matter atomic and derived types to their Rust representations and `AttributeValue` variants.
-static CHIP_TYPES_MAP: &[(&str, (&str, &str))] = &[
-    ("boolean", ("bool", "Bool")),
-    ("bool", ("bool", "Bool")),
-    ("bitmap8", ("u8", "U8")),
-    ("bitmap16", ("u16", "U16")),
-    ("bitmap24", ("u32", "U32")),
-    ("bitmap32", ("u32", "U32")),
-    ("bitmap64", ("u64", "U64")),
-    ("int8u", ("u8", "U8")),
-    ("u8", ("u8", "U8")),
-    ("int16u", ("u16", "U16")),
-    ("u16", ("u16", "U16")),
-    ("int24u", ("u32", "U32")),
-    ("int32u", ("u32", "U32")),
-    ("u32", ("u32", "U32")),
-    ("int40u", ("u64", "U64")),
-    ("int48u", ("u64", "U64")),
-    ("int56u", ("u64", "U64")),
-    ("int64u", ("u64", "U64")),
-    ("u64", ("u64", "U64")),
-    ("int8s", ("i8", "I8")),
-    ("int8", ("i8", "I8")),
-    ("i8", ("i8", "I8")),
-    ("int16s", ("i16", "I16")),
-    ("int16", ("i16", "I16")),
-    ("i16", ("i16", "I16")),
-    ("int24s", ("i32", "I32")),
-    ("int32s", ("i32", "I32")),
-    ("int32", ("i32", "I32")),
-    ("i32", ("i32", "I32")),
-    ("int40s", ("i64", "I64")),
-    ("int48s", ("i64", "I64")),
-    ("int56s", ("i64", "I64")),
-    ("int64s", ("i64", "I64")),
-    ("int64", ("i64", "I64")),
-    ("i64", ("i64", "I64")),
-    ("single", ("f32", "F32")),
-    ("float", ("f32", "F32")),
-    ("double", ("f64", "F64")),
-    ("octet_string", ("crate::Bytes", "Bytes")),
-    ("long_octet_string", ("crate::Bytes", "Bytes")),
-    ("char_string", ("String", "String")),
-    ("long_char_string", ("String", "String")),
-    ("power_mva", ("types::PowerMva", "I64")),
-    ("power_mvar", ("types::PowerMvar", "I64")),
-    ("power_mw", ("types::PowerMw", "I64")),
-    ("amperage_ma", ("types::AmperageMa", "I64")),
-    ("voltage_mv", ("types::VoltageMv", "I64")),
-    ("energy_mwh", ("types::EnergyMwh", "I64")),
-    ("energy_mvah", ("types::EnergyMvah", "I64")),
-    ("energy_mvarh", ("types::EnergyMvarh", "I64")),
-    ("percent", ("types::Percent", "U8")),
-    ("percent100ths", ("types::Percent100ths", "U16")),
-    ("tod", ("types::TimeOfDay", "U32")),
-    ("date", ("types::MatterDate", "U32")),
-    ("epoch_us", ("types::EpochUs", "U64")),
-    ("epoch_s", ("types::EpochS", "U32")),
-    ("posix_ms", ("types::PosixMs", "U64")),
-    ("systime_us", ("types::SystimeUs", "U64")),
-    ("systime_ms", ("types::SystimeMs", "U64")),
-    ("elapsed_s", ("types::ElapsedS", "U32")),
-    ("temperature", ("types::Temperature", "I16")),
-    ("money", ("i64", "I64")),
-    ("enum8", ("u8", "U8")),
-    ("enum16", ("u16", "U16")),
-    ("priority", ("u8", "U8")),
-    ("status", ("u8", "U8")),
-    ("group_id", ("GroupId", "U16")),
-    ("endpoint_no", ("EndpointId", "U16")),
-    ("vendor_id", ("VendorId", "U16")),
-    ("devtype_id", ("DeviceTypeId", "U32")),
-    ("fabric_id", ("FabricId", "U64")),
-    ("fabric_idx", ("FabricIndex", "U8")),
-    ("cluster_id", ("ClusterId", "U32")),
-    ("attrib_id", ("AttributeId", "U32")),
-    ("field_id", ("FieldId", "U8")),
-    ("event_id", ("EventId", "U32")),
-    ("command_id", ("CommandId", "U32")),
-    ("action_id", ("ActionId", "U8")),
-    ("trans_id", ("TransactionId", "U32")),
-    ("node_id", ("NodeId", "U64")),
-    ("entry_idx", ("u16", "U16")),
-    ("data_ver", ("DataVersion", "U32")),
-    ("event_no", ("EventNumber", "U64")),
-    ("ipadr", ("types::IpAddress", "Bytes")),
-    ("ipv4adr", ("types::Ipv4Address", "Bytes")),
-    ("ipv6adr", ("types::Ipv6Address", "Bytes")),
-    ("ipv6pre", ("types::Ipv6Prefix", "Bytes")),
-    ("hwadr", ("types::HardwareAddress", "Bytes")),
-    ("semtag", ("u32", "U32")),
-    ("namespace", ("u8", "U8")),
-    ("tag", ("u8", "U8")),
-    ("no_data", ("()", "Null")),
-    ("unknown", ("()", "Null")),
-    ("array", ("Vec<AttributeValue>", "List")),
-    ("struct", ("Vec<(FieldId, AttributeValue)>", "Struct")),
-    ("ThermostatControlSequence", ("u8", "U8")),
-    ("setpointadjustmode", ("u8", "U8")),
-    ("dayofweek", ("u8", "U8")),
-    ("modeforsequence", ("u8", "U8")),
+/// Static map of all Matter atomic and derived types to `(rust_type, attr_variant, semantic_type)`.
+static CHIP_TYPES_MAP: &[(&str, ChipTypeSpec)] = &[
+    ("boolean", ("bool", "Bool", None)),
+    ("bool", ("bool", "Bool", None)),
+    ("bitmap8", ("u8", "U8", None)),
+    ("bitmap16", ("u16", "U16", None)),
+    ("bitmap24", ("u32", "U32", None)),
+    ("bitmap32", ("u32", "U32", None)),
+    ("bitmap64", ("u64", "U64", None)),
+    ("int8u", ("u8", "U8", None)),
+    ("u8", ("u8", "U8", None)),
+    ("int16u", ("u16", "U16", None)),
+    ("u16", ("u16", "U16", None)),
+    ("int24u", ("u32", "U32", None)),
+    ("int32u", ("u32", "U32", None)),
+    ("u32", ("u32", "U32", None)),
+    ("int40u", ("u64", "U64", None)),
+    ("int48u", ("u64", "U64", None)),
+    ("int56u", ("u64", "U64", None)),
+    ("int64u", ("u64", "U64", None)),
+    ("u64", ("u64", "U64", None)),
+    ("int8s", ("i8", "I8", None)),
+    ("int8", ("i8", "I8", None)),
+    ("i8", ("i8", "I8", None)),
+    ("int16s", ("i16", "I16", None)),
+    ("int16", ("i16", "I16", None)),
+    ("i16", ("i16", "I16", None)),
+    ("int24s", ("i32", "I32", None)),
+    ("int32s", ("i32", "I32", None)),
+    ("int32", ("i32", "I32", None)),
+    ("i32", ("i32", "I32", None)),
+    ("int40s", ("i64", "I64", None)),
+    ("int48s", ("i64", "I64", None)),
+    ("int56s", ("i64", "I64", None)),
+    ("int64s", ("i64", "I64", None)),
+    ("int64", ("i64", "I64", None)),
+    ("i64", ("i64", "I64", None)),
+    ("single", ("f32", "F32", None)),
+    ("float", ("f32", "F32", None)),
+    ("double", ("f64", "F64", None)),
+    ("octet_string", ("crate::Bytes", "Bytes", None)),
+    ("long_octet_string", ("crate::Bytes", "Bytes", None)),
+    ("char_string", ("String", "String", None)),
+    ("long_char_string", ("String", "String", None)),
+    ("power_mva", ("types::PowerMva", "I64", Some("PowerMillivoltAmps"))),
+    (
+        "power_mvar",
+        ("types::PowerMvar", "I64", Some("PowerMillivoltAmpsReactive")),
+    ),
+    ("power_mw", ("types::PowerMw", "I64", Some("PowerMilliwatts"))),
+    ("amperage_ma", ("types::AmperageMa", "I64", Some("CurrentMilliamps"))),
+    ("voltage_mv", ("types::VoltageMv", "I64", Some("VoltageMillivolts"))),
+    ("energy_mwh", ("types::EnergyMwh", "I64", Some("EnergyMilliwattHours"))),
+    (
+        "energy_mvah",
+        ("types::EnergyMvah", "I64", Some("EnergyMillivoltAmpHours")),
+    ),
+    (
+        "energy_mvarh",
+        ("types::EnergyMvarh", "I64", Some("EnergyMillivoltAmpReactiveHours")),
+    ),
+    ("percent", ("types::Percent", "U8", Some("Percent"))),
+    ("percent100ths", ("types::Percent100ths", "U16", Some("Percent100ths"))),
+    ("tod", ("types::TimeOfDay", "U32", Some("TimeOfDay"))),
+    ("date", ("types::MatterDate", "U32", Some("MatterDate"))),
+    ("epoch_us", ("types::EpochUs", "U64", Some("EpochMicroseconds"))),
+    ("epoch_s", ("types::EpochS", "U32", Some("EpochSeconds"))),
+    ("posix_ms", ("types::PosixMs", "U64", Some("PosixMilliseconds"))),
+    (
+        "systime_us",
+        ("types::SystimeUs", "U64", Some("SystemTimeMicroseconds")),
+    ),
+    (
+        "systime_ms",
+        ("types::SystimeMs", "U64", Some("SystemTimeMilliseconds")),
+    ),
+    ("elapsed_s", ("types::ElapsedS", "U32", Some("ElapsedSeconds"))),
+    ("temperature", ("types::Temperature", "I16", Some("TemperatureC100"))),
+    ("money", ("i64", "I64", None)),
+    ("enum8", ("u8", "U8", None)),
+    ("enum16", ("u16", "U16", None)),
+    ("priority", ("u8", "U8", None)),
+    ("status", ("u8", "U8", None)),
+    ("group_id", ("GroupId", "U16", Some("GroupId"))),
+    ("endpoint_no", ("EndpointId", "U16", Some("EndpointNumber"))),
+    ("vendor_id", ("VendorId", "U16", Some("VendorId"))),
+    ("devtype_id", ("DeviceTypeId", "U32", Some("DeviceTypeId"))),
+    ("fabric_id", ("FabricId", "U64", Some("FabricId"))),
+    ("fabric_idx", ("FabricIndex", "U8", Some("FabricIndex"))),
+    ("cluster_id", ("ClusterId", "U32", Some("ClusterId"))),
+    ("attrib_id", ("AttributeId", "U32", Some("AttributeId"))),
+    ("field_id", ("FieldId", "U8", None)),
+    ("event_id", ("EventId", "U32", Some("EventId"))),
+    ("command_id", ("CommandId", "U32", Some("CommandId"))),
+    ("action_id", ("ActionId", "U8", None)),
+    ("trans_id", ("TransactionId", "U32", None)),
+    ("node_id", ("NodeId", "U64", Some("NodeId"))),
+    ("entry_idx", ("u16", "U16", None)),
+    ("data_ver", ("DataVersion", "U32", None)),
+    ("event_no", ("EventNumber", "U64", None)),
+    ("ipadr", ("types::IpAddress", "Bytes", Some("IpAddress"))),
+    ("ipv4adr", ("types::Ipv4Address", "Bytes", Some("Ipv4Address"))),
+    ("ipv6adr", ("types::Ipv6Address", "Bytes", Some("Ipv6Address"))),
+    ("ipv6pre", ("types::Ipv6Prefix", "Bytes", Some("Ipv6Prefix"))),
+    ("hwadr", ("types::HardwareAddress", "Bytes", Some("HardwareAddress"))),
+    ("semtag", ("u32", "U32", None)),
+    ("namespace", ("u8", "U8", None)),
+    ("tag", ("u8", "U8", None)),
+    ("no_data", ("()", "Null", None)),
+    ("unknown", ("()", "Null", None)),
+    ("array", ("Vec<AttributeValue>", "List", None)),
+    ("struct", ("Vec<(FieldId, AttributeValue)>", "Struct", None)),
+    ("ThermostatControlSequence", ("u8", "U8", None)),
+    ("setpointadjustmode", ("u8", "U8", None)),
+    ("dayofweek", ("u8", "U8", None)),
+    ("modeforsequence", ("u8", "U8", None)),
 ];
 
 fn parse_atomic_item(a_item: AtomicItem, types_map: &mut BTreeMap<String, (&'static str, &'static str)>) -> Result<()> {
@@ -538,7 +561,7 @@ fn parse_atomic_item(a_item: AtomicItem, types_map: &mut BTreeMap<String, (&'sta
     let mapped = CHIP_TYPES_MAP
         .iter()
         .find(|(key, _)| key.eq_ignore_ascii_case(&name))
-        .map(|(_, val)| *val);
+        .map(|(_, (rust_type, attr_variant, _))| (*rust_type, *attr_variant));
     let Some(type_pair) = mapped else {
         return Err(Error::UnhandledAtomicType(name));
     };
@@ -625,7 +648,7 @@ fn resolve_context_aware_enum(
 }
 
 fn resolve_atomic_or_id_type(type_str: &str) -> Option<ResolvedType> {
-    let (_, (rust_type, variant)) = CHIP_TYPES_MAP
+    let (_, (rust_type, variant, semantic_type)) = CHIP_TYPES_MAP
         .iter()
         .find(|(key, _)| key.eq_ignore_ascii_case(type_str))?;
     let is_id = matches!(
@@ -651,6 +674,7 @@ fn resolve_atomic_or_id_type(type_str: &str) -> Option<ResolvedType> {
         return Some(ResolvedType::IdType {
             rust_type,
             attr_variant: variant,
+            semantic_type: *semantic_type,
         });
     }
     if rust_type.starts_with("types::") {
@@ -662,6 +686,7 @@ fn resolve_atomic_or_id_type(type_str: &str) -> Option<ResolvedType> {
             rust_type,
             attr_variant: variant,
             is_copy,
+            semantic_type: *semantic_type,
         });
     }
     let is_copy = matches!(
