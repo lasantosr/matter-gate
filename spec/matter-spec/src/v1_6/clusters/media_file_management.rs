@@ -2161,3 +2161,598 @@ pub mod events {
 
     crate::impl_matter_event!(SharedFilesAdded, super::MediaFileManagementCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0511),
+    revision: 1,
+    name: "MediaFileManagement",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "TotalStorage",
+            field_name: "total_storage",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Manage),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "AvailableStorage",
+            field_name: "available_storage",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Manage),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U64,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "AvailableFiles",
+            field_name: "available_files",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Manage),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 256,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "FileDescriptionStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "file_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 128,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "size",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "mime_type",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 256,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "image_uri",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 256,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "SupportedMimeTypes",
+            field_name: "supported_mime_types",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::Manage),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 64,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "AddFile",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 128,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "size",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "mime_type",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 256,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "image_uri",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 256,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "AddFileResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "InsufficientStorage" }, EnumVariantDescriptor { value: 2, name: "InvalidFileId" }, EnumVariantDescriptor { value: 3, name: "AuthenticationFailed" }, EnumVariantDescriptor { value: 4, name: "FileNotAvailable" }, EnumVariantDescriptor { value: 5, name: "InvalidRequest" }, EnumVariantDescriptor { value: 6, name: "UnsupportedMimeType" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "file_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "DeleteFile",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "file_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "RequestSharedFiles",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "client_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 128,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "request_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "supported_mime_types",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: 64,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::String,
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x04),
+            name: "GetSharedFile",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x05)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "response_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x05),
+            name: "GetSharedFileResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "InsufficientStorage" }, EnumVariantDescriptor { value: 2, name: "InvalidFileId" }, EnumVariantDescriptor { value: 3, name: "AuthenticationFailed" }, EnumVariantDescriptor { value: 4, name: "FileNotAvailable" }, EnumVariantDescriptor { value: 5, name: "InvalidRequest" }, EnumVariantDescriptor { value: 6, name: "UnsupportedMimeType" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "file_description",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "FileDescriptionStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "file_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 128,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "size",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "mime_type",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 256,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "image_uri",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 256,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x06),
+            name: "OfferFile",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "client_name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 128,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "name",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 128,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "size",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U64,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "mime_type",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 256,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x04),
+                    name: "image_uri",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::StringLen {
+                            min: 0,
+                            max: 256,
+                        },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "SharedFilesAdded",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "request_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "response_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl MediaFileManagementCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

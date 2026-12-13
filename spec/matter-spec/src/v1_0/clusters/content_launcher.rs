@@ -1816,3 +1816,724 @@ pub mod commands {
 
     crate::impl_matter_command!(LaunchResponse, super::ContentLauncherCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x050A),
+    revision: 1,
+    name: "ContentLauncher",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "AcceptHeader",
+            field_name: "accept_header",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: 254,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "SupportedStreamingProtocols",
+            field_name: "supported_streaming_protocols",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Operate),
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "LaunchContent",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x02)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "search",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "ContentSearch",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "parameter_list",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "Parameter",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "r#type",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Enum {
+                                                            bits: 8,
+                                                            variants: &[EnumVariantDescriptor { value: 0, name: "Actor" }, EnumVariantDescriptor { value: 1, name: "Channel" }, EnumVariantDescriptor { value: 2, name: "Character" }, EnumVariantDescriptor { value: 3, name: "Director" }, EnumVariantDescriptor { value: 4, name: "Event" }, EnumVariantDescriptor { value: 5, name: "Franchise" }, EnumVariantDescriptor { value: 6, name: "Genre" }, EnumVariantDescriptor { value: 7, name: "League" }, EnumVariantDescriptor { value: 8, name: "Popularity" }, EnumVariantDescriptor { value: 9, name: "Provider" }, EnumVariantDescriptor { value: 10, name: "Sport" }, EnumVariantDescriptor { value: 11, name: "SportsTeam" }, EnumVariantDescriptor { value: 12, name: "Type" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "value",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::String,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "external_id_list",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::List(&ListLength {
+                                                            min: 0,
+                                                            max: usize::MAX,
+                                                            item_constraint: &ValueConstraint {
+                                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                                    name: "AdditionalInfo",
+                                                                    fields: &[FieldDescriptor {
+                                                                        id: FieldId::new(0x00),
+                                                                        name: "name",
+                                                                        constraint: ValueConstraint {
+                                                                            value_type: ValueType::String,
+                                                                            bounds: ValueBounds::None,
+                                                                            nullable: false,
+                                                                            semantic_type: SemanticType::None,
+                                                                        },
+                                                                        conformance: &[ConformanceOp::Mandatory],
+                                                                    },
+                                                                    FieldDescriptor {
+                                                                        id: FieldId::new(0x01),
+                                                                        name: "value",
+                                                                        constraint: ValueConstraint {
+                                                                            value_type: ValueType::String,
+                                                                            bounds: ValueBounds::None,
+                                                                            nullable: false,
+                                                                            semantic_type: SemanticType::None,
+                                                                        },
+                                                                        conformance: &[ConformanceOp::Mandatory],
+                                                                    },],
+                                                                }),
+                                                                bounds: ValueBounds::None,
+                                                                nullable: false,
+                                                                semantic_type: SemanticType::None,
+                                                            },
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "auto_play",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "data",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "LaunchUrl",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x02)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "content_url",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "display_string",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "branding_information",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "BrandingInformation",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "provider_name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "background",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "StyleInformation",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "image_url",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "color",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "size",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "Dimension",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "width",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "height",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "metric",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Pixels" }, EnumVariantDescriptor { value: 1, name: "Percentage" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "logo",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "StyleInformation",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "image_url",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "color",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "size",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "Dimension",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "width",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "height",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "metric",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Pixels" }, EnumVariantDescriptor { value: 1, name: "Percentage" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "progress_bar",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "StyleInformation",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "image_url",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "color",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "size",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "Dimension",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "width",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "height",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "metric",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Pixels" }, EnumVariantDescriptor { value: 1, name: "Percentage" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "splash",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "StyleInformation",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "image_url",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "color",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "size",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "Dimension",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "width",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "height",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "metric",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Pixels" }, EnumVariantDescriptor { value: 1, name: "Percentage" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "water_mark",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "StyleInformation",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "image_url",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "color",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "size",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "Dimension",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "width",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "height",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::F64,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "metric",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Pixels" }, EnumVariantDescriptor { value: 1, name: "Percentage" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "LaunchResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "UrlNotAvailable" }, EnumVariantDescriptor { value: 2, name: "AuthFailed" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "data",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::String,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl ContentLauncherCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

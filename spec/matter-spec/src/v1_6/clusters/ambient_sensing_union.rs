@@ -1192,3 +1192,403 @@ pub mod events {
 
     crate::impl_matter_event!(UnionContributorStatusChanged, super::AmbientSensingUnionCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0432),
+    revision: 1,
+    name: "AmbientSensingUnion",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "UnionName",
+            field_name: "union_name",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Operate),
+            constraint: ValueConstraint {
+                value_type: ValueType::String,
+                bounds: ValueBounds::StringLen {
+                    min: 0,
+                    max: 128,
+                },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "UnionHealth",
+            field_name: "union_health",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "FullyFunctional" }, EnumVariantDescriptor { value: 1, name: "LimitedDegraded" }, EnumVariantDescriptor { value: 2, name: "NonFunctional" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "UnionContributorList",
+            field_name: "union_contributor_list",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 1,
+                    max: 128,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "UnionContributorStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "contributor_node_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U64,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::NodeId,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "contributor_endpoint_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::EndpointNumber,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "contributor_name",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 0,
+                                        max: 128,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "contributor_health",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "UnionContributorOnline" }, EnumVariantDescriptor { value: 1, name: "UnionContributorOffline" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "UnionContributorAdded",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "added_contributor",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Struct(&StructDescriptor {
+                                    name: "UnionContributorStruct",
+                                    fields: &[FieldDescriptor {
+                                        id: FieldId::new(0x00),
+                                        name: "contributor_node_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U64,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::NodeId,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x01),
+                                        name: "contributor_endpoint_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::EndpointNumber,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x02),
+                                        name: "contributor_name",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::String,
+                                            bounds: ValueBounds::StringLen {
+                                                min: 0,
+                                                max: 128,
+                                            },
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Optional],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x03),
+                                        name: "contributor_health",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::Enum {
+                                                bits: 8,
+                                                variants: &[EnumVariantDescriptor { value: 0, name: "UnionContributorOnline" }, EnumVariantDescriptor { value: 1, name: "UnionContributorOffline" }],
+                                            },
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },],
+                                }),
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "UnionContributorRemoved",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "removed_contributor",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Struct(&StructDescriptor {
+                                    name: "UnionContributorStruct",
+                                    fields: &[FieldDescriptor {
+                                        id: FieldId::new(0x00),
+                                        name: "contributor_node_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U64,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::NodeId,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x01),
+                                        name: "contributor_endpoint_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::EndpointNumber,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x02),
+                                        name: "contributor_name",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::String,
+                                            bounds: ValueBounds::StringLen {
+                                                min: 0,
+                                                max: 128,
+                                            },
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Optional],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x03),
+                                        name: "contributor_health",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::Enum {
+                                                bits: 8,
+                                                variants: &[EnumVariantDescriptor { value: 0, name: "UnionContributorOnline" }, EnumVariantDescriptor { value: 1, name: "UnionContributorOffline" }],
+                                            },
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },],
+                                }),
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        EventDescriptor {
+            id: EventId::new(0x02),
+            name: "UnionContributorStatusChanged",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "status_changed_contributor",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Struct(&StructDescriptor {
+                                    name: "UnionContributorStruct",
+                                    fields: &[FieldDescriptor {
+                                        id: FieldId::new(0x00),
+                                        name: "contributor_node_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U64,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::NodeId,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x01),
+                                        name: "contributor_endpoint_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: true,
+                                            semantic_type: SemanticType::EndpointNumber,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x02),
+                                        name: "contributor_name",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::String,
+                                            bounds: ValueBounds::StringLen {
+                                                min: 0,
+                                                max: 128,
+                                            },
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Optional],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x03),
+                                        name: "contributor_health",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::Enum {
+                                                bits: 8,
+                                                variants: &[EnumVariantDescriptor { value: 0, name: "UnionContributorOnline" }, EnumVariantDescriptor { value: 1, name: "UnionContributorOffline" }],
+                                            },
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },],
+                                }),
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl AmbientSensingUnionCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

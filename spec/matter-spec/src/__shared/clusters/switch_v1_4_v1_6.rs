@@ -1436,3 +1436,253 @@ pub mod events {
 
     crate::impl_matter_event!(MultiPressComplete, super::SwitchCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x003B),
+    revision: 2,
+    name: "Switch",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "NumberOfPositions",
+            field_name: "number_of_positions",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 2, max: 255 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "CurrentPosition",
+            field_name: "current_position",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 0, max: 254 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "MultiPressMax",
+            field_name: "multi_press_max",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U8,
+                bounds: ValueBounds::Unsigned { min: 2, max: 255 },
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x10), ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "SwitchLatched",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "new_position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 254 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "InitialPress",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "new_position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 254 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x02), ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x02),
+            name: "LongPress",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "new_position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 254 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x08), ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x03),
+            name: "ShortRelease",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "previous_position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 254 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x04), ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x04),
+            name: "LongRelease",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "previous_position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 254 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x08), ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x05),
+            name: "MultiPressOngoing",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "new_position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 254 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "current_number_of_presses_counted",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 2, max: 255 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::PushFeature(0x10),
+                ConformanceOp::PushFeature(0x20),
+                ConformanceOp::Not,
+                ConformanceOp::And,
+                ConformanceOp::Mandatory,
+            ],
+        },
+        EventDescriptor {
+            id: EventId::new(0x06),
+            name: "MultiPressComplete",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "previous_position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::Unsigned { min: 0, max: 254 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "total_number_of_presses_counted",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x10), ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl SwitchCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

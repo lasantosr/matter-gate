@@ -1393,3 +1393,243 @@ pub mod commands {
 
     crate::impl_matter_command!(OnWithTimedOff, super::OnOffCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0006),
+    revision: 6,
+    name: "OnOff",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "OnOff",
+            field_name: "on_off",
+            access: AccessFlags(1),
+            quality: QualityFlags(8),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bool,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x4000),
+            name: "GlobalSceneControl",
+            field_name: "global_scene_control",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bool,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x4001),
+            name: "OnTime",
+            field_name: "on_time",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Operate),
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x4002),
+            name: "OffWaitTime",
+            field_name: "off_wait_time",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Operate),
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x4003),
+            name: "StartUpOnOff",
+            field_name: "start_up_on_off",
+            access: AccessFlags(3),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: Some(AccessPrivilege::Manage),
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Off" }, EnumVariantDescriptor { value: 1, name: "On" }, EnumVariantDescriptor { value: 2, name: "Toggle" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Optional],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "Off",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "On",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "Toggle",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x40),
+            name: "OffWithEffect",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "effect_identifier",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "DelayedAllOff" }, EnumVariantDescriptor { value: 1, name: "DyingLight" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "effect_variant",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U8,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x41),
+            name: "OnWithRecallGlobalScene",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x42),
+            name: "OnWithTimedOff",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "on_off_control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 8,
+                            valid_mask: 0x01,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "AcceptOnlyWhenOn" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "on_time",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "off_wait_time",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl OnOffCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

@@ -594,3 +594,81 @@ pub mod commands {
 
     crate::impl_matter_command!(SendKeyResponse, super::KeypadInputCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0509),
+    revision: 1,
+    name: "KeypadInput",
+    attributes: &[],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "SendKey",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "key_code",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Select" }, EnumVariantDescriptor { value: 1, name: "Up" }, EnumVariantDescriptor { value: 2, name: "Down" }, EnumVariantDescriptor { value: 3, name: "Left" }, EnumVariantDescriptor { value: 4, name: "Right" }, EnumVariantDescriptor { value: 5, name: "RightUp" }, EnumVariantDescriptor { value: 6, name: "RightDown" }, EnumVariantDescriptor { value: 7, name: "LeftUp" }, EnumVariantDescriptor { value: 8, name: "LeftDown" }, EnumVariantDescriptor { value: 9, name: "RootMenu" }, EnumVariantDescriptor { value: 10, name: "SetupMenu" }, EnumVariantDescriptor { value: 11, name: "ContentsMenu" }, EnumVariantDescriptor { value: 12, name: "FavoriteMenu" }, EnumVariantDescriptor { value: 13, name: "Exit" }, EnumVariantDescriptor { value: 16, name: "MediaTopMenu" }, EnumVariantDescriptor { value: 17, name: "MediaContextSensitiveMenu" }, EnumVariantDescriptor { value: 29, name: "NumberEntryMode" }, EnumVariantDescriptor { value: 30, name: "Number11" }, EnumVariantDescriptor { value: 31, name: "Number12" }, EnumVariantDescriptor { value: 32, name: "Number0OrNumber10" }, EnumVariantDescriptor { value: 33, name: "Numbers1" }, EnumVariantDescriptor { value: 34, name: "Numbers2" }, EnumVariantDescriptor { value: 35, name: "Numbers3" }, EnumVariantDescriptor { value: 36, name: "Numbers4" }, EnumVariantDescriptor { value: 37, name: "Numbers5" }, EnumVariantDescriptor { value: 38, name: "Numbers6" }, EnumVariantDescriptor { value: 39, name: "Numbers7" }, EnumVariantDescriptor { value: 40, name: "Numbers8" }, EnumVariantDescriptor { value: 41, name: "Numbers9" }, EnumVariantDescriptor { value: 42, name: "Dot" }, EnumVariantDescriptor { value: 43, name: "Enter" }, EnumVariantDescriptor { value: 44, name: "Clear" }, EnumVariantDescriptor { value: 47, name: "NextFavorite" }, EnumVariantDescriptor { value: 48, name: "ChannelUp" }, EnumVariantDescriptor { value: 49, name: "ChannelDown" }, EnumVariantDescriptor { value: 50, name: "PreviousChannel" }, EnumVariantDescriptor { value: 51, name: "SoundSelect" }, EnumVariantDescriptor { value: 52, name: "InputSelect" }, EnumVariantDescriptor { value: 53, name: "DisplayInformation" }, EnumVariantDescriptor { value: 54, name: "Help" }, EnumVariantDescriptor { value: 55, name: "PageUp" }, EnumVariantDescriptor { value: 56, name: "PageDown" }, EnumVariantDescriptor { value: 64, name: "Power" }, EnumVariantDescriptor { value: 65, name: "VolumeUp" }, EnumVariantDescriptor { value: 66, name: "VolumeDown" }, EnumVariantDescriptor { value: 67, name: "Mute" }, EnumVariantDescriptor { value: 68, name: "Play" }, EnumVariantDescriptor { value: 69, name: "Stop" }, EnumVariantDescriptor { value: 70, name: "Pause" }, EnumVariantDescriptor { value: 71, name: "Record" }, EnumVariantDescriptor { value: 72, name: "Rewind" }, EnumVariantDescriptor { value: 73, name: "FastForward" }, EnumVariantDescriptor { value: 74, name: "Eject" }, EnumVariantDescriptor { value: 75, name: "Forward" }, EnumVariantDescriptor { value: 76, name: "Backward" }, EnumVariantDescriptor { value: 77, name: "StopRecord" }, EnumVariantDescriptor { value: 78, name: "PauseRecord" }, EnumVariantDescriptor { value: 79, name: "Reserved" }, EnumVariantDescriptor { value: 80, name: "Angle" }, EnumVariantDescriptor { value: 81, name: "SubPicture" }, EnumVariantDescriptor { value: 82, name: "VideoOnDemand" }, EnumVariantDescriptor { value: 83, name: "ElectronicProgramGuide" }, EnumVariantDescriptor { value: 84, name: "TimerProgramming" }, EnumVariantDescriptor { value: 85, name: "InitialConfiguration" }, EnumVariantDescriptor { value: 86, name: "SelectBroadcastType" }, EnumVariantDescriptor { value: 87, name: "SelectSoundPresentation" }, EnumVariantDescriptor { value: 96, name: "PlayFunction" }, EnumVariantDescriptor { value: 97, name: "PausePlayFunction" }, EnumVariantDescriptor { value: 98, name: "RecordFunction" }, EnumVariantDescriptor { value: 99, name: "PauseRecordFunction" }, EnumVariantDescriptor { value: 100, name: "StopFunction" }, EnumVariantDescriptor { value: 101, name: "MuteFunction" }, EnumVariantDescriptor { value: 102, name: "RestoreVolumeFunction" }, EnumVariantDescriptor { value: 103, name: "TuneFunction" }, EnumVariantDescriptor { value: 104, name: "SelectMediaFunction" }, EnumVariantDescriptor { value: 105, name: "SelectAvInputFunction" }, EnumVariantDescriptor { value: 106, name: "SelectAudioInputFunction" }, EnumVariantDescriptor { value: 107, name: "PowerToggleFunction" }, EnumVariantDescriptor { value: 108, name: "PowerOffFunction" }, EnumVariantDescriptor { value: 109, name: "PowerOnFunction" }, EnumVariantDescriptor { value: 113, name: "F1Blue" }, EnumVariantDescriptor { value: 114, name: "F2Red" }, EnumVariantDescriptor { value: 115, name: "F3Green" }, EnumVariantDescriptor { value: 116, name: "F4Yellow" }, EnumVariantDescriptor { value: 117, name: "F5" }, EnumVariantDescriptor { value: 118, name: "Data" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "SendKeyResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(0),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Success" }, EnumVariantDescriptor { value: 1, name: "UnsupportedKey" }, EnumVariantDescriptor { value: 2, name: "InvalidKeyInCurrentState" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl KeypadInputCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

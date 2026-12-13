@@ -2774,3 +2774,577 @@ pub mod commands {
 
     crate::impl_matter_command!(GroupedStep, super::ClosureDimensionCluster, (), false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0105),
+    revision: 2,
+    name: "ClosureDimension",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "CurrentState",
+            field_name: "current_state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "DimensionStateStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "position",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U16,
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::Percent100ths,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "latch",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bool,
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "speed",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "TargetState",
+            field_name: "target_state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "DimensionStateStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "position",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U16,
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::Percent100ths,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "latch",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Bool,
+                            bounds: ValueBounds::None,
+                            nullable: true,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x02),
+                        name: "speed",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::Enum {
+                                bits: 8,
+                                variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                            },
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Optional],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "Resolution",
+            field_name: "resolution",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::Unsigned { min: 0, max: 10000 },
+                nullable: false,
+                semantic_type: SemanticType::Percent100ths,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "StepValue",
+            field_name: "step_value",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U16,
+                bounds: ValueBounds::Unsigned { min: 0, max: 10000 },
+                nullable: false,
+                semantic_type: SemanticType::Percent100ths,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0004),
+            name: "Unit",
+            field_name: "unit",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Millimeter" }, EnumVariantDescriptor { value: 1, name: "Degree" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x04), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0005),
+            name: "UnitRange",
+            field_name: "unit_range",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "UnitRangeStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "min",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I16,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "max",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::I16,
+                            bounds: ValueBounds::None,
+                            nullable: false,
+                            semantic_type: SemanticType::None,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x04), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0006),
+            name: "LimitRange",
+            field_name: "limit_range",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Struct(&StructDescriptor {
+                    name: "RangePercent100thsStruct",
+                    fields: &[FieldDescriptor {
+                        id: FieldId::new(0x00),
+                        name: "min",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U16,
+                            bounds: ValueBounds::Unsigned { min: 0, max: 10000 },
+                            nullable: false,
+                            semantic_type: SemanticType::Percent100ths,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },
+                    FieldDescriptor {
+                        id: FieldId::new(0x01),
+                        name: "max",
+                        constraint: ValueConstraint {
+                            value_type: ValueType::U16,
+                            bounds: ValueBounds::Unsigned { min: 0, max: 10000 },
+                            nullable: false,
+                            semantic_type: SemanticType::Percent100ths,
+                        },
+                        conformance: &[ConformanceOp::Mandatory],
+                    },],
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x08), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0007),
+            name: "TranslationDirection",
+            field_name: "translation_direction",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Downward" }, EnumVariantDescriptor { value: 1, name: "Upward" }, EnumVariantDescriptor { value: 2, name: "VerticalMask" }, EnumVariantDescriptor { value: 3, name: "VerticalSymmetry" }, EnumVariantDescriptor { value: 4, name: "Leftward" }, EnumVariantDescriptor { value: 5, name: "Rightward" }, EnumVariantDescriptor { value: 6, name: "HorizontalMask" }, EnumVariantDescriptor { value: 7, name: "HorizontalSymmetry" }, EnumVariantDescriptor { value: 8, name: "Forward" }, EnumVariantDescriptor { value: 9, name: "Backward" }, EnumVariantDescriptor { value: 10, name: "DepthMask" }, EnumVariantDescriptor { value: 11, name: "DepthSymmetry" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x20), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0008),
+            name: "RotationAxis",
+            field_name: "rotation_axis",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Left" }, EnumVariantDescriptor { value: 1, name: "CenteredVertical" }, EnumVariantDescriptor { value: 2, name: "LeftAndRight" }, EnumVariantDescriptor { value: 3, name: "Right" }, EnumVariantDescriptor { value: 4, name: "Top" }, EnumVariantDescriptor { value: 5, name: "CenteredHorizontal" }, EnumVariantDescriptor { value: 6, name: "TopAndBottom" }, EnumVariantDescriptor { value: 7, name: "Bottom" }, EnumVariantDescriptor { value: 8, name: "LeftBarrier" }, EnumVariantDescriptor { value: 9, name: "LeftAndRightBarriers" }, EnumVariantDescriptor { value: 10, name: "RightBarrier" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x40), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0009),
+            name: "Overflow",
+            field_name: "overflow",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "NoOverflow" }, EnumVariantDescriptor { value: 1, name: "Inside" }, EnumVariantDescriptor { value: 2, name: "Outside" }, EnumVariantDescriptor { value: 3, name: "TopInside" }, EnumVariantDescriptor { value: 4, name: "TopOutside" }, EnumVariantDescriptor { value: 5, name: "BottomInside" }, EnumVariantDescriptor { value: 6, name: "BottomOutside" }, EnumVariantDescriptor { value: 7, name: "LeftInside" }, EnumVariantDescriptor { value: 8, name: "LeftOutside" }, EnumVariantDescriptor { value: 9, name: "RightInside" }, EnumVariantDescriptor { value: 10, name: "RightOutside" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x40), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x000A),
+            name: "ModulationType",
+            field_name: "modulation_type",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 8,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "SlatsOrientation" }, EnumVariantDescriptor { value: 1, name: "SlatsOpenwork" }, EnumVariantDescriptor { value: 2, name: "StripesAlignment" }, EnumVariantDescriptor { value: 3, name: "Opacity" }, EnumVariantDescriptor { value: 4, name: "Ventilation" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x80), ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x000B),
+            name: "LatchControlModes",
+            field_name: "latch_control_modes",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 8,
+                    valid_mask: 0x03,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "RemoteLatching" }, BitmapBitDescriptor { mask: 0x02, name: "RemoteUnlatching" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::PushFeature(0x02), ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "SetTarget",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(80),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::Percent100ths,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "latch",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "speed",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "Step",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(80),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "direction",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Decrease" }, EnumVariantDescriptor { value: 1, name: "Increase" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "number_of_steps",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "speed",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::PushFeature(0x01), ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "GroupedSetTarget",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "position",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::Percent100ths,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "latch",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bool,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "speed",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::PushFeature(0x100),
+                ConformanceOp::Not,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "GroupedStep",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(64),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "direction",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Decrease" }, EnumVariantDescriptor { value: 1, name: "Increase" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "number_of_steps",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "speed",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Auto" }, EnumVariantDescriptor { value: 1, name: "Low" }, EnumVariantDescriptor { value: 2, name: "Medium" }, EnumVariantDescriptor { value: 3, name: "High" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[
+                ConformanceOp::Provisional,
+                ConformanceOp::PushFeature(0x01),
+                ConformanceOp::PushFeature(0x100),
+                ConformanceOp::Not,
+                ConformanceOp::And,
+                ConformanceOp::Mandatory,
+                ConformanceOp::Otherwise,
+            ],
+        },
+    ],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl ClosureDimensionCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

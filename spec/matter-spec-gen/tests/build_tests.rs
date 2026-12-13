@@ -89,7 +89,8 @@ mod tests {
         let reg_code = ver.render_registry().expect("render registry");
         assert!(reg_code.contains("pub static SPEC_REGISTRY: SpecRegistry"));
         assert!(reg_code.contains("expects_event_list:"));
-        assert!(reg_code.contains("field_name: \"on_off\""));
+        assert!(reg_code.contains("super::clusters::on_off::OnOffCluster::REGISTRY_DESCRIPTOR"));
+        assert!(cl_code.contains("field_name: \"on_off\""));
 
         // Globals
         let globals_code = ver.globals.render().expect("render globals");

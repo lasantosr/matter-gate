@@ -802,3 +802,160 @@ pub mod events {
 
     crate::impl_matter_event!(Notify, super::RefrigeratorAlarmCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0057),
+    revision: 1,
+    name: "RefrigeratorAlarm",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "Mask",
+            field_name: "mask",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x01,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "DoorOpen" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "State",
+            field_name: "state",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x01,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "DoorOpen" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0003),
+            name: "Supported",
+            field_name: "supported",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Bitmap {
+                    bits: 32,
+                    valid_mask: 0x01,
+                    fields: &[BitmapBitDescriptor { mask: 0x01, name: "DoorOpen" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "Notify",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "active",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x01,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "DoorOpen" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "inactive",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x01,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "DoorOpen" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "state",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x01,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "DoorOpen" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x03),
+                    name: "mask",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Bitmap {
+                            bits: 32,
+                            valid_mask: 0x01,
+                            fields: &[BitmapBitDescriptor { mask: 0x01, name: "DoorOpen" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl RefrigeratorAlarmCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

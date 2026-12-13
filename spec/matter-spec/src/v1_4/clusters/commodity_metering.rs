@@ -833,3 +833,122 @@ pub mod attributes {
         display
     );
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0B07),
+    revision: 1,
+    name: "CommodityMetering",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "MeteredQuantity",
+            field_name: "metered_quantity",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "MeteredQuantityStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "tariff_component_i_ds",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::List(&ListLength {
+                                        min: 0,
+                                        max: usize::MAX,
+                                        item_constraint: &ValueConstraint {
+                                            value_type: ValueType::U32,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "quantity",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::I64,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "MeteredQuantityTimestamp",
+            field_name: "metered_quantity_timestamp",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::U32,
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::EpochSeconds,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0002),
+            name: "MeasurementType",
+            field_name: "measurement_type",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::Enum {
+                    bits: 16,
+                    variants: &[EnumVariantDescriptor { value: 0, name: "Unspecified" }, EnumVariantDescriptor { value: 1, name: "Voltage" }, EnumVariantDescriptor { value: 2, name: "ActiveCurrent" }, EnumVariantDescriptor { value: 3, name: "ReactiveCurrent" }, EnumVariantDescriptor { value: 4, name: "ApparentCurrent" }, EnumVariantDescriptor { value: 5, name: "ActivePower" }, EnumVariantDescriptor { value: 6, name: "ReactivePower" }, EnumVariantDescriptor { value: 7, name: "ApparentPower" }, EnumVariantDescriptor { value: 8, name: "RmsVoltage" }, EnumVariantDescriptor { value: 9, name: "RmsCurrent" }, EnumVariantDescriptor { value: 10, name: "RmsPower" }, EnumVariantDescriptor { value: 11, name: "Frequency" }, EnumVariantDescriptor { value: 12, name: "PowerFactor" }, EnumVariantDescriptor { value: 13, name: "NeutralCurrent" }, EnumVariantDescriptor { value: 14, name: "ElectricalEnergy" }, EnumVariantDescriptor { value: 15, name: "ReactiveEnergy" }, EnumVariantDescriptor { value: 16, name: "ApparentEnergy" }],
+                },
+                bounds: ValueBounds::None,
+                nullable: true,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[],
+    events: &[],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl CommodityMeteringCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

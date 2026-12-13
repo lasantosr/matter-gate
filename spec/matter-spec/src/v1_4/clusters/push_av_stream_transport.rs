@@ -3162,3 +3162,2252 @@ pub mod events {
 
     crate::impl_matter_event!(PushTransportEnd, super::PushAvStreamTransportCluster, false);
 }
+
+#[cfg(feature = "registry")]
+#[allow(unused_imports, reason = "Generated registry imports")]
+use crate::registry::{
+    AccessFlags, AccessPrivilege, AttributeDescriptor, BitmapBitDescriptor, ChoiceGroup, ClusterDescriptor,
+    CommandDescriptor, ConformanceOp, EnumVariantDescriptor, EventDescriptor, FieldDescriptor, ListLength,
+    QualityFlags, SemanticType, StructDescriptor, ValueBounds, ValueConstraint, ValueType,
+};
+
+#[cfg(feature = "registry")]
+#[rustfmt::skip]
+const REGISTRY_DESCRIPTOR: ClusterDescriptor = ClusterDescriptor {
+    id: ClusterId::new(0x0555),
+    revision: 1,
+    name: "PushAvStreamTransport",
+    attributes: &[
+        AttributeDescriptor {
+            id: AttributeId::new(0x0000),
+            name: "SupportedFormats",
+            field_name: "supported_formats",
+            access: AccessFlags(1),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 1,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "SupportedFormatStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "container_format",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Cmaf" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "ingest_method",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "CmafIngest" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        AttributeDescriptor {
+            id: AttributeId::new(0x0001),
+            name: "CurrentConnections",
+            field_name: "current_connections",
+            access: AccessFlags(5),
+            quality: QualityFlags(0),
+            read_privilege: Some(AccessPrivilege::View),
+            write_privilege: None,
+            constraint: ValueConstraint {
+                value_type: ValueType::List(&ListLength {
+                    min: 0,
+                    max: usize::MAX,
+                    item_constraint: &ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TransportConfigurationStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "connection_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "transport_status",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Active" }, EnumVariantDescriptor { value: 1, name: "Inactive" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "transport_options",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "TransportOptionsStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "stream_usage",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Internal" }, EnumVariantDescriptor { value: 1, name: "Recording" }, EnumVariantDescriptor { value: 2, name: "Analysis" }, EnumVariantDescriptor { value: 3, name: "LiveView" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "video_stream_id",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "audio_stream_id",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "endpoint_id",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x04),
+                                            name: "url",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::StringLen {
+                                                    min: 13,
+                                                    max: 2000,
+                                                },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x05),
+                                            name: "trigger_options",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "TransportTriggerOptionsStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "trigger_type",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Command" }, EnumVariantDescriptor { value: 1, name: "Motion" }, EnumVariantDescriptor { value: 2, name: "Continuous" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "motion_zones",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::List(&ListLength {
+                                                                min: 0,
+                                                                max: usize::MAX,
+                                                                item_constraint: &ValueConstraint {
+                                                                    value_type: ValueType::Struct(&StructDescriptor {
+                                                                        name: "TransportZoneOptionsStruct",
+                                                                        fields: &[FieldDescriptor {
+                                                                            id: FieldId::new(0x00),
+                                                                            name: "zone",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U16,
+                                                                                bounds: ValueBounds::None,
+                                                                                nullable: true,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Mandatory],
+                                                                        },
+                                                                        FieldDescriptor {
+                                                                            id: FieldId::new(0x01),
+                                                                            name: "sensitivity",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U8,
+                                                                                bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Optional],
+                                                                        },],
+                                                                    }),
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                            }),
+                                                            bounds: ValueBounds::None,
+                                                            nullable: true,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "motion_sensitivity",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U8,
+                                                            bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                            nullable: true,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x03),
+                                                        name: "motion_time_control",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                                name: "TransportMotionTriggerTimeControlStruct",
+                                                                fields: &[FieldDescriptor {
+                                                                    id: FieldId::new(0x00),
+                                                                    name: "initial_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U16,
+                                                                        bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x01),
+                                                                    name: "augmentation_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U16,
+                                                                        bounds: ValueBounds::None,
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x02),
+                                                                    name: "max_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U32,
+                                                                        bounds: ValueBounds::Unsigned { min: 1, max: 4294967295 },
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::ElapsedSeconds,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x03),
+                                                                    name: "blind_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U16,
+                                                                        bounds: ValueBounds::None,
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },],
+                                                            }),
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x04),
+                                                        name: "max_pre_roll_len",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x06),
+                                            name: "ingest_method",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "CmafIngest" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x07),
+                                            name: "container_options",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "ContainerOptionsStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "container_type",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Cmaf" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "cmaf_container_options",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                                name: "CmafContainerOptionsStruct",
+                                                                fields: &[FieldDescriptor {
+                                                                    id: FieldId::new(0x00),
+                                                                    name: "chunk_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U16,
+                                                                        bounds: ValueBounds::None,
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x01),
+                                                                    name: "cenc_key",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::OctetString,
+                                                                        bounds: ValueBounds::BytesLen {
+                                                                            min: 16,
+                                                                            max: 16,
+                                                                        },
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Optional],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x02),
+                                                                    name: "metadata_enabled",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::Bool,
+                                                                        bounds: ValueBounds::None,
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Optional],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x03),
+                                                                    name: "cenc_key_id",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::OctetString,
+                                                                        bounds: ValueBounds::BytesLen {
+                                                                            min: 16,
+                                                                            max: 16,
+                                                                        },
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Optional],
+                                                                },],
+                                                            }),
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x08),
+                                            name: "expiry_time",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EpochSeconds,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                }),
+                bounds: ValueBounds::None,
+                nullable: false,
+                semantic_type: SemanticType::None,
+            },
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    commands: &[
+        CommandDescriptor {
+            id: CommandId::new(0x00),
+            name: "AllocatePushTransport",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(2),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: Some(CommandId::new(0x01)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "transport_options",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TransportOptionsStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "stream_usage",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Internal" }, EnumVariantDescriptor { value: 1, name: "Recording" }, EnumVariantDescriptor { value: 2, name: "Analysis" }, EnumVariantDescriptor { value: 3, name: "LiveView" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "video_stream_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "audio_stream_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "endpoint_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "url",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 13,
+                                        max: 2000,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "trigger_options",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "TransportTriggerOptionsStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "trigger_type",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Command" }, EnumVariantDescriptor { value: 1, name: "Motion" }, EnumVariantDescriptor { value: 2, name: "Continuous" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "motion_zones",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::List(&ListLength {
+                                                    min: 0,
+                                                    max: usize::MAX,
+                                                    item_constraint: &ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "TransportZoneOptionsStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "zone",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x01),
+                                                                name: "sensitivity",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "motion_sensitivity",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "motion_time_control",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "TransportMotionTriggerTimeControlStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "initial_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "augmentation_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "max_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U32,
+                                                            bounds: ValueBounds::Unsigned { min: 1, max: 4294967295 },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::ElapsedSeconds,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x03),
+                                                        name: "blind_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x04),
+                                            name: "max_pre_roll_len",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "ingest_method",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "CmafIngest" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "container_options",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "ContainerOptionsStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "container_type",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Cmaf" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "cmaf_container_options",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "CmafContainerOptionsStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "chunk_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "cenc_key",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::OctetString,
+                                                            bounds: ValueBounds::BytesLen {
+                                                                min: 16,
+                                                                max: 16,
+                                                            },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "metadata_enabled",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Bool,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x03),
+                                                        name: "cenc_key_id",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::OctetString,
+                                                            bounds: ValueBounds::BytesLen {
+                                                                min: 16,
+                                                                max: 16,
+                                                            },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x08),
+                                name: "expiry_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x01),
+            name: "AllocatePushTransportResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(2),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "transport_configuration",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TransportConfigurationStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "connection_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "transport_status",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Active" }, EnumVariantDescriptor { value: 1, name: "Inactive" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "transport_options",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "TransportOptionsStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "stream_usage",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Internal" }, EnumVariantDescriptor { value: 1, name: "Recording" }, EnumVariantDescriptor { value: 2, name: "Analysis" }, EnumVariantDescriptor { value: 3, name: "LiveView" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "video_stream_id",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "audio_stream_id",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "endpoint_id",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x04),
+                                            name: "url",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::String,
+                                                bounds: ValueBounds::StringLen {
+                                                    min: 13,
+                                                    max: 2000,
+                                                },
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x05),
+                                            name: "trigger_options",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "TransportTriggerOptionsStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "trigger_type",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Command" }, EnumVariantDescriptor { value: 1, name: "Motion" }, EnumVariantDescriptor { value: 2, name: "Continuous" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "motion_zones",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::List(&ListLength {
+                                                                min: 0,
+                                                                max: usize::MAX,
+                                                                item_constraint: &ValueConstraint {
+                                                                    value_type: ValueType::Struct(&StructDescriptor {
+                                                                        name: "TransportZoneOptionsStruct",
+                                                                        fields: &[FieldDescriptor {
+                                                                            id: FieldId::new(0x00),
+                                                                            name: "zone",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U16,
+                                                                                bounds: ValueBounds::None,
+                                                                                nullable: true,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Mandatory],
+                                                                        },
+                                                                        FieldDescriptor {
+                                                                            id: FieldId::new(0x01),
+                                                                            name: "sensitivity",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U8,
+                                                                                bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Optional],
+                                                                        },],
+                                                                    }),
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                            }),
+                                                            bounds: ValueBounds::None,
+                                                            nullable: true,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "motion_sensitivity",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U8,
+                                                            bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                            nullable: true,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x03),
+                                                        name: "motion_time_control",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                                name: "TransportMotionTriggerTimeControlStruct",
+                                                                fields: &[FieldDescriptor {
+                                                                    id: FieldId::new(0x00),
+                                                                    name: "initial_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U16,
+                                                                        bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x01),
+                                                                    name: "augmentation_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U16,
+                                                                        bounds: ValueBounds::None,
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x02),
+                                                                    name: "max_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U32,
+                                                                        bounds: ValueBounds::Unsigned { min: 1, max: 4294967295 },
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::ElapsedSeconds,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x03),
+                                                                    name: "blind_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U16,
+                                                                        bounds: ValueBounds::None,
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },],
+                                                            }),
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x04),
+                                                        name: "max_pre_roll_len",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x06),
+                                            name: "ingest_method",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "CmafIngest" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x07),
+                                            name: "container_options",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "ContainerOptionsStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "container_type",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Enum {
+                                                                bits: 8,
+                                                                variants: &[EnumVariantDescriptor { value: 0, name: "Cmaf" }],
+                                                            },
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "cmaf_container_options",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                                name: "CmafContainerOptionsStruct",
+                                                                fields: &[FieldDescriptor {
+                                                                    id: FieldId::new(0x00),
+                                                                    name: "chunk_duration",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::U16,
+                                                                        bounds: ValueBounds::None,
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x01),
+                                                                    name: "cenc_key",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::OctetString,
+                                                                        bounds: ValueBounds::BytesLen {
+                                                                            min: 16,
+                                                                            max: 16,
+                                                                        },
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Optional],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x02),
+                                                                    name: "metadata_enabled",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::Bool,
+                                                                        bounds: ValueBounds::None,
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Optional],
+                                                                },
+                                                                FieldDescriptor {
+                                                                    id: FieldId::new(0x03),
+                                                                    name: "cenc_key_id",
+                                                                    constraint: ValueConstraint {
+                                                                        value_type: ValueType::OctetString,
+                                                                        bounds: ValueBounds::BytesLen {
+                                                                            min: 16,
+                                                                            max: 16,
+                                                                        },
+                                                                        nullable: false,
+                                                                        semantic_type: SemanticType::None,
+                                                                    },
+                                                                    conformance: &[ConformanceOp::Optional],
+                                                                },],
+                                                            }),
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x08),
+                                            name: "expiry_time",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U32,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::EpochSeconds,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x02),
+            name: "DeallocatePushTransport",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "connection_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x03),
+            name: "ModifyPushTransport",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "connection_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "transport_options",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TransportOptionsStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "stream_usage",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "Internal" }, EnumVariantDescriptor { value: 1, name: "Recording" }, EnumVariantDescriptor { value: 2, name: "Analysis" }, EnumVariantDescriptor { value: 3, name: "LiveView" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "video_stream_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "audio_stream_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: true,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "endpoint_id",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x04),
+                                name: "url",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::String,
+                                    bounds: ValueBounds::StringLen {
+                                        min: 13,
+                                        max: 2000,
+                                    },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x05),
+                                name: "trigger_options",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "TransportTriggerOptionsStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "trigger_type",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Command" }, EnumVariantDescriptor { value: 1, name: "Motion" }, EnumVariantDescriptor { value: 2, name: "Continuous" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "motion_zones",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::List(&ListLength {
+                                                    min: 0,
+                                                    max: usize::MAX,
+                                                    item_constraint: &ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "TransportZoneOptionsStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "zone",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x01),
+                                                                name: "sensitivity",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x02),
+                                            name: "motion_sensitivity",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U8,
+                                                bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                nullable: true,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x03),
+                                            name: "motion_time_control",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "TransportMotionTriggerTimeControlStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "initial_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "augmentation_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "max_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U32,
+                                                            bounds: ValueBounds::Unsigned { min: 1, max: 4294967295 },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::ElapsedSeconds,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x03),
+                                                        name: "blind_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x04),
+                                            name: "max_pre_roll_len",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::U16,
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x06),
+                                name: "ingest_method",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Enum {
+                                        bits: 8,
+                                        variants: &[EnumVariantDescriptor { value: 0, name: "CmafIngest" }],
+                                    },
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x07),
+                                name: "container_options",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::Struct(&StructDescriptor {
+                                        name: "ContainerOptionsStruct",
+                                        fields: &[FieldDescriptor {
+                                            id: FieldId::new(0x00),
+                                            name: "container_type",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Enum {
+                                                    bits: 8,
+                                                    variants: &[EnumVariantDescriptor { value: 0, name: "Cmaf" }],
+                                                },
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Mandatory],
+                                        },
+                                        FieldDescriptor {
+                                            id: FieldId::new(0x01),
+                                            name: "cmaf_container_options",
+                                            constraint: ValueConstraint {
+                                                value_type: ValueType::Struct(&StructDescriptor {
+                                                    name: "CmafContainerOptionsStruct",
+                                                    fields: &[FieldDescriptor {
+                                                        id: FieldId::new(0x00),
+                                                        name: "chunk_duration",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::U16,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Mandatory],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x01),
+                                                        name: "cenc_key",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::OctetString,
+                                                            bounds: ValueBounds::BytesLen {
+                                                                min: 16,
+                                                                max: 16,
+                                                            },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x02),
+                                                        name: "metadata_enabled",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::Bool,
+                                                            bounds: ValueBounds::None,
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },
+                                                    FieldDescriptor {
+                                                        id: FieldId::new(0x03),
+                                                        name: "cenc_key_id",
+                                                        constraint: ValueConstraint {
+                                                            value_type: ValueType::OctetString,
+                                                            bounds: ValueBounds::BytesLen {
+                                                                min: 16,
+                                                                max: 16,
+                                                            },
+                                                            nullable: false,
+                                                            semantic_type: SemanticType::None,
+                                                        },
+                                                        conformance: &[ConformanceOp::Optional],
+                                                    },],
+                                                }),
+                                                bounds: ValueBounds::None,
+                                                nullable: false,
+                                                semantic_type: SemanticType::None,
+                                            },
+                                            conformance: &[ConformanceOp::Optional],
+                                        },],
+                                    }),
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x08),
+                                name: "expiry_time",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::EpochSeconds,
+                                },
+                                conformance: &[ConformanceOp::Optional],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x04),
+            name: "SetTransportStatus",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Manage),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "connection_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "transport_status",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Active" }, EnumVariantDescriptor { value: 1, name: "Inactive" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x05),
+            name: "ManuallyTriggerTransport",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(0),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "connection_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "activation_reason",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "UserInitiated" }, EnumVariantDescriptor { value: 1, name: "Automation" }, EnumVariantDescriptor { value: 2, name: "Emergency" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "time_control",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Struct(&StructDescriptor {
+                            name: "TransportMotionTriggerTimeControlStruct",
+                            fields: &[FieldDescriptor {
+                                id: FieldId::new(0x00),
+                                name: "initial_duration",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x01),
+                                name: "augmentation_duration",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x02),
+                                name: "max_duration",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U32,
+                                    bounds: ValueBounds::Unsigned { min: 1, max: 4294967295 },
+                                    nullable: false,
+                                    semantic_type: SemanticType::ElapsedSeconds,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },
+                            FieldDescriptor {
+                                id: FieldId::new(0x03),
+                                name: "blind_duration",
+                                constraint: ValueConstraint {
+                                    value_type: ValueType::U16,
+                                    bounds: ValueBounds::None,
+                                    nullable: false,
+                                    semantic_type: SemanticType::None,
+                                },
+                                conformance: &[ConformanceOp::Mandatory],
+                            },],
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x06),
+            name: "FindTransport",
+            direction: CommandDirection::ClientToServer,
+            access: AccessFlags(68),
+            quality: QualityFlags(2),
+            invoke_privilege: Some(AccessPrivilege::Operate),
+            response_id: Some(CommandId::new(0x07)),
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "connection_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: true,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        CommandDescriptor {
+            id: CommandId::new(0x07),
+            name: "FindTransportResponse",
+            direction: CommandDirection::ServerToClient,
+            access: AccessFlags(0),
+            quality: QualityFlags(2),
+            invoke_privilege: None,
+            response_id: None,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "transport_configurations",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::List(&ListLength {
+                            min: 0,
+                            max: usize::MAX,
+                            item_constraint: &ValueConstraint {
+                                value_type: ValueType::Struct(&StructDescriptor {
+                                    name: "TransportConfigurationStruct",
+                                    fields: &[FieldDescriptor {
+                                        id: FieldId::new(0x00),
+                                        name: "connection_id",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::U16,
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x01),
+                                        name: "transport_status",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::Enum {
+                                                bits: 8,
+                                                variants: &[EnumVariantDescriptor { value: 0, name: "Active" }, EnumVariantDescriptor { value: 1, name: "Inactive" }],
+                                            },
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Mandatory],
+                                    },
+                                    FieldDescriptor {
+                                        id: FieldId::new(0x02),
+                                        name: "transport_options",
+                                        constraint: ValueConstraint {
+                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                name: "TransportOptionsStruct",
+                                                fields: &[FieldDescriptor {
+                                                    id: FieldId::new(0x00),
+                                                    name: "stream_usage",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Enum {
+                                                            bits: 8,
+                                                            variants: &[EnumVariantDescriptor { value: 0, name: "Internal" }, EnumVariantDescriptor { value: 1, name: "Recording" }, EnumVariantDescriptor { value: 2, name: "Analysis" }, EnumVariantDescriptor { value: 3, name: "LiveView" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x01),
+                                                    name: "video_stream_id",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U16,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: true,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x02),
+                                                    name: "audio_stream_id",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U16,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: true,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x03),
+                                                    name: "endpoint_id",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U16,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x04),
+                                                    name: "url",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::String,
+                                                        bounds: ValueBounds::StringLen {
+                                                            min: 13,
+                                                            max: 2000,
+                                                        },
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x05),
+                                                    name: "trigger_options",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "TransportTriggerOptionsStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "trigger_type",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::Enum {
+                                                                        bits: 8,
+                                                                        variants: &[EnumVariantDescriptor { value: 0, name: "Command" }, EnumVariantDescriptor { value: 1, name: "Motion" }, EnumVariantDescriptor { value: 2, name: "Continuous" }],
+                                                                    },
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x01),
+                                                                name: "motion_zones",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::List(&ListLength {
+                                                                        min: 0,
+                                                                        max: usize::MAX,
+                                                                        item_constraint: &ValueConstraint {
+                                                                            value_type: ValueType::Struct(&StructDescriptor {
+                                                                                name: "TransportZoneOptionsStruct",
+                                                                                fields: &[FieldDescriptor {
+                                                                                    id: FieldId::new(0x00),
+                                                                                    name: "zone",
+                                                                                    constraint: ValueConstraint {
+                                                                                        value_type: ValueType::U16,
+                                                                                        bounds: ValueBounds::None,
+                                                                                        nullable: true,
+                                                                                        semantic_type: SemanticType::None,
+                                                                                    },
+                                                                                    conformance: &[ConformanceOp::Mandatory],
+                                                                                },
+                                                                                FieldDescriptor {
+                                                                                    id: FieldId::new(0x01),
+                                                                                    name: "sensitivity",
+                                                                                    constraint: ValueConstraint {
+                                                                                        value_type: ValueType::U8,
+                                                                                        bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                                                        nullable: false,
+                                                                                        semantic_type: SemanticType::None,
+                                                                                    },
+                                                                                    conformance: &[ConformanceOp::Optional],
+                                                                                },],
+                                                                            }),
+                                                                            bounds: ValueBounds::None,
+                                                                            nullable: false,
+                                                                            semantic_type: SemanticType::None,
+                                                                        },
+                                                                    }),
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x02),
+                                                                name: "motion_sensitivity",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U8,
+                                                                    bounds: ValueBounds::Unsigned { min: 1, max: 10 },
+                                                                    nullable: true,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x03),
+                                                                name: "motion_time_control",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::Struct(&StructDescriptor {
+                                                                        name: "TransportMotionTriggerTimeControlStruct",
+                                                                        fields: &[FieldDescriptor {
+                                                                            id: FieldId::new(0x00),
+                                                                            name: "initial_duration",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U16,
+                                                                                bounds: ValueBounds::Unsigned { min: 1, max: 65535 },
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Mandatory],
+                                                                        },
+                                                                        FieldDescriptor {
+                                                                            id: FieldId::new(0x01),
+                                                                            name: "augmentation_duration",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U16,
+                                                                                bounds: ValueBounds::None,
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Mandatory],
+                                                                        },
+                                                                        FieldDescriptor {
+                                                                            id: FieldId::new(0x02),
+                                                                            name: "max_duration",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U32,
+                                                                                bounds: ValueBounds::Unsigned { min: 1, max: 4294967295 },
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::ElapsedSeconds,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Mandatory],
+                                                                        },
+                                                                        FieldDescriptor {
+                                                                            id: FieldId::new(0x03),
+                                                                            name: "blind_duration",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U16,
+                                                                                bounds: ValueBounds::None,
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Mandatory],
+                                                                        },],
+                                                                    }),
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x04),
+                                                                name: "max_pre_roll_len",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::U16,
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x06),
+                                                    name: "ingest_method",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Enum {
+                                                            bits: 8,
+                                                            variants: &[EnumVariantDescriptor { value: 0, name: "CmafIngest" }],
+                                                        },
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x07),
+                                                    name: "container_options",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::Struct(&StructDescriptor {
+                                                            name: "ContainerOptionsStruct",
+                                                            fields: &[FieldDescriptor {
+                                                                id: FieldId::new(0x00),
+                                                                name: "container_type",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::Enum {
+                                                                        bits: 8,
+                                                                        variants: &[EnumVariantDescriptor { value: 0, name: "Cmaf" }],
+                                                                    },
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Mandatory],
+                                                            },
+                                                            FieldDescriptor {
+                                                                id: FieldId::new(0x01),
+                                                                name: "cmaf_container_options",
+                                                                constraint: ValueConstraint {
+                                                                    value_type: ValueType::Struct(&StructDescriptor {
+                                                                        name: "CmafContainerOptionsStruct",
+                                                                        fields: &[FieldDescriptor {
+                                                                            id: FieldId::new(0x00),
+                                                                            name: "chunk_duration",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::U16,
+                                                                                bounds: ValueBounds::None,
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Mandatory],
+                                                                        },
+                                                                        FieldDescriptor {
+                                                                            id: FieldId::new(0x01),
+                                                                            name: "cenc_key",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::OctetString,
+                                                                                bounds: ValueBounds::BytesLen {
+                                                                                    min: 16,
+                                                                                    max: 16,
+                                                                                },
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Optional],
+                                                                        },
+                                                                        FieldDescriptor {
+                                                                            id: FieldId::new(0x02),
+                                                                            name: "metadata_enabled",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::Bool,
+                                                                                bounds: ValueBounds::None,
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Optional],
+                                                                        },
+                                                                        FieldDescriptor {
+                                                                            id: FieldId::new(0x03),
+                                                                            name: "cenc_key_id",
+                                                                            constraint: ValueConstraint {
+                                                                                value_type: ValueType::OctetString,
+                                                                                bounds: ValueBounds::BytesLen {
+                                                                                    min: 16,
+                                                                                    max: 16,
+                                                                                },
+                                                                                nullable: false,
+                                                                                semantic_type: SemanticType::None,
+                                                                            },
+                                                                            conformance: &[ConformanceOp::Optional],
+                                                                        },],
+                                                                    }),
+                                                                    bounds: ValueBounds::None,
+                                                                    nullable: false,
+                                                                    semantic_type: SemanticType::None,
+                                                                },
+                                                                conformance: &[ConformanceOp::Optional],
+                                                            },],
+                                                        }),
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::None,
+                                                    },
+                                                    conformance: &[ConformanceOp::Mandatory],
+                                                },
+                                                FieldDescriptor {
+                                                    id: FieldId::new(0x08),
+                                                    name: "expiry_time",
+                                                    constraint: ValueConstraint {
+                                                        value_type: ValueType::U32,
+                                                        bounds: ValueBounds::None,
+                                                        nullable: false,
+                                                        semantic_type: SemanticType::EpochSeconds,
+                                                    },
+                                                    conformance: &[ConformanceOp::Optional],
+                                                },],
+                                            }),
+                                            bounds: ValueBounds::None,
+                                            nullable: false,
+                                            semantic_type: SemanticType::None,
+                                        },
+                                        conformance: &[ConformanceOp::Optional],
+                                    },],
+                                }),
+                                bounds: ValueBounds::None,
+                                nullable: false,
+                                semantic_type: SemanticType::None,
+                            },
+                        }),
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    events: &[
+        EventDescriptor {
+            id: EventId::new(0x00),
+            name: "PushTransportBegin",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "connection_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "trigger_type",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Command" }, EnumVariantDescriptor { value: 1, name: "Motion" }, EnumVariantDescriptor { value: 2, name: "Continuous" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "activation_reason",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "UserInitiated" }, EnumVariantDescriptor { value: 1, name: "Automation" }, EnumVariantDescriptor { value: 2, name: "Emergency" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+        EventDescriptor {
+            id: EventId::new(0x01),
+            name: "PushTransportEnd",
+            priority: EventPriority::Info,
+            access: AccessFlags(1),
+            read_privilege: AccessPrivilege::View,
+            fields: &[
+                FieldDescriptor {
+                    id: FieldId::new(0x00),
+                    name: "connection_id",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::U16,
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x01),
+                    name: "trigger_type",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "Command" }, EnumVariantDescriptor { value: 1, name: "Motion" }, EnumVariantDescriptor { value: 2, name: "Continuous" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Mandatory],
+                },
+                FieldDescriptor {
+                    id: FieldId::new(0x02),
+                    name: "activation_reason",
+                    constraint: ValueConstraint {
+                        value_type: ValueType::Enum {
+                            bits: 8,
+                            variants: &[EnumVariantDescriptor { value: 0, name: "UserInitiated" }, EnumVariantDescriptor { value: 1, name: "Automation" }, EnumVariantDescriptor { value: 2, name: "Emergency" }],
+                        },
+                        bounds: ValueBounds::None,
+                        nullable: false,
+                        semantic_type: SemanticType::None,
+                    },
+                    conformance: &[ConformanceOp::Optional],
+                },
+            ],
+            conformance: &[ConformanceOp::Mandatory],
+        },
+    ],
+    choice_groups: &[],
+};
+
+#[cfg(feature = "registry")]
+impl PushAvStreamTransportCluster {
+    pub(crate) const REGISTRY_DESCRIPTOR: ClusterDescriptor = REGISTRY_DESCRIPTOR;
+}

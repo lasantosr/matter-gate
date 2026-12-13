@@ -19,6 +19,7 @@ static NESTED_STRUCT: StructDescriptor = StructDescriptor {
             value_type: ValueType::U8,
             bounds: ValueBounds::Unsigned { min: 1, max: 10 },
             nullable: false,
+            semantic_type: SemanticType::None,
         },
         conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Mandatory],
     }],
@@ -34,6 +35,7 @@ static OUTER_STRUCT: StructDescriptor = StructDescriptor {
                 value_type: ValueType::String,
                 bounds: ValueBounds::StringLen { min: 2, max: 8 },
                 nullable: false,
+                semantic_type: SemanticType::None,
             },
             conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Mandatory],
         },
@@ -44,6 +46,7 @@ static OUTER_STRUCT: StructDescriptor = StructDescriptor {
                 value_type: ValueType::Struct(&NESTED_STRUCT),
                 bounds: ValueBounds::None,
                 nullable: true,
+                semantic_type: SemanticType::None,
             },
             conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Optional],
         },
@@ -54,6 +57,7 @@ static ITEM_U8_CONSTRAINT: ValueConstraint = ValueConstraint {
     value_type: ValueType::U8,
     bounds: ValueBounds::Unsigned { min: 1, max: 5 },
     nullable: false,
+    semantic_type: SemanticType::None,
 };
 
 static LIST_CONSTRAINT: ListLength = ListLength {
@@ -79,6 +83,7 @@ static MOCK_CLUSTERS: &[ClusterDescriptor] = &[ClusterDescriptor {
                 value_type: ValueType::Any,
                 bounds: ValueBounds::None,
                 nullable: false,
+                semantic_type: SemanticType::None,
             },
             conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Mandatory],
         },
@@ -94,6 +99,7 @@ static MOCK_CLUSTERS: &[ClusterDescriptor] = &[ClusterDescriptor {
                 value_type: ValueType::U8,
                 bounds: ValueBounds::Unsigned { min: 0, max: 100 },
                 nullable: false,
+                semantic_type: SemanticType::None,
             },
             conformance: &[
                 ConformanceOp::PushFeature(0x01),
@@ -115,6 +121,7 @@ static MOCK_CLUSTERS: &[ClusterDescriptor] = &[ClusterDescriptor {
                 value_type: ValueType::Any,
                 bounds: ValueBounds::None,
                 nullable: false,
+                semantic_type: SemanticType::None,
             },
             conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Provisional],
         },
@@ -130,6 +137,7 @@ static MOCK_CLUSTERS: &[ClusterDescriptor] = &[ClusterDescriptor {
                 value_type: ValueType::Any,
                 bounds: ValueBounds::None,
                 nullable: false,
+                semantic_type: SemanticType::None,
             },
             conformance: &[
                 ConformanceOp::PushAttrValue(0x0001),
@@ -150,6 +158,7 @@ static MOCK_CLUSTERS: &[ClusterDescriptor] = &[ClusterDescriptor {
                 value_type: ValueType::Any,
                 bounds: ValueBounds::None,
                 nullable: false,
+                semantic_type: SemanticType::None,
             },
             conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Optional],
         },
@@ -165,6 +174,7 @@ static MOCK_CLUSTERS: &[ClusterDescriptor] = &[ClusterDescriptor {
                 value_type: ValueType::Any,
                 bounds: ValueBounds::None,
                 nullable: false,
+                semantic_type: SemanticType::None,
             },
             conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Optional],
         },
@@ -184,6 +194,7 @@ static MOCK_CLUSTERS: &[ClusterDescriptor] = &[ClusterDescriptor {
                 value_type: ValueType::U8,
                 bounds: ValueBounds::Unsigned { min: 0, max: 10 },
                 nullable: false,
+                semantic_type: SemanticType::None,
             },
             conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Mandatory],
         }],
@@ -300,6 +311,7 @@ fn validate_value_bounds_innermost_field_id_and_status_codes() {
         value_type: ValueType::Struct(&OUTER_STRUCT),
         bounds: ValueBounds::None,
         nullable: false,
+        semantic_type: SemanticType::None,
     };
 
     // Wrong wire tag -> InvalidDataType (0x8D)
@@ -343,6 +355,7 @@ fn validate_value_bounds_innermost_field_id_and_status_codes() {
         value_type: ValueType::List(&LIST_CONSTRAINT),
         bounds: ValueBounds::None,
         nullable: false,
+        semantic_type: SemanticType::None,
     };
     assert_eq!(
         validate_value(&AttributeValue::List(vec![]), &list_c),
@@ -418,6 +431,7 @@ fn validate_struct_payload_rejects_disallowed_fields() {
                     value_type: ValueType::U8,
                     bounds: ValueBounds::None,
                     nullable: false,
+                    semantic_type: SemanticType::None,
                 },
                 conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Mandatory],
             },
@@ -428,6 +442,7 @@ fn validate_struct_payload_rejects_disallowed_fields() {
                     value_type: ValueType::Any,
                     bounds: ValueBounds::None,
                     nullable: false,
+                    semantic_type: SemanticType::None,
                 },
                 conformance: &[ConformanceOp::PushBool(true), ConformanceOp::Disallow],
             },
@@ -438,6 +453,7 @@ fn validate_struct_payload_rejects_disallowed_fields() {
                     value_type: ValueType::Any,
                     bounds: ValueBounds::None,
                     nullable: false,
+                    semantic_type: SemanticType::None,
                 },
                 conformance: &[
                     ConformanceOp::PushFeature(0x01),
@@ -454,6 +470,7 @@ fn validate_struct_payload_rejects_disallowed_fields() {
         value_type: ValueType::Struct(&DISALLOW_STRUCT),
         bounds: ValueBounds::None,
         nullable: false,
+        semantic_type: SemanticType::None,
     };
 
     // Static Disallow field must be rejected with ConstraintError and its FieldId.
@@ -515,6 +532,7 @@ fn validator_builder_and_descriptor_accessors() {
             value_type: ValueType::Any,
             bounds: ValueBounds::None,
             nullable: true,
+            semantic_type: SemanticType::None,
         },
         conformance: &[ConformanceOp::Mandatory],
     }];
@@ -1073,26 +1091,45 @@ fn enum_and_bitmap_respect_integer_mode_bit_widths() {
     let enum8 = ValueConstraint {
         value_type: ValueType::Enum {
             bits: 8,
-            valid_values: &[0, 1],
+            variants: &[
+                EnumVariantDescriptor { value: 0, name: "Zero" },
+                EnumVariantDescriptor { value: 1, name: "One" },
+            ],
         },
         bounds: ValueBounds::None,
         nullable: false,
+        semantic_type: SemanticType::None,
     };
     let enum16 = ValueConstraint {
         value_type: ValueType::Enum {
             bits: 16,
-            valid_values: &[0, 1],
+            variants: &[
+                EnumVariantDescriptor { value: 0, name: "Zero" },
+                EnumVariantDescriptor { value: 1, name: "One" },
+            ],
         },
         bounds: ValueBounds::None,
         nullable: false,
+        semantic_type: SemanticType::None,
     };
     let bitmap16 = ValueConstraint {
         value_type: ValueType::Bitmap {
             bits: 16,
             valid_mask: 0x03,
+            fields: &[
+                BitmapBitDescriptor {
+                    mask: 0x01,
+                    name: "Bit0",
+                },
+                BitmapBitDescriptor {
+                    mask: 0x02,
+                    name: "Bit1",
+                },
+            ],
         },
         bounds: ValueBounds::None,
         nullable: false,
+        semantic_type: SemanticType::None,
     };
 
     // Enum8: U16(1) rejected under Strict/Widening, accepted under Fit; U16(300) overflows u8 -> ConstraintError.
@@ -1291,4 +1328,73 @@ fn privilege_ordering_quality_flags_and_member_lookups() {
         .expect("StateChanged event");
     assert!(ev.access().contains(AccessFlags::READ));
     assert_eq!(ev.read_privilege(), AccessPrivilege::View);
+    assert_eq!(ev.fields(), []);
+}
+
+#[test]
+fn public_constraint_and_semantic_type_accessors() {
+    assert_eq!(SemanticType::TemperatureC100.unit_scale(), Some(("°C", 100.0)));
+    assert_eq!(SemanticType::Percent.unit_scale(), Some(("%", 1.0)));
+    assert_eq!(SemanticType::Percent100ths.unit_scale(), Some(("%", 100.0)));
+    assert_eq!(SemanticType::PowerMilliwatts.unit_scale(), Some(("W", 1000.0)));
+    assert_eq!(SemanticType::PowerMillivoltAmps.unit_scale(), Some(("VA", 1000.0)));
+    assert_eq!(
+        SemanticType::PowerMillivoltAmpsReactive.unit_scale(),
+        Some(("var", 1000.0))
+    );
+    assert_eq!(SemanticType::EnergyMilliwattHours.unit_scale(), Some(("Wh", 1000.0)));
+    assert_eq!(
+        SemanticType::EnergyMillivoltAmpHours.unit_scale(),
+        Some(("VAh", 1000.0))
+    );
+    assert_eq!(
+        SemanticType::EnergyMillivoltAmpReactiveHours.unit_scale(),
+        Some(("varh", 1000.0))
+    );
+    assert_eq!(SemanticType::VoltageMillivolts.unit_scale(), Some(("V", 1000.0)));
+    assert_eq!(SemanticType::CurrentMilliamps.unit_scale(), Some(("A", 1000.0)));
+    assert_eq!(SemanticType::ElapsedSeconds.unit_scale(), Some(("s", 1.0)));
+    assert_eq!(SemanticType::None.unit_scale(), None);
+    assert_eq!(SemanticType::VendorId.unit_scale(), None);
+
+    assert_eq!(OUTER_STRUCT.name(), "OuterStruct");
+    assert_eq!(OUTER_STRUCT.fields().len(), 2);
+    let label = &OUTER_STRUCT.fields()[0];
+    assert_eq!(label.id(), FieldId::new(0));
+    assert_eq!(label.name(), "Label");
+    assert!(!label.is_nullable());
+    assert!(!label.is_optional());
+    assert_eq!(label.constraint().bounds(), ValueBounds::StringLen { min: 2, max: 8 });
+    assert_eq!(label.constraint().value_type(), ValueType::String);
+    assert_eq!(label.constraint().semantic_type(), SemanticType::None);
+
+    let nested = &OUTER_STRUCT.fields()[1];
+    assert!(nested.is_nullable());
+    assert!(nested.is_optional());
+
+    assert_eq!(LIST_CONSTRAINT.min(), 1);
+    assert_eq!(LIST_CONSTRAINT.max(), 3);
+    assert_eq!(LIST_CONSTRAINT.item_constraint(), &ITEM_U8_CONSTRAINT);
+
+    let variant = EnumVariantDescriptor { value: 2, name: "Cool" };
+    assert_eq!(variant.value(), 2);
+    assert_eq!(variant.name(), "Cool");
+
+    let bit = BitmapBitDescriptor {
+        mask: 0x04,
+        name: "Heat",
+    };
+    assert_eq!(bit.mask(), 0x04);
+    assert_eq!(bit.name(), "Heat");
+
+    let reg = mock_registry(false);
+    let cluster = reg.find_cluster(ClusterId::new(0x0006)).expect("OnOff");
+    let attr = cluster.find_attribute(AttributeId::new(0x0001)).expect("FeatureAttr");
+    assert_eq!(attr.constraint().value_type(), ValueType::U8);
+    assert_eq!(attr.constraint().bounds(), ValueBounds::Unsigned { min: 0, max: 100 });
+    let cmd = cluster
+        .find_command(CommandId::new(0x00), CommandDirection::ClientToServer)
+        .expect("Off");
+    assert_eq!(cmd.fields().len(), 1);
+    assert_eq!(cmd.fields()[0].name(), "Arg");
 }

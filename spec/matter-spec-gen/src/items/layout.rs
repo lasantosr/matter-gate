@@ -69,8 +69,12 @@ pub(super) fn resolved_type_layout(
 ) -> TypeLayout {
     match resolved {
         ResolvedType::Primitive { rust_type, .. } => primitive_type_layout(rust_type),
-        ResolvedType::IdType { rust_type, .. } => id_type_layout(rust_type),
-        ResolvedType::SemanticType { rust_type, .. } => semantic_type_layout(rust_type),
+        ResolvedType::IdType { attr_variant, .. } => attr_variant_layout(attr_variant),
+        ResolvedType::SemanticType {
+            rust_type,
+            attr_variant,
+            ..
+        } => semantic_type_layout(rust_type, attr_variant),
         ResolvedType::Enum { is_16bit, .. } => {
             if *is_16bit {
                 TypeLayout {
@@ -170,45 +174,38 @@ fn primitive_type_layout(rust_type: &str) -> TypeLayout {
     }
 }
 
-fn id_type_layout(rust_type: &str) -> TypeLayout {
-    match rust_type {
-        "FabricIndex" | "FieldId" | "ActionId" => TypeLayout {
+fn attr_variant_layout(attr_variant: &str) -> TypeLayout {
+    match attr_variant {
+        "U8" | "I8" => TypeLayout {
             size: 1,
             align: 1,
             niches: 0,
         },
-        "GroupId" | "EndpointId" | "VendorId" => TypeLayout {
+        "U16" | "I16" => TypeLayout {
             size: 2,
             align: 2,
             niches: 0,
         },
-        "NodeId" | "FabricId" | "EventNumber" => TypeLayout {
+        "U32" | "I32" => TypeLayout {
+            size: 4,
+            align: 4,
+            niches: 0,
+        },
+        "U64" | "I64" => TypeLayout {
             size: 8,
             align: 8,
             niches: 0,
         },
         _ => TypeLayout {
-            size: 4,
-            align: 4,
-            niches: 0,
+            size: 32,
+            align: 8,
+            niches: 1,
         },
     }
 }
 
-fn semantic_type_layout(rust_type: &str) -> TypeLayout {
+fn semantic_type_layout(rust_type: &str, attr_variant: &str) -> TypeLayout {
     match rust_type {
-        "types::Percent" => TypeLayout {
-            size: 1,
-            align: 1,
-            niches: 0,
-        },
-        "types::Percent100ths" | "types::Temperature" | "types::TemperatureDifference" | "types::SignedTemperature" => {
-            TypeLayout {
-                size: 2,
-                align: 2,
-                niches: 0,
-            }
-        }
         "types::Ipv4Address" => TypeLayout {
             size: 4,
             align: 1,
@@ -219,21 +216,7 @@ fn semantic_type_layout(rust_type: &str) -> TypeLayout {
             align: 1,
             niches: 0,
         },
-        "types::IpAddress" | "types::Ipv6Prefix" | "types::HardwareAddress" => TypeLayout {
-            size: 32,
-            align: 8,
-            niches: 1,
-        },
-        "types::TimeOfDay" | "types::MatterDate" | "types::EpochS" | "types::ElapsedS" => TypeLayout {
-            size: 4,
-            align: 4,
-            niches: 0,
-        },
-        _ => TypeLayout {
-            size: 8,
-            align: 8,
-            niches: 0,
-        },
+        _ => attr_variant_layout(attr_variant),
     }
 }
 

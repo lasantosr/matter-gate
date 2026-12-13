@@ -108,7 +108,15 @@ pub(super) fn compile_conformance_slice(
         }
     }
 
-    Ok(quote!(&[$(for tok in &emitted join (, ) => $tok)]))
+    if emitted.len() > 2 {
+        Ok(quote! {
+            &[
+                $(for tok in &emitted join ($['\r']) => $tok,)
+            ]
+        })
+    } else {
+        Ok(quote!(&[$(for tok in &emitted join (, ) => $tok)]))
+    }
 }
 
 /// Renders a `ValueConstraint` descriptor literal (handling arrays, bounds, enums, bitmaps, and nested structs).
@@ -132,7 +140,8 @@ pub(super) fn value_constraint_tokens(
             quote!(ValueConstraint {
                 value_type: ValueType::Any,
                 bounds: ValueBounds::None,
-                nullable: false
+                nullable: false,
+                semantic_type: SemanticType::None
             })
         } else {
             value_constraint_tokens(item_type, None, false, false, min, max, None, None, ctx, visiting)?
@@ -151,6 +160,7 @@ pub(super) fn value_constraint_tokens(
                 }),
                 bounds: ValueBounds::None,
                 nullable: $nullable_str,
+                semantic_type: SemanticType::None,
             }
         });
     }
@@ -159,7 +169,8 @@ pub(super) fn value_constraint_tokens(
         return Ok(quote!(ValueConstraint {
             value_type: ValueType::Any,
             bounds: ValueBounds::None,
-            nullable: $nullable_str
+            nullable: $nullable_str,
+            semantic_type: SemanticType::None
         }));
     };
     match resolved {
@@ -171,49 +182,32 @@ pub(super) fn value_constraint_tokens(
             length,
             nullable_str,
         )),
-        ResolvedType::IdType { rust_type, .. } => {
-            let vt = match rust_type {
-                "FabricIndex" | "FieldId" | "ActionId" => quote!(ValueType::U8),
-                "EndpointId" | "GroupId" | "VendorId" => quote!(ValueType::U16),
-                "NodeId" | "FabricId" | "EventNumber" => quote!(ValueType::U64),
-                _ => quote!(ValueType::U32),
-            };
-            Ok(quote!(ValueConstraint { value_type: $vt, bounds: ValueBounds::None, nullable: $nullable_str }))
-        }
-        ResolvedType::SemanticType { rust_type, .. } => {
-            let (vt, bounds) = match rust_type {
-                "types::HardwareAddress"
-                | "types::IpAddress"
-                | "types::Ipv6Prefix"
-                | "types::Ipv4Address"
-                | "types::Ipv6Address" => (quote!(ValueType::OctetString), bytes_bounds(min_length, length)),
-                "types::Temperature" => (
-                    quote!(ValueType::I16),
-                    signed_bounds("i16", min, max, i64::from(i16::MIN), i64::from(i16::MAX)),
-                ),
-                "types::AmperageMa" | "types::VoltageMv" | "types::PowerMw" | "types::PowerMva"
-                | "types::PowerMvar" | "types::EnergyMwh" | "types::EnergyMvah" | "types::EnergyMvarh" => (
-                    quote!(ValueType::I64),
-                    signed_bounds("i64", min, max, i64::MIN, i64::MAX),
-                ),
-                "types::Percent" => (
-                    quote!(ValueType::U8),
-                    unsigned_bounds("u8", min, max, u64::from(u8::MAX)),
-                ),
-                "types::Percent100ths" => (
-                    quote!(ValueType::U16),
-                    unsigned_bounds("u16", min, max, u64::from(u16::MAX)),
-                ),
-                "types::EpochUs" | "types::PosixMs" | "types::SystimeMs" | "types::SystimeUs" => {
-                    (quote!(ValueType::U64), unsigned_bounds("u64", min, max, u64::MAX))
-                }
-                _ => (
-                    quote!(ValueType::U32),
-                    unsigned_bounds("u32", min, max, u64::from(u32::MAX)),
-                ),
-            };
-            Ok(quote!(ValueConstraint { value_type: $vt, bounds: $bounds, nullable: $nullable_str }))
-        }
+        ResolvedType::IdType {
+            attr_variant,
+            semantic_type,
+            ..
+        } => Ok(attr_variant_constraint_tokens(
+            attr_variant,
+            semantic_type,
+            None,
+            None,
+            None,
+            None,
+            nullable_str,
+        )),
+        ResolvedType::SemanticType {
+            attr_variant,
+            semantic_type,
+            ..
+        } => Ok(attr_variant_constraint_tokens(
+            attr_variant,
+            semantic_type,
+            min,
+            max,
+            min_length,
+            length,
+            nullable_str,
+        )),
         ResolvedType::Enum { name, .. } => Ok(enum_constraint_tokens(&name, nullable_str, ctx)),
         ResolvedType::Bitmap { name, .. } => Ok(bitmap_constraint_tokens(&name, nullable_str, ctx)),
         ResolvedType::Struct { name, .. } => {
@@ -221,7 +215,8 @@ pub(super) fn value_constraint_tokens(
                 return Ok(quote!(ValueConstraint {
                     value_type: ValueType::Any,
                     bounds: ValueBounds::None,
-                    nullable: $nullable_str
+                    nullable: $nullable_str,
+                    semantic_type: SemanticType::None
                 }));
             }
             let st_opt = ctx
@@ -252,13 +247,15 @@ pub(super) fn value_constraint_tokens(
                     }),
                     bounds: ValueBounds::None,
                     nullable: $nullable_str,
+                    semantic_type: SemanticType::None,
                 }
             })
         }
         ResolvedType::Array { .. } => Ok(quote!(ValueConstraint {
             value_type: ValueType::Any,
             bounds: ValueBounds::None,
-            nullable: $nullable_str
+            nullable: $nullable_str,
+            semantic_type: SemanticType::None
         })),
     }
 }
@@ -297,6 +294,50 @@ pub(super) fn field_descriptor_tokens(
             conformance: $conf,
         }
     })
+}
+
+fn compact_constraint(vt: Tokens, bounds: Tokens, nullable_str: &str, sem: &str) -> Tokens {
+    quote! {
+        ValueConstraint {
+            value_type: $vt,
+            bounds: $bounds,
+            nullable: $nullable_str,
+            semantic_type: $sem,
+        }
+    }
+}
+
+fn attr_variant_constraint_tokens(
+    attr_variant: &str,
+    semantic_type: Option<&str>,
+    min: Option<&str>,
+    max: Option<&str>,
+    min_length: Option<u32>,
+    length: Option<u32>,
+    nullable_str: &str,
+) -> Tokens {
+    let (vt, bounds) = match attr_variant {
+        "U8" => ("ValueType::U8", unsigned_bounds("u8", min, max, u64::from(u8::MAX))),
+        "U16" => ("ValueType::U16", unsigned_bounds("u16", min, max, u64::from(u16::MAX))),
+        "U64" => ("ValueType::U64", unsigned_bounds("u64", min, max, u64::MAX)),
+        "I8" => (
+            "ValueType::I8",
+            signed_bounds("i8", min, max, i64::from(i8::MIN), i64::from(i8::MAX)),
+        ),
+        "I16" => (
+            "ValueType::I16",
+            signed_bounds("i16", min, max, i64::from(i16::MIN), i64::from(i16::MAX)),
+        ),
+        "I32" => (
+            "ValueType::I32",
+            signed_bounds("i32", min, max, i64::from(i32::MIN), i64::from(i32::MAX)),
+        ),
+        "I64" => ("ValueType::I64", signed_bounds("i64", min, max, i64::MIN, i64::MAX)),
+        "Bytes" => ("ValueType::OctetString", bytes_bounds(min_length, length)),
+        _ => ("ValueType::U32", unsigned_bounds("u32", min, max, u64::from(u32::MAX))),
+    };
+    let sem = format!("SemanticType::{}", semantic_type.unwrap_or("None"));
+    compact_constraint(quote!($vt), bounds, nullable_str, &sem)
 }
 
 fn primitive_constraint_tokens(
@@ -349,7 +390,12 @@ fn primitive_constraint_tokens(
                         || quote!(usize::MAX),
                         |v| quote!($(usize::try_from(v).unwrap_or(usize::MAX))),
                     );
-                    quote!(ValueBounds::StringLen { min: $lo_u, max: $hi_tok })
+                    quote! {
+                        ValueBounds::StringLen {
+                            min: $lo_u,
+                            max: $hi_tok,
+                        }
+                    }
                 }
             };
             (quote!(ValueType::String), b)
@@ -357,7 +403,7 @@ fn primitive_constraint_tokens(
         "crate::Bytes" => (quote!(ValueType::OctetString), bytes_bounds(min_length, length)),
         _ => (quote!(ValueType::Any), quote!(ValueBounds::None)),
     };
-    quote!(ValueConstraint { value_type: $vt, bounds: $bounds, nullable: $nullable_str })
+    compact_constraint(vt, bounds, nullable_str, "SemanticType::None")
 }
 
 fn bytes_bounds(min_length: Option<u32>, length: Option<u32>) -> Tokens {
@@ -369,7 +415,12 @@ fn bytes_bounds(min_length: Option<u32>, length: Option<u32>) -> Tokens {
                 || quote!(usize::MAX),
                 |v| quote!($(usize::try_from(v).unwrap_or(usize::MAX))),
             );
-            quote!(ValueBounds::BytesLen { min: $lo_u, max: $hi_tok })
+            quote! {
+                ValueBounds::BytesLen {
+                    min: $lo_u,
+                    max: $hi_tok,
+                }
+            }
         }
     }
 }
@@ -422,14 +473,24 @@ fn enum_constraint_tokens(name: &str, nullable_str: &str, ctx: &TypeContext<'_>)
         .chain(ctx.all_enums.values())
         .find(|e| e.name == name);
     let bits: u8 = if enum_def.is_some_and(|e| e.is_16bit) { 16 } else { 8 };
-    let vals: Vec<u64> = enum_def
-        .map(|e| e.items.iter().map(|(_, v)| u64::from(*v)).collect())
+    let mut variants: Vec<(u64, &str)> = enum_def
+        .map(|e| e.items.iter().map(|(n, v)| (u64::from(*v), n.as_str())).collect())
         .unwrap_or_default();
+    variants.sort_by_key(|(v, _)| *v);
+    variants.dedup_by_key(|(v, _)| *v);
+    let variant_tokens: Vec<Tokens> = variants
+        .iter()
+        .map(|&(val, vname)| quote!(EnumVariantDescriptor { value: $val, name: $(quoted(vname)) }))
+        .collect();
     quote! {
         ValueConstraint {
-            value_type: ValueType::Enum { bits: $bits, valid_values: &[$(for &v in &vals join (, ) => $v)] },
+            value_type: ValueType::Enum {
+                bits: $bits,
+                variants: &[$(for vt in &variant_tokens join (, ) => $vt)],
+            },
             bounds: ValueBounds::None,
             nullable: $nullable_str,
+            semantic_type: SemanticType::None,
         }
     }
 }
@@ -453,11 +514,25 @@ fn bitmap_constraint_tokens(name: &str, nullable_str: &str, ctx: &TypeContext<'_
         .map(|b| b.fields.iter().fold(0_u64, |acc, (_, m)| acc | *m))
         .unwrap_or(u64::MAX);
     let mask_hex = format_hex(mask, 2);
+    let mut fields: Vec<(u64, &str)> = bitmap_def
+        .map(|b| b.fields.iter().map(|(n, m)| (*m, n.as_str())).collect())
+        .unwrap_or_default();
+    fields.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(b.1)));
+    fields.dedup();
+    let bit_tokens: Vec<Tokens> = fields
+        .iter()
+        .map(|&(fmask, fname)| quote!(BitmapBitDescriptor { mask: $(format_hex(fmask, 2)), name: $(quoted(fname)) }))
+        .collect();
     quote! {
         ValueConstraint {
-            value_type: ValueType::Bitmap { bits: $bits, valid_mask: $mask_hex },
+            value_type: ValueType::Bitmap {
+                bits: $bits,
+                valid_mask: $mask_hex,
+                fields: &[$(for bt in &bit_tokens join (, ) => $bt)],
+            },
             bounds: ValueBounds::None,
             nullable: $nullable_str,
+            semantic_type: SemanticType::None,
         }
     }
 }

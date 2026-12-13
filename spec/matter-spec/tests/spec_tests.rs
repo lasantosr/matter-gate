@@ -1205,4 +1205,72 @@ mod cross_version_registry_parity_tests {
             .expect("Thermostat Presets attribute");
         assert!(presets.quality().contains(QualityFlags::ATOMIC_WRITE));
     }
+
+    #[cfg(all(feature = "v1_6", feature = "all", feature = "registry"))]
+    #[test]
+    fn spec_registry_exposes_ui_metadata_labels_and_semantic_types() {
+        use matter_spec::{
+            model::{AttributeId, ClusterId, CommandDirection, CommandId},
+            registry::{SemanticType, ValueType},
+            v1_6::registry::SPEC_REGISTRY,
+        };
+
+        // Thermostat (0x0201): LocalTemperature (0x0000) -> I16, TemperatureC100, nullable.
+        let local_temp = SPEC_REGISTRY
+            .find_attribute(ClusterId::new(0x0201), AttributeId::new(0x0000))
+            .expect("Thermostat LocalTemperature");
+        assert_eq!(local_temp.constraint().value_type(), ValueType::I16);
+        assert_eq!(local_temp.constraint().semantic_type(), SemanticType::TemperatureC100);
+        assert_eq!(
+            local_temp.constraint().semantic_type().unit_scale(),
+            Some(("°C", 100.0))
+        );
+        assert!(local_temp.is_nullable());
+        assert!(local_temp.constraint().is_nullable());
+
+        // Thermostat (0x0201): SystemMode (0x001C) -> Enum with sorted named variants.
+        let system_mode = SPEC_REGISTRY
+            .find_attribute(ClusterId::new(0x0201), AttributeId::new(0x001C))
+            .expect("Thermostat SystemMode");
+        let ValueType::Enum { bits, variants } = system_mode.constraint().value_type() else {
+            panic!("expected Enum for Thermostat::SystemMode");
+        };
+        assert_eq!(bits, 8);
+        assert!(variants.windows(2).all(|w| w[0].value() < w[1].value()));
+        assert!(variants.iter().any(|v| v.name() == "Off"));
+        assert!(variants.iter().any(|v| v.name() == "Auto"));
+        assert!(variants.iter().any(|v| v.name() == "Cool"));
+        assert!(variants.iter().any(|v| v.name() == "Heat"));
+
+        // LevelControl (0x0008): Options (0x000F) -> Bitmap with valid_mask and sorted named fields.
+        let options = SPEC_REGISTRY
+            .find_attribute(ClusterId::new(0x0008), AttributeId::new(0x000F))
+            .expect("LevelControl Options");
+        let ValueType::Bitmap { valid_mask, fields, .. } = options.constraint().value_type() else {
+            panic!("expected Bitmap for LevelControl::Options");
+        };
+        assert!(!fields.is_empty());
+        assert!(fields.windows(2).all(|w| w[0].mask() <= w[1].mask()));
+        let combined = fields.iter().fold(0_u64, |acc, f| acc | f.mask());
+        assert_eq!(combined, valid_mask);
+
+        // LevelControl (0x0008): MoveToLevel (0x00, C2S) -> fields() exposes level & transition_time.
+        let move_to_level = SPEC_REGISTRY
+            .find_command(
+                ClusterId::new(0x0008),
+                CommandId::new(0x00),
+                CommandDirection::ClientToServer,
+            )
+            .expect("LevelControl MoveToLevel");
+        let fields = move_to_level.fields();
+        assert!(fields.len() >= 2);
+        let level_field = fields.iter().find(|f| f.name() == "level").expect("level field");
+        assert!(!level_field.is_optional());
+        assert!(!level_field.is_nullable());
+        let transition_field = fields
+            .iter()
+            .find(|f| f.name() == "transition_time")
+            .expect("transition_time field");
+        assert!(transition_field.is_nullable());
+    }
 }

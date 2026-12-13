@@ -100,30 +100,7 @@ impl VersionSpec {
     pub fn render_registry(&self) -> Result<String, Error> {
         let cluster_refs: Vec<&ClusterDef> = self.clusters.iter().map(|c| &c.cluster_def).collect();
         let dt_refs: Vec<&ParsedDeviceType> = self.device_types.iter().map(|d| &d.device_type).collect();
-        if let Some(first) = self.clusters.first() {
-            render_registry_tables(
-                &self.version,
-                &cluster_refs,
-                &dt_refs,
-                &self.globals.global_defs,
-                &first.shared.all_enums,
-                &first.shared.all_bitmaps,
-                &first.shared.all_structs,
-            )
-        } else {
-            let empty_e = BTreeMap::new();
-            let empty_b = BTreeMap::new();
-            let empty_s = BTreeMap::new();
-            render_registry_tables(
-                &self.version,
-                &cluster_refs,
-                &dt_refs,
-                &self.globals.global_defs,
-                &empty_e,
-                &empty_b,
-                &empty_s,
-            )
-        }
+        render_registry_tables(&self.version, &cluster_refs, &dt_refs, &self.globals.global_defs)
     }
 }
 

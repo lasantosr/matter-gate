@@ -3,11 +3,8 @@ use super::*;
 #[test]
 fn empty_registry_renders_deterministically() {
     let globals = GlobalDefs::default();
-    let empty_e = BTreeMap::new();
-    let empty_b = BTreeMap::new();
-    let empty_s = BTreeMap::new();
-    let a = render_registry_tables("1.6", &[], &[], &globals, &empty_e, &empty_b, &empty_s).expect("render a");
-    let b = render_registry_tables("1.6", &[], &[], &globals, &empty_e, &empty_b, &empty_s).expect("render b");
+    let a = render_registry_tables("1.6", &[], &[], &globals).expect("render a");
+    let b = render_registry_tables("1.6", &[], &[], &globals).expect("render b");
     assert_eq!(a, b);
     assert!(a.contains("static CLUSTERS: &[ClusterDescriptor]"));
     assert!(a.contains("static DEVICE_TYPES: &[DeviceTypeDescriptor]"));
@@ -28,7 +25,7 @@ fn empty_registry_renders_deterministically() {
         code: 0xFFFA,
         ..Default::default()
     });
-    let c = render_registry_tables("1.2", &[], &[], &globals_ev, &empty_e, &empty_b, &empty_s).expect("render c");
+    let c = render_registry_tables("1.2", &[], &[], &globals_ev).expect("render c");
     assert!(c.contains("expects_event_list: true"));
 }
 
@@ -85,15 +82,24 @@ fn array_without_entry_type_uses_type_str_and_required_commands_dedup_client_onl
         ..Default::default()
     };
 
-    let rendered = render_registry_tables("1.6", &[&cluster], &[&dt], &globals, &empty_e, &empty_b, &empty_s)
-        .expect("render registry");
+    let rendered_table = render_registry_tables("1.6", &[&cluster], &[&dt], &globals).expect("render registry table");
     assert!(
-        rendered.contains("item_constraint: &ValueConstraint { value_type: ValueType::U16"),
-        "GroupList array without entryType must resolve group_id -> ValueType::U16:\n{rendered}"
+        rendered_table.contains("super::clusters::groups::GroupsCluster::REGISTRY_DESCRIPTOR"),
+        "CLUSTERS must reference colocated REGISTRY_DESCRIPTOR:\n{rendered_table}"
     );
     assert!(
-        rendered.contains("required_commands: &[CommandId::new(0x00)]"),
-        "required_commands must filter ServerToClient and deduplicate CommandId:\n{rendered}"
+        rendered_table.contains("required_commands: &[CommandId::new(0x00)]"),
+        "required_commands must filter ServerToClient and deduplicate CommandId:\n{rendered_table}"
+    );
+
+    let rendered = render(
+        render_cluster_registry_impl(&cluster, "GroupsCluster", &globals, &empty_e, &empty_b, &empty_s)
+            .expect("render cluster impl"),
+    )
+    .expect("format cluster impl");
+    assert!(
+        rendered.contains("value_type: ValueType::U16,") && rendered.contains("semantic_type: SemanticType::GroupId"),
+        "GroupList array without entryType must resolve group_id -> ValueType::U16:\n{rendered}"
     );
 }
 
@@ -124,8 +130,11 @@ fn attribute_descriptor_emits_pascal_name_and_snake_field_name_and_event_priorit
         ..Default::default()
     };
 
-    let rendered = render_registry_tables("1.6", &[&cluster], &[], &globals, &empty_e, &empty_b, &empty_s)
-        .expect("render registry");
+    let rendered = render(
+        render_cluster_registry_impl(&cluster, "IdentifyCluster", &globals, &empty_e, &empty_b, &empty_s)
+            .expect("render cluster impl"),
+    )
+    .expect("format cluster impl");
     assert!(rendered.contains("name: \"IdentifyTime\""), "{rendered}");
     assert!(rendered.contains("field_name: \"identify_time\""), "{rendered}");
     assert!(rendered.contains("priority: EventPriority::Critical"), "{rendered}");
@@ -166,14 +175,17 @@ fn registry_renders_privileges_qualities_fabric_scoping_response_id_and_revision
 </configurator>
 "#;
     let clusters = parse_csa_clusters(xml).expect("parse xml");
-    let cluster_refs: Vec<&ClusterDef> = clusters.iter().collect();
+    let cluster = clusters.first().expect("SampleMeta cluster");
     let globals = GlobalDefs::default();
     let empty_e = BTreeMap::new();
     let empty_b = BTreeMap::new();
     let empty_s = BTreeMap::new();
 
-    let rendered = render_registry_tables("1.6", &cluster_refs, &[], &globals, &empty_e, &empty_b, &empty_s)
-        .expect("render registry");
+    let rendered = render(
+        render_cluster_registry_impl(cluster, "SampleMetaCluster", &globals, &empty_e, &empty_b, &empty_s)
+            .expect("render cluster impl"),
+    )
+    .expect("format cluster impl");
 
     // Cluster revision
     assert!(rendered.contains("revision: 5"), "{rendered}");
@@ -238,5 +250,149 @@ fn registry_renders_privileges_qualities_fabric_scoping_response_id_and_revision
     assert!(
         event_block.contains("read_privilege: AccessPrivilege::Administer"),
         "{event_block}"
+    );
+}
+
+#[test]
+fn enum_variants_bitmap_bits_and_semantic_types_render_sorted() {
+    use crate::model::{AttributeDef, BitmapDef, EnumDef};
+
+    let globals = GlobalDefs::default();
+    let empty_e = BTreeMap::new();
+    let empty_b = BTreeMap::new();
+    let empty_s = BTreeMap::new();
+
+    let cluster = ClusterDef {
+        name: "TestUi".to_owned(),
+        code: 0x0201,
+        enums: vec![EnumDef {
+            name: "ModeEnum".to_owned(),
+            is_16bit: false,
+            items: vec![
+                ("Heat".to_owned(), 4),
+                ("Off".to_owned(), 0),
+                ("Cool".to_owned(), 3),
+                ("DuplicateHeat".to_owned(), 4),
+            ],
+        }],
+        bitmaps: vec![BitmapDef {
+            name: "FlagsBitmap".to_owned(),
+            type_str: "bitmap16".to_owned(),
+            fields: vec![("Second".to_owned(), 0x04), ("First".to_owned(), 0x01)],
+        }],
+        attributes: vec![
+            AttributeDef {
+                name: "Temp".to_owned(),
+                code: 0x0000,
+                type_str: "temperature".to_owned(),
+                is_nullable: true,
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "Level".to_owned(),
+                code: 0x0001,
+                type_str: "percent".to_owned(),
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "FineLevel".to_owned(),
+                code: 0x0002,
+                type_str: "percent100ths".to_owned(),
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "ActivePower".to_owned(),
+                code: 0x0003,
+                type_str: "power_mw".to_owned(),
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "Timestamp".to_owned(),
+                code: 0x0004,
+                type_str: "epoch_s".to_owned(),
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "Duration".to_owned(),
+                code: 0x0005,
+                type_str: "elapsed_s".to_owned(),
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "Vendor".to_owned(),
+                code: 0x0006,
+                type_str: "vendor_id".to_owned(),
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "RawCount".to_owned(),
+                code: 0x0007,
+                type_str: "int16u".to_owned(),
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "Mode".to_owned(),
+                code: 0x0008,
+                type_str: "ModeEnum".to_owned(),
+                ..Default::default()
+            },
+            AttributeDef {
+                name: "Flags".to_owned(),
+                code: 0x0009,
+                type_str: "FlagsBitmap".to_owned(),
+                ..Default::default()
+            },
+        ],
+        ..Default::default()
+    };
+
+    let rendered = render(
+        render_cluster_registry_impl(&cluster, "TestUiCluster", &globals, &empty_e, &empty_b, &empty_s)
+            .expect("render cluster impl"),
+    )
+    .expect("format cluster impl");
+
+    assert!(
+        rendered.contains("semantic_type: SemanticType::TemperatureC100"),
+        "{rendered}"
+    );
+    assert!(rendered.contains("semantic_type: SemanticType::Percent"), "{rendered}");
+    assert!(
+        rendered.contains("semantic_type: SemanticType::Percent100ths"),
+        "{rendered}"
+    );
+    assert!(
+        rendered.contains("semantic_type: SemanticType::PowerMilliwatts"),
+        "{rendered}"
+    );
+    assert!(
+        rendered.contains("semantic_type: SemanticType::EpochSeconds"),
+        "{rendered}"
+    );
+    assert!(
+        rendered.contains("semantic_type: SemanticType::ElapsedSeconds"),
+        "{rendered}"
+    );
+    assert!(rendered.contains("semantic_type: SemanticType::VendorId"), "{rendered}");
+    assert!(rendered.contains("semantic_type: SemanticType::None"), "{rendered}");
+
+    // Enum variants must be sorted ascending by value and deduplicated by value (preserving first-declared name).
+    assert!(
+        rendered.contains(
+            "variants: &[EnumVariantDescriptor { value: 0, name: \"Off\" }, EnumVariantDescriptor { value: 3, name: \
+             \"Cool\" }, EnumVariantDescriptor { value: 4, name: \"Heat\" }]"
+        ),
+        "{rendered}"
+    );
+    assert!(!rendered.contains("DuplicateHeat"), "{rendered}");
+
+    // Bitmap must preserve valid_mask AND emit sorted BitmapBitDescriptor entries.
+    assert!(rendered.contains("valid_mask: 0x05,"), "{rendered}");
+    assert!(
+        rendered.contains(
+            "fields: &[BitmapBitDescriptor { mask: 0x01, name: \"First\" }, BitmapBitDescriptor { mask: 0x04, name: \
+             \"Second\" }]"
+        ),
+        "{rendered}"
     );
 }
